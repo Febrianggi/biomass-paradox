@@ -653,6 +653,13 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 @media (prefers-reduced-motion: reduce) { .legend-btn { transition: none; } }
 .mig-grid, .table-wrapper { position: relative; }
 .selection-slide { position: absolute; z-index: 2; pointer-events: none; border-radius: 4px; border: 2px solid var(--text); background: var(--ink-soft); }
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes chart-reveal {
+    from { clip-path: inset(-8px 100% -8px -8px) fill-box; }
+    to { clip-path: inset(-8px -8px -8px -8px) fill-box; }
+  }
+  .chart-reveal { animation: chart-reveal 900ms ease-out; }
+}
 </style>
 </head>
 <body>
@@ -1719,6 +1726,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 
   function activateTab(selectedTab, moveFocus = false) {
+    const modelSeries = $("model-curve-wrap").querySelector(".model-series");
+    modelSeries?.classList.toggle("chart-reveal", selectedTab.id === "tab-models");
     for (const tab of tabs) {
       const active = tab === selectedTab;
       tab.setAttribute("aria-selected", active ? "true" : "false");
@@ -1734,8 +1743,17 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" });
 
   }
+  function switchTab(tab, moveFocus = false) {
+    const changed = tab.getAttribute("aria-selected") !== "true";
+    activateTab(tab, moveFocus);
+    if (changed) {
+      const panel = $(tab.getAttribute("aria-controls"));
+      const stickyHeight = parseFloat(getComputedStyle(nav).top) + nav.offsetHeight;
+      window.scrollBy({ top: panel.getBoundingClientRect().top - stickyHeight, behavior: "instant" });
+    }
+  }
   tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab, false));
+    tab.addEventListener("click", () => switchTab(tab));
     tab.addEventListener("keydown", (e) => {
       let nextIdx = null;
       if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
@@ -1744,7 +1762,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       else if (e.key === "End") nextIdx = tabs.length - 1;
       if (nextIdx !== null) {
         e.preventDefault();
-        activateTab(tabs[nextIdx], true);
+        switchTab(tabs[nextIdx], true);
       }
     });
   });
@@ -2738,6 +2756,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       return `<polyline fill="none" stroke="${mColors[m]}" stroke-width="2.4" stroke-dasharray="${mDash[m]}" points="${pts}"/>${dots}`;
     }).join("");
 
+    const firstModelRender = !$("model-curve-wrap").firstElementChild;
     $("model-curve-wrap").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t.modelCurveTitle}">
       ${yTicks.map((tv) => `<g>
         <line x1="${padL}" y1="${sy(tv).toFixed(1)}" x2="${W - padR}" y2="${sy(tv).toFixed(1)}" stroke="var(--line)" stroke-width="0.8"/>
@@ -2748,11 +2767,15 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       <line x1="${sx(4).toFixed(1)}" y1="${padT}" x2="${sx(4).toFixed(1)}" y2="${padT + ph}" stroke="var(--text)" stroke-width="1.3" stroke-dasharray="4 3"/>
       <text x="${(sx(4) + 6).toFixed(1)}" y="${padT + 13}" font-size="11" font-weight="700" fill="var(--text)">${t.chosenK4}</text>
       ${[2, 3, 4, 5, 6].map((k) => `<text x="${sx(k).toFixed(1)}" y="${H - 16}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text)">k = ${k}</text>`).join("")}
-      ${linesSvg}
+      <g class="model-series">${linesSvg}</g>
     </svg>
     <div class="legend-row">
       ${methods.map((m) => `<span class="legend-item"><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="${mColors[m]}" stroke-width="2.4" stroke-dasharray="${mDash[m]}"/></svg><strong>${m}</strong></span>`).join("")}
     </div>`;
+
+    if (firstModelRender && $("tab-models").getAttribute("aria-selected") === "true") {
+      $("model-curve-wrap").querySelector(".model-series").classList.add("chart-reveal");
+    }
 
     const k2Html = DATA.regimes_k2.map((b) =>
       `<tr><td><strong>${b.kode_k2}</strong> <span class="num">(${b.n_negara})</span></td><td class="num">${fmt(b.jaccard_km_k2, 3)}</td><td class="num">${fmt(b.elec_mean, 1)}% / ${fmt(b.cooking_mean, 1)}%</td><td><code>${b.komposisi_rezim_k4}</code></td></tr>`
@@ -3088,6 +3111,12 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     renderProj27Scatter();
   }
 
+  const barVisibility = new IntersectionObserver(([entry]) => {
+    entry.target.querySelectorAll(".bar-segments").forEach((stack) => {
+      stack.classList.toggle("chart-reveal", entry.isIntersecting);
+    });
+  }, { threshold: 0.1 });
+
   function renderAseanAndTransition() {
     const t = T();
     const migMap = new Map(DATA.migration.map((m) => [`${m.kode_2019}_${m.kode_2023}`, m.n]));
@@ -3161,12 +3190,13 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       const isIdn = c.iso3 === "IDN";
       return `<g style="cursor:pointer" data-asean="${c.iso3}" tabindex="0" role="button" aria-label="${cName(c)}: ${fmt(c.renew_cap_2023, 1)} ${t.perCap}">
         <text x="${padL - 8}" y="${y + 19}" text-anchor="end" font-size="12" font-weight="${isIdn ? 700 : 500}" fill="var(--text)">${cName(c)} (${c.kode_2023})</text>
-        ${segs}
+        <g class="bar-segments">${segs}</g>
         <text class="iso" x="${(accX + 6).toFixed(1)}" y="${y + 19}" font-size="11.5" font-weight="${isIdn ? 700 : 400}" fill="var(--text)">${fmt(c.renew_cap_2023, 1)}</text>
       </g>`;
     }).join("");
     $("asean-bars-wrap").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="${t.aseanTitle}">${bars}</svg>
       <div class="legend-row">${techs.map((tc) => `<span class="legend-item"><span class="swatch" style="background:${tc.col}"></span>${tc.lbl}</span>`).join("")}</div>`;
+    barVisibility.observe($("asean-bars-wrap"));
     $("asean-bars-wrap").querySelectorAll("[data-asean]").forEach((g) => {
       const go = () => { selectCountry(g.dataset.asean); goToAtlas(); };
       g.addEventListener("click", go);
