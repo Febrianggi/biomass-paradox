@@ -1,18 +1,17 @@
 # ==============================================================================
-# SKRIP AKUISISI DATA RESMI: UN SDG INDICATORS DATABASE & WORLD BANK OPEN DATA
-# Tema        : Trilema Transisi Energi Bersih & Dekarbonisasi Global (SDG 7 & 13)
-# Sumber Utama:
+# OFFICIAL DATA ACQUISITION SCRIPT: UN SDG INDICATORS DATABASE & WORLD BANK OPEN DATA
+# Topic        : Clean Energy Transition & Global Decarbonisation Trilemma (SDG 7 & 13)
+# Primary Sources:
 #   1. UN Statistics Division SDG API (https://unstats.un.org/sdgs/dataportal)
 #   2. World Bank Open Data API v2    (https://data.worldbank.org)
-# Catatan     : Skrip ini mengunduh ulang data mentah langsung dari API resmi PBB
-#               dan Bank Dunia, lalu menyimpannya ke folder `data/`. Salinan CSV
-#               terverifikasi sudah disertakan agar `sdg_energy_transition_analysis.R`
-#               dapat langsung dijalankan secara luring tanpa kendala kuota API.
+# Notes        : This script re-downloads raw data directly from official UN and
+#                World Bank APIs and saves them into `data/`. Verified CSV copies
+#                are already included so `sdg_energy_transition_analysis.R` can run
+#                offline without API rate-limit issues.
 # ==============================================================================
 
 suppressPackageStartupMessages({
   library(httr2)
-  library(jsonlite)
   library(dplyr)
   library(tidyr)
   library(readr)
@@ -154,7 +153,7 @@ build_sdg_dataset <- function(cache_rds_dir = NULL) {
       is_asean     = iso3 %in% asean_iso3
     )
 
-  # Sub-teknologi kapasitas EBT (IRENA / SDG 7.b.1)
+  # Renewable electricity capacity sub-technologies (IRENA / SDG 7.b.1)
   tech_wide <- un_rnewcp |>
     mutate(val = parse_un_value(value_raw)) |>
     select(m49, year, tech = dim_Type_of_renewable_technology, val) |>
@@ -249,8 +248,8 @@ build_sdg_dataset <- function(cache_rds_dir = NULL) {
     "population",          "SP.POP.TOTL",          "Konteks",   "Konteks",      "UN Population Div / WB",     "Jiwa",                         "Bobot Populasi & Per Kapita",    "Tidak masuk fit model"
   )
   write_csv(kamus, file.path(data_dir, "sdg_data_dictionary.csv"))
-  message(sprintf("Selesai! Tersimpan %d baris (%d ekonomi x 3 tahun) di %s",
-                  nrow(panel), length(unique(panel$iso3)), data_dir))
+  message(sprintf("Selesai! Tersimpan %d baris (%d ekonomi x %d tahun) di %s",
+                  nrow(panel_all), length(unique(panel_all$iso3)), length(unique(panel_all$year)), data_dir))
 }
 
 if (sys.nframe() == 0) {

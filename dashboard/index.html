@@ -66,8 +66,8 @@ try {
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
-  --radius: 6px; --radius-card: 12px; --pill: 999px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s7: 48px;
+  --radius-card: 12px; --pill: 999px;
   --stick-top: var(--utility-height, 0px);
 
   color-scheme: light dark;
@@ -293,7 +293,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .tip.is-open .tip-body { display: block; }
 
 /* Tabs */
-.nav-bar { position: sticky; top: 0; z-index: 25; background: var(--bg); border-bottom: 1px solid var(--line); }
+.nav-bar { position: sticky; z-index: 25; background: var(--bg); border-bottom: 1px solid var(--line); }
 .tablist { display: flex; overflow-x: auto; scroll-snap-type: inline proximity; scrollbar-width: none; gap: var(--s1); }
 .tablist::-webkit-scrollbar { display: none; }
 [role="tab"] {
@@ -370,7 +370,6 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 }
 .badge.r1 { color: var(--r1t); } .badge.r2 { color: var(--r2t); }
 .badge.r3 { color: var(--r3t); } .badge.r4 { color: var(--r4t); }
-.badge.neutral { color: var(--muted); }
 
 /* Inspector */
 .insp-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: var(--s3); font-size: 12.5px; color: var(--muted); }
@@ -456,30 +455,12 @@ details.acc > .acc-body { padding: 0 var(--s4) var(--s4); font-size: 13.5px; }
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); margin-top: var(--s3);
 }
 @media (max-width: 1020px) { .quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 640px) { .quad-grid { grid-template-columns: 1fr; } }
 @media (max-width: 640px) { .quad-grid { grid-template-columns: minmax(0, 1fr); } }
 .quad-cell {
   border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
   padding: var(--s3); font-size: 13px; line-height: 1.5;
 }
 .quad-cell strong.q-head { display: block; font-size: 13px; margin-bottom: 4px; color: var(--text); }
-button.quad-btn {
-  text-align: left; font: inherit; color: var(--text); cursor: pointer; width: 100%;
-  transition: border-color 150ms ease-out, background-color 150ms ease-out, box-shadow 150ms ease-out;
-  touch-action: manipulation;
-}
-button.quad-btn:hover { border-color: var(--text); background: var(--surface); }
-button.quad-btn[aria-pressed="true"] {
-  border-color: var(--text); background: var(--surface);
-  box-shadow: 0 0 0 2px var(--text);
-}
-.q-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; }
-.q-top strong.q-head { margin-bottom: 0; }
-.q-count {
-  font: 600 11.5px/1 var(--mono); color: var(--muted); white-space: nowrap;
-  padding: 3px 7px; border-radius: var(--pill); border: 1px solid var(--line-strong); background: var(--surface);
-}
-button.quad-btn[aria-pressed="true"] .q-count { background: var(--text); color: var(--surface); border-color: var(--text); }
 .pca-quad-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: var(--s3); }
 .pca-quad-bar[hidden] { display: none; }
 .pca-quad-lbl { font-size: 12px; font-weight: 600; color: var(--muted); margin-right: 4px; }
@@ -488,12 +469,11 @@ button.quad-btn[aria-pressed="true"] .q-count { background: var(--text); color: 
 .pca-quad-hit.is-active { fill: var(--ink-soft); stroke: var(--line-strong); stroke-width: 1; }
 .pca-quad-wm { pointer-events: none; font: 700 12px/1 var(--mono); fill: var(--muted); opacity: 0.72; }
 .pca-quad-wm.is-active { fill: var(--text); opacity: 1; }
-@media (prefers-reduced-motion: reduce) { button.quad-btn, .pca-quad-hit { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pca-quad-hit { transition: none; } }
 .why-list { margin: 8px 0 14px 18px; display: grid; gap: 6px; font-size: 13.5px; line-height: 1.55; }
 .why-list li { padding-left: 2px; }
 
 /* Migration matrix */
-.mig-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
 .mig-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: var(--s4); align-items: stretch; }
 .mig-split > * { min-width: 0; }
 .mig-side { display: flex; flex-direction: column; justify-content: space-between; gap: var(--s3); height: 100%; }
@@ -637,7 +617,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   :root { --stick-top: 0px; }
   .utility-dock { position: static; }
   .topbar { padding-bottom: 0; }
-  .topbar .seg button { min-height: 44px; }
   .brand-tag { display: none; }
   .control-bar { gap: var(--s2) var(--s3); padding: var(--s3); }
   .control-bar .field { gap: 3px; }
@@ -670,7 +649,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 .legend-btn[aria-pressed="true"] .swatch { box-shadow: 0 0 0 1.5px var(--surface); }
 .legend-btn[aria-pressed="true"] .legend-n { color: var(--surface); opacity: 0.82; }
 #eda-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.legend-hint { font-size: 12px; color: var(--muted); margin-left: 4px; }
 @media (max-width: 640px) { .legend-btn { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .legend-btn { transition: none; } }
 .mig-grid, .table-wrapper { position: relative; }
@@ -1211,12 +1189,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       binaryK2: "Biner k = 2",
       chosenK4: "Terpilih k = 4",
       whyTitle: "Alternatif k = 2 & kesepakatan antarmetode (k = 4)",
-      why1: "Secara matematis murni, K-Means k = 2 memang mencatat skor validitas internal tertinggi (Silhouette 0,445; Davies-Bouldin 0,929; Calinski-Harabasz 163,4; Jaccard 0,976) dibandingkan k = 4 (Silhouette 0,349; Davies-Bouldin 1,110; Calinski-Harabasz 120,8; Jaccard 0,953). Namun keputusan memilih k = 4 didasarkan pada tiga alasan substantif dan stabilitas:",
-      whyBullets: [
-        "<strong>Mengapa k = 2 unggul secara geometri:</strong> celah terbesar di data global adalah pemisahan biner antara negara defisit akses dasar (B1, 60 negara) dan negara yang sudah terelektrifikasi (B2, 129 negara).",
-        "<strong>Mengapa k = 2 terlalu kasar untuk analisis kebijakan:</strong> B2 mencampurkan pemimpin energi bersih seperti Norwegia dan Swedia (R3) ke kelompok yang sama dengan negara intensif fosil seperti Qatar dan Rusia (R4), sedangkan B1 menggabungkan krisis biomassa akut (R1, memasak bersih median 5%) dengan transisi berkembang (R2, 44%).",
-        "<strong>Mengapa tepat k = 4 (bukan k = 3 atau k = 5):</strong> di antara solusi multi-rezim (k &ge; 3) yang memisahkan Paradoks Biomassa sekaligus ketergantungan fosil, stabilitas bootstrap melonjak di k = 4 (Jaccard naik dari 0,798 pada k = 3 menjadi puncak lokal 0,953 dengan min 0,911; ARI vs Ward's D2 0,795), sementara pada k = 5 Silhouette turun tajam ke 0,267. Solusi k = 2 tetap dipertahankan sebagai alternatif transparan di peta."
-      ],
       regimeExpTitle: "Apa itu rezim energi-iklim, dan bagaimana negara masuk R1 sampai R4?",
       regimeExpLead: "Dalam analisis ini, <strong>rezim</strong> bukan peringkat satu indikator atau kategori politik, melainkan pola struktural bersama yang muncul dari enam indikator SDG 7 dan SDG 13 sekaligus (akses listrik, memasak bersih, pangsa EBT final, kapasitas listrik EBT, intensitas energi primer, dan CO2 per kapita). Negara dalam rezim yang sama menghadapi tantangan transisi energi yang serupa.",
       criteriaSummary: "Kriteria masuk klaster R1 sampai R4 pada keempat metode (tanpa ambang batas manual)",
@@ -1299,14 +1271,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       litTitle: "Landasan jurnal ilmiah 10 tahun terakhir (2017-2025): mengapa Paradoks Biomassa?",
       litHtml: `<p style="margin-bottom:8px">Pemilihan pertanyaan riset tentang <strong>Paradoks Biomassa</strong>, keenam indikator SDG 7 &amp; 13, metode <em>clustering</em> rezim, dan sorotan Indonesia-ASEAN berlandaskan jurnal peer-reviewed 2017-2025:</p>
         <ul class="why-list">
-          <li><strong>Distorsi biomassa tradisional &amp; memasak bersih (SDG 7.2.1 vs 7.1.2):</strong> <a href="https://doi.org/10.1038/s41467-021-26036-x" target="_blank" rel="noopener">Stoner dkk. (2021, <em>Nature Communications</em> 12:5793)</a> memodelkan 6 bahan bakar memasak global dan menunjukkan dominasi persisten kayu bakar/arang di negara berpendapatan rendah; <a href="https://doi.org/10.1016/j.esd.2017.11.003" target="_blank" rel="noopener">Rosenthal dkk. (2017/2018, <em>Energy for Sustainable Development</em> 42:152-159)</a> menekankan evaluasi terpadu lintas indikator agar target memasak bersih tidak bias oleh angka agregat.</li>
-          <li><strong>Sinergi &amp; trade-off multivariat SDG 7 dan SDG 13:</strong> <a href="https://doi.org/10.1038/s41560-017-0036-5" target="_blank" rel="noopener">Fuso Nerini dkk. (2017/2018, <em>Nature Energy</em> 3:10-15)</a> memetakan sinergi dan konflik antara target energi dan iklim; <a href="https://doi.org/10.1016/j.esr.2019.01.006" target="_blank" rel="noopener">Gielen dkk. (2019, <em>Energy Strategy Reviews</em> 24:38-50)</a> menegaskan pemisahan antara biomassa tradisional vs ekspansi kapasitas pembangkit listrik EBT modern (<code>7.b.1</code>) dan efisiensi intensitas energi (<code>7.3.1</code>).</li>
-          <li><strong>Tipologi rezim negara berbasis clustering:</strong> <a href="https://doi.org/10.1016/j.apenergy.2022.119167" target="_blank" rel="noopener">He dkk. (2022, <em>Applied Energy</em> 317:119167)</a> menilai jejak EBT lintas negara menuju 2030, sementara <a href="https://doi.org/10.3390/app15031575" target="_blank" rel="noopener">Eşiyok &amp; Antmen (2025, <em>Applied Sciences</em> 15(3):1575)</a> memakai <em>K-Means clustering</em> multivariat untuk memetakan klaster pertumbuhan EBT antarnegara.</li>
-          <li><strong>Sorotan transisi energi Indonesia:</strong> <a href="https://doi.org/10.1080/00074918.2023.2238336" target="_blank" rel="noopener">Resosudarmo, Rezki, &amp; Effendi (2023, <em>Bulletin of Indonesian Economic Studies</em> 59(2):149-177)</a> membedah hambatan struktural Indonesia yang sudah mencapai elektrifikasi tinggi namun masih tertinggal pada kapasitas listrik terbarukan modern.</li>
+          <li><strong>Distorsi biomassa tradisional &amp; memasak bersih (SDG 7.2.1 vs 7.1.2):</strong> <a href="https://doi.org/10.1038/s41467-021-26036-x" target="_blank" rel="noopener noreferrer">Stoner dkk. (2021, <em>Nature Communications</em> 12:5793)</a> memodelkan 6 bahan bakar memasak global dan menunjukkan dominasi persisten kayu bakar/arang di negara berpendapatan rendah; <a href="https://doi.org/10.1016/j.esd.2017.11.003" target="_blank" rel="noopener noreferrer">Rosenthal dkk. (2017/2018, <em>Energy for Sustainable Development</em> 42:152-159)</a> menekankan evaluasi terpadu lintas indikator agar target memasak bersih tidak bias oleh angka agregat.</li>
+          <li><strong>Sinergi &amp; trade-off multivariat SDG 7 dan SDG 13:</strong> <a href="https://doi.org/10.1038/s41560-017-0036-5" target="_blank" rel="noopener noreferrer">Fuso Nerini dkk. (2017/2018, <em>Nature Energy</em> 3:10-15)</a> memetakan sinergi dan konflik antara target energi dan iklim; <a href="https://doi.org/10.1016/j.esr.2019.01.006" target="_blank" rel="noopener noreferrer">Gielen dkk. (2019, <em>Energy Strategy Reviews</em> 24:38-50)</a> menegaskan pemisahan antara biomassa tradisional vs ekspansi kapasitas pembangkit listrik EBT modern (<code>7.b.1</code>) dan efisiensi intensitas energi (<code>7.3.1</code>).</li>
+          <li><strong>Tipologi rezim negara berbasis clustering:</strong> <a href="https://doi.org/10.1016/j.apenergy.2022.119167" target="_blank" rel="noopener noreferrer">He dkk. (2022, <em>Applied Energy</em> 317:119167)</a> menilai jejak EBT lintas negara menuju 2030, sementara <a href="https://doi.org/10.3390/app15031575" target="_blank" rel="noopener noreferrer">Eşiyok &amp; Antmen (2025, <em>Applied Sciences</em> 15(3):1575)</a> memakai <em>K-Means clustering</em> multivariat untuk memetakan klaster pertumbuhan EBT antarnegara.</li>
+          <li><strong>Sorotan transisi energi Indonesia:</strong> <a href="https://doi.org/10.1080/00074918.2023.2238336" target="_blank" rel="noopener noreferrer">Resosudarmo, Rezki, &amp; Effendi (2023, <em>Bulletin of Indonesian Economic Studies</em> 59(2):149-177)</a> membedah hambatan struktural Indonesia yang sudah mencapai elektrifikasi tinggi namun masih tertinggal pada kapasitas listrik terbarukan modern.</li>
         </ul>`,
       indicator: "Indikator", varCode: "Kode variabel", coverage: "Cakupan 2019 & 2023", globalMed: "Median global 2023", role: "Transformasi",
       leakText: (h) => `<p>(1) PDB per kapita PPP (uji Kruskal-Wallis eksternal H = ${h}, p &lt; 1e-24), tingkat urbanisasi, dan klasifikasi wilayah Bank Dunia tidak dipakai untuk membentuk klaster.</p><p style="margin-top:8px">(2) Data baseline 2019 maupun proyeksi 2027* ditransformasi dan distandardisasi dengan rata-rata serta simpangan baku 2023 sebelum dipetakan ke centroid terdekat, sehingga batas rezim tetap sama antarwaktu.</p>`,
-      footer: 'Sumber data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener">unstats.un.org/sdgs</a>) dan World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener">data.worldbank.org</a>).',
+      footer: 'Sumber data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener noreferrer">unstats.un.org/sdgs</a>) dan World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener noreferrer">data.worldbank.org</a>).',
       loadError: "Gagal memuat berkas data dashboard.",
       pathTitle: "Jalur perubahan 2019 ke 2023 (FANNY)",
       pathSub: "Klaster fuzzy atas perubahan 4 tahun keenam indikator, terpisah dari rezim 2023.",
@@ -1325,7 +1297,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       proj27Title: "Proyeksi 2027 dan potensi perpindahan rezim (horizon 4 tahun)",
       proj27Sub: "Dilatih dan divalidasi silang pada interval 2019 ke 2023, lalu diproyeksikan ke 2027 dari kondisi 2023.",
       proj27Lead: (nShift, accEn, accPers) => `Model Elastic Net 4-tahunan dilatih pada <strong>2019 ke 2023</strong> (akurasi rezim out-of-fold <strong class="num">${accEn}%</strong> vs persistensi <strong class="num">${accPers}%</strong>), lalu diisi fitur 2023 untuk memproyeksikan 2027. Sebanyak <strong>${nShift} negara</strong> diproyeksikan berpindah rezim (0 turun). <em>Catatan: proyeksi out-of-sample dengan asumsi pola 2019-2023 berlanjut; perhatikan margin centroid untuk membedakan perpindahan jelas vs tipis di perbatasan.</em>`,
-      proj27TargetLbl: "Indikator target proyeksi 2027",
       proj27Targets: [
         ["clean_cooking", "Memasak bersih (SDG 7.1.2, %)"],
         ["renew_share_tfec", "Pangsa EBT final (SDG 7.2.1, %)"],
@@ -1464,12 +1435,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       binaryK2: "Binary k = 2",
       chosenK4: "Chosen k = 4",
       whyTitle: "Alternative k = 2 & cross-method agreement (k = 4)",
-      why1: "Strictly on global internal indices, K-Means k = 2 scores higher (Silhouette 0.445; Davies-Bouldin 0.929; Calinski-Harabasz 163.4; Jaccard 0.976) than k = 4 (Silhouette 0.349; Davies-Bouldin 1.110; Calinski-Harabasz 120.8; Jaccard 0.953). Choosing k = 4 rests on three substantive and stability reasons:",
-      whyBullets: [
-        "<strong>Why k = 2 wins geometrically:</strong> the single widest gap in global data is a coarse binary split between energy-deficit economies (B1, 60 countries) and electrified economies (B2, 129 countries).",
-        "<strong>Why k = 2 is too coarse for policy analysis:</strong> B2 lumps clean-power leaders such as Norway and Sweden (R3) together with fossil-intensive emitters such as Qatar and Russia (R4), while B1 merges acute biomass poverty (R1, 5% median clean cooking) with mid-transition economies (R2, 44%).",
-        "<strong>Why specifically k = 4 (not k = 3 or k = 5):</strong> among multi-regime splits (k &ge; 3) that separate both the biomass paradox and fossil lock-in, bootstrap stability jumps sharply at k = 4 (Jaccard rises from 0.798 at k = 3 to a local peak of 0.953 with min 0.911; ARI with Ward's D2 is 0.795), whereas at k = 5 Silhouette drops sharply to 0.267. The k = 2 solution remains available as a transparent alternative on the map."
-      ],
       regimeExpTitle: "What is an energy-climate regime, and how are countries assigned to R1 to R4?",
       regimeExpLead: "In this study, a <strong>regime</strong> is not a single-indicator ranking or a political label, but a recurring structural profile across all six SDG 7 and SDG 13 indicators jointly (electricity access, clean cooking, renewable energy share, renewable power capacity, primary energy intensity, and CO2 per person). Countries in the same regime share similar transition constraints.",
       criteriaSummary: "Cluster assignment criteria for R1 to R4 across all four methods (no manual cut-offs)",
@@ -1552,14 +1517,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       litTitle: "Peer-reviewed journal foundation (2017-2025): why the Biomass Paradox?",
       litHtml: `<p style="margin-bottom:8px">The focus on the <strong>Biomass Paradox</strong>, joint six-indicator SDG 7 &amp; 13 modelling, country regime clustering, and the Indonesia-ASEAN spotlight is grounded in peer-reviewed journals from the last decade (2017-2025):</p>
         <ul class="why-list">
-          <li><strong>Traditional biomass distortion &amp; clean cooking (SDG 7.2.1 vs 7.1.2):</strong> <a href="https://doi.org/10.1038/s41467-021-26036-x" target="_blank" rel="noopener">Stoner et al. (2021, <em>Nature Communications</em> 12:5793)</a> model six household cooking fuels globally and show persistent firewood/charcoal reliance in low-income nations; <a href="https://doi.org/10.1016/j.esd.2017.11.003" target="_blank" rel="noopener">Rosenthal et al. (2017/2018, <em>Energy for Sustainable Development</em> 42:152-159)</a> call for integrated multi-indicator evaluation so clean cooking needs are not masked by aggregate metrics.</li>
-          <li><strong>Multivariate SDG 7 &amp; SDG 13 synergies and trade-offs:</strong> <a href="https://doi.org/10.1038/s41560-017-0036-5" target="_blank" rel="noopener">Fuso Nerini et al. (2017/2018, <em>Nature Energy</em> 3:10-15)</a> map synergies and trade-offs between energy and climate goals; <a href="https://doi.org/10.1016/j.esr.2019.01.006" target="_blank" rel="noopener">Gielen et al. (2019, <em>Energy Strategy Reviews</em> 24:38-50)</a> highlight the structural distinction between traditional biomass, modern renewable power capacity (<code>7.b.1</code>), and energy intensity reduction (<code>7.3.1</code>).</li>
-          <li><strong>Country-level regime clustering:</strong> <a href="https://doi.org/10.1016/j.apenergy.2022.119167" target="_blank" rel="noopener">He et al. (2022, <em>Applied Energy</em> 317:119167)</a> assess national renewable footprints under SDG 7 toward 2030, while <a href="https://doi.org/10.3390/app15031575" target="_blank" rel="noopener">Eşiyok &amp; Antmen (2025, <em>Applied Sciences</em> 15(3):1575)</a> apply multivariate K-Means clustering to classify countries by renewable growth and transition performance.</li>
-          <li><strong>Indonesia transition spotlight:</strong> <a href="https://doi.org/10.1080/00074918.2023.2238336" target="_blank" rel="noopener">Resosudarmo, Rezki, &amp; Effendi (2023, <em>Bulletin of Indonesian Economic Studies</em> 59(2):149-177)</a> examine Indonesia's structural bottlenecks where near-universal electrification coexists with lagging modern renewable generation.</li>
+          <li><strong>Traditional biomass distortion &amp; clean cooking (SDG 7.2.1 vs 7.1.2):</strong> <a href="https://doi.org/10.1038/s41467-021-26036-x" target="_blank" rel="noopener noreferrer">Stoner et al. (2021, <em>Nature Communications</em> 12:5793)</a> model six household cooking fuels globally and show persistent firewood/charcoal reliance in low-income nations; <a href="https://doi.org/10.1016/j.esd.2017.11.003" target="_blank" rel="noopener noreferrer">Rosenthal et al. (2017/2018, <em>Energy for Sustainable Development</em> 42:152-159)</a> call for integrated multi-indicator evaluation so clean cooking needs are not masked by aggregate metrics.</li>
+          <li><strong>Multivariate SDG 7 &amp; SDG 13 synergies and trade-offs:</strong> <a href="https://doi.org/10.1038/s41560-017-0036-5" target="_blank" rel="noopener noreferrer">Fuso Nerini et al. (2017/2018, <em>Nature Energy</em> 3:10-15)</a> map synergies and trade-offs between energy and climate goals; <a href="https://doi.org/10.1016/j.esr.2019.01.006" target="_blank" rel="noopener noreferrer">Gielen et al. (2019, <em>Energy Strategy Reviews</em> 24:38-50)</a> highlight the structural distinction between traditional biomass, modern renewable power capacity (<code>7.b.1</code>), and energy intensity reduction (<code>7.3.1</code>).</li>
+          <li><strong>Country-level regime clustering:</strong> <a href="https://doi.org/10.1016/j.apenergy.2022.119167" target="_blank" rel="noopener noreferrer">He et al. (2022, <em>Applied Energy</em> 317:119167)</a> assess national renewable footprints under SDG 7 toward 2030, while <a href="https://doi.org/10.3390/app15031575" target="_blank" rel="noopener noreferrer">Eşiyok &amp; Antmen (2025, <em>Applied Sciences</em> 15(3):1575)</a> apply multivariate K-Means clustering to classify countries by renewable growth and transition performance.</li>
+          <li><strong>Indonesia transition spotlight:</strong> <a href="https://doi.org/10.1080/00074918.2023.2238336" target="_blank" rel="noopener noreferrer">Resosudarmo, Rezki, &amp; Effendi (2023, <em>Bulletin of Indonesian Economic Studies</em> 59(2):149-177)</a> examine Indonesia's structural bottlenecks where near-universal electrification coexists with lagging modern renewable generation.</li>
         </ul>`,
       indicator: "Indicator", varCode: "Variable code", coverage: "2019 & 2023 coverage", globalMed: "2023 global median", role: "Transformation",
       leakText: (h) => `<p>(1) GDP per person PPP (external Kruskal-Wallis H = ${h}, p &lt; 1e-24), urbanisation and World Bank regions are excluded from cluster formation.</p><p style="margin-top:8px">(2) Both 2019 baseline values and 2027* projections are transformed and standardised with the 2023 means and standard deviations before nearest-centroid projection, so regime boundaries stay fixed over time.</p>`,
-      footer: 'Data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener">unstats.un.org/sdgs</a>) and World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener">data.worldbank.org</a>).',
+      footer: 'Data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener noreferrer">unstats.un.org/sdgs</a>) and World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener noreferrer">data.worldbank.org</a>).',
       loadError: "Could not load the dashboard data file.",
       pathTitle: "Change pathways, 2019 to 2023 (FANNY)",
       pathSub: "Fuzzy clusters of 4-year changes across all six indicators, kept separate from 2023 regimes.",
@@ -1578,7 +1543,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       proj27Title: "2027 projections and potential regime shifts (4-year horizon)",
       proj27Sub: "Trained and cross-validated on 2019 to 2023, then projected to 2027 from 2023 features.",
       proj27Lead: (nShift, accEn, accPers) => `A matched 4-year Elastic Net model is validated on <strong>2019 to 2023</strong> (out-of-fold regime accuracy <strong class="num">${accEn}%</strong> vs persistence <strong class="num">${accPers}%</strong>), then applied to 2023 features to project 2027. Overall, <strong>${nShift} economies</strong> are projected to shift regimes (0 regressing). <em>Note: out-of-sample projections assuming 2019-2023 dynamics persist; check centroid margins to distinguish clear shifts from borderline crossings.</em>`,
-      proj27TargetLbl: "2027 projection target indicator",
       proj27Targets: [
         ["clean_cooking", "Clean cooking (SDG 7.1.2, %)"],
         ["renew_share_tfec", "Renewable share (SDG 7.2.1, %)"],
@@ -3454,7 +3418,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     renderKpis();
     renderRegimeExplainer();
     renderRegimePills();
-    renderRegimeCards();
     renderEdaDiagnostics();
     renderModels();
     renderAseanAndTransition();
@@ -3561,9 +3524,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       GLOBAL.max[m.key] = Math.max(...vals);
     }
     GLOBAL.max.sil_width = Math.max(...DATA.countries.map((c) => c.sil_width));
-    $("country-list").innerHTML = [...DATA.countries]
-      .sort((a, b) => cName(a).localeCompare(cName(b)))
-      .map((c) => `<option value="${pickerLabel(c)}"></option>`).join("");
 
     $("app-state").hidden = true;
     $("panels-root").hidden = false;

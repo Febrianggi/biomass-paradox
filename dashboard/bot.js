@@ -1,5 +1,5 @@
 /*
-  "Tanya data": hybrid assistant for the Biomass Paradox Atlas.
+  BiOT: hybrid data assistant for the Biomass Paradox Atlas.
   - When WORKER_URL is configured, sends the question plus a compact full-189-country context
     from dashboard_data.json to the Cloudflare Worker proxy (Gemini primary, Groq failover).
   - When WORKER_URL is empty, offline, or the proxy is unavailable/rate-limited, falls back

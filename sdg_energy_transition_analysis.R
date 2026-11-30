@@ -1,10 +1,10 @@
 # ==============================================================================
-# Judul Analisis : Membongkar Paradoks Biomassa dan Trilema Transisi Energi-Iklim
-#                  Global (SDG 7 & SDG 13): Perbandingan Empat Metode Clustering,
-#                  Dinamika Rezim 2019-2023, dan Proyeksi 2027
-# Sumber Data    : UN SDG Indicators Database (https://unstats.un.org/sdgs/dataportal)
+# Analysis Title : Unpacking the Biomass Paradox and the Global Energy-Climate
+#                  Transition Trilemma (SDG 7 & SDG 13): Comparison of Four
+#                  Clustering Methods, 2019-2023 Regime Dynamics, and 2027 Projections
+# Data Sources   : UN SDG Indicators Database (https://unstats.un.org/sdgs/dataportal)
 #                  & World Bank Open Data (https://data.worldbank.org)
-# Seed           : 2026 (reprodusibilitas penuh seluruh analisis & bootstrap B=500)
+# Seed           : 2026 (full reproducibility across all analyses & B=500 bootstrap)
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -59,7 +59,7 @@ cat("ANALISIS DATA MINING: TRANSISI ENERGI BERSIH & AKSI IKLIM (SDG 7 & 13)\n")
 cat("======================================================================\n\n")
 
 # ==============================================================================
-# TAHAP 1: PERUMUSAN MASALAH & PEMERIKSAAN KUALITAS DATA
+# STAGE 1: PROBLEM FRAMING & DATA QUALITY AUDIT
 # ==============================================================================
 panel <- read_csv(
   file.path(data_dir, "sdg_energy_climate_panel_2023.csv"),
@@ -67,12 +67,12 @@ panel <- read_csv(
 )
 
 core_vars <- c(
-  "elec_access",      # X1: SDG 7.1.1 Akses listrik (% populasi)
-  "clean_cooking",    # X2: SDG 7.1.2 Akses memasak bersih (% populasi)
-  "renew_share_tfec", # X3: SDG 7.2.1 Pangsa EBT dlm konsumsi energi final (%)
-  "renew_cap_wpc",    # X4: SDG 7.b.1 Kapasitas pembangkit listrik EBT (Watt/kapita)
-  "energy_intensity", # X5: SDG 7.3.1 Intensitas energi primer (MJ / USD PPP 2021)
-  "co2_per_capita"    # X6: SDG 13 / 9.4.1 Emisi CO2 per kapita (ton CO2/kapita)
+  "elec_access",      # X1: SDG 7.1.1 Electricity access (% of population)
+  "clean_cooking",    # X2: SDG 7.1.2 Clean cooking access (% of population)
+  "renew_share_tfec", # X3: SDG 7.2.1 Renewable share of total final energy consumption (%)
+  "renew_cap_wpc",    # X4: SDG 7.b.1 Renewable electricity capacity (Watts per capita)
+  "energy_intensity", # X5: SDG 7.3.1 Primary energy intensity (MJ / 2021 PPP USD)
+  "co2_per_capita"    # X6: SDG 13 / 9.4.1 CO2 emissions per capita (tonnes CO2/capita)
 )
 
 n_dup <- sum(duplicated(panel[, c("iso3", "year")]))
@@ -112,7 +112,7 @@ cat("  - Ekonomi berdaulat lengkap (6 fitur):", nrow(d23),
     sprintf("(mencakup %.2f miliar jiwa)\n\n", sum(d23$population, na.rm = TRUE) / 1e9))
 
 # ==============================================================================
-# TAHAP 2: PERSIAPAN DATA, PENCEGAHAN KEBOCORAN DATA, & EKSPLORASI
+# STAGE 2: DATA PREPARATION, LEAKAGE PREVENTION, & EXPLORATION
 # ==============================================================================
 calc_skew <- function(x) {
   x <- x[!is.na(x)]
@@ -183,8 +183,8 @@ cat(sprintf("  - Statistik Hopkins: H = %.4f (> 0.75 menunjukkan struktur klaste
 cat(sprintf("  - Varians PCA      : PC1 = %.1f%%, PC2 = %.1f%%, PC3 = %.1f%% (Kumulatif 2 PC = %.1f%%)\n\n",
             100 * pca_var[1], 100 * pca_var[2], 100 * pca_var[3], 100 * sum(pca_var[1:2])))
 
-# Uji Sensitivitas Penanganan Missing Data (Imputasi PCA Reguler missMDA pada n=207 ekonomi
-# yang memiliki minimal 4 dari 6 indikator, dievaluasi pada 189 observasi bersama)
+# Missing-data sensitivity check (regularised PCA imputation via missMDA on n=207 economies
+# with at least 4 of 6 indicators observed, evaluated on the 189 shared complete cases)
 d23_partial <- d2023_all |> filter(rowSums(!is.na(across(all_of(core_vars)))) >= 4)
 X_part_tr   <- as.matrix(transform_features(d23_partial))
 imp_pca     <- missMDA::imputePCA(X_part_tr, ncp = 2, scale = TRUE)$completeObs
@@ -193,7 +193,7 @@ set.seed(2026)
 km_sens     <- kmeans(X_part_sc, centers = 4, nstart = 100, iter.max = 200)
 
 # ==============================================================================
-# TAHAP 3: PEMODELAN & EVALUASI 4 METODE DATA MINING - B = 500 BOOTSTRAP
+# STAGE 3: MODELLING & EVALUATION OF 4 CLUSTERING METHODS - B = 500 BOOTSTRAP
 # ==============================================================================
 calc_davies_bouldin <- function(X, cl) {
   labs <- sort(unique(cl))
@@ -215,7 +215,7 @@ calc_davies_bouldin <- function(X, cl) {
   mean(apply(R, 1, max))
 }
 
-# Fungsi pencocokan Jaccard per klaster dari partisi referensi clusterboot ke partisi tampilan
+# Match per-cluster Jaccard values from the clusterboot reference partition to the display partition
 match_jaccard_to_partition <- function(target_cl, boot_ref_cl, boot_means) {
   target_ids <- sort(unique(target_cl))
   ref_ids    <- sort(unique(boot_ref_cl))
@@ -227,6 +227,14 @@ match_jaccard_to_partition <- function(target_cl, boot_ref_cl, boot_means) {
     })
     boot_means[which.max(j_scores)]
   })
+}
+
+# Measure successful bootstrap replicates directly from the bootstrap result matrix (k x B_BOOT)
+count_measured_boot_ok <- function(boot_mat) {
+  as.integer(sum(colSums(!is.na(boot_mat)) > 0L))
+}
+count_measured_boot_complete <- function(boot_mat) {
+  as.integer(sum(colSums(is.na(boot_mat)) == 0L))
 }
 
 dist_euc <- dist(X23_scaled, method = "euclidean")
@@ -244,7 +252,7 @@ for (k in 2:6) {
   hc_cut  <- cutree(hc_tree, k = k)
   gmm_fit <- Mclust(X23_scaled, G = k, verbose = FALSE)
 
-  # Bootstrap B = 500 untuk K-Means (runs = 100, iter.max = 200 selaras dengan km_fit)
+  # B = 500 bootstrap for K-Means (runs = 100, iter.max = 200 matching km_fit)
   set.seed(2026)
   cb_km <- clusterboot(
     X23_scaled, B = B_BOOT, bootmethod = "boot",
@@ -262,10 +270,9 @@ for (k in 2:6) {
     clustermethod = hclustCBI, method = "ward.D2", k = k, count = FALSE
   )
 
-  # Bootstrap B = 500 penuh untuk GMM dengan pencatatan jumlah replikasi berhasil
+  # Full B = 500 bootstrap for GMM tracking successful replicates
   set.seed(2026)
   gmm_jac_mat <- matrix(NA_real_, nrow = k, ncol = B_BOOT)
-  gmm_ok <- 0L
   for (b in seq_len(B_BOOT)) {
     idx <- sample(seq_len(nrow(X23_scaled)), replace = TRUE)
     ub  <- unique(idx)
@@ -279,7 +286,6 @@ for (k in 2:6) {
         error = function(e) NULL
       )
       if (!is.null(pred_b)) {
-        gmm_ok <- gmm_ok + 1L
         orig_u <- gmm_fit$classification[ub]
         for (g in seq_len(k)) {
           A <- orig_u == g
@@ -295,20 +301,12 @@ for (k in 2:6) {
   }
   gmm_boot_vec <- rowMeans(gmm_jac_mat, na.rm = TRUE)
 
-  # Ukur langsung jumlah replikasi bootstrap berhasil dari matriks hasil bootstrap (k x B_BOOT)
-  count_measured_boot_ok <- function(boot_mat) {
-    as.integer(sum(colSums(!is.na(boot_mat)) > 0L))
-  }
-  count_measured_boot_complete <- function(boot_mat) {
-    as.integer(sum(colSums(is.na(boot_mat)) == 0L))
-  }
-
   km_ok  <- count_measured_boot_ok(cb_km$bootresult)
   pam_ok <- count_measured_boot_ok(cb_pam$bootresult)
   hc_ok  <- count_measured_boot_ok(cb_hc$bootresult)
   gmm_ok <- count_measured_boot_ok(gmm_jac_mat)
 
-  # Pastikan kesesuaian klaster referensi bootstrap ke partisi tampilan
+  # Align bootstrap reference cluster labels to the display partition
   km_jac_matched  <- match_jaccard_to_partition(km_fit$cluster,     cb_km$result$partition,  cb_km$bootmean)
   pam_jac_matched <- match_jaccard_to_partition(pam_fit$clustering, cb_pam$result$partition, cb_pam$bootmean)
   hc_jac_matched  <- match_jaccard_to_partition(hc_cut,             cb_hc$result$partition,  cb_hc$bootmean)
@@ -348,7 +346,7 @@ for (k in 2:6) {
 eval_table <- bind_rows(eval_rows) |> arrange(k, desc(silhouette))
 write_csv(eval_table, file.path(tab_dir, "table_04_model_comparison.csv"))
 
-# Verifikasi ketat bahwa partisi referensi clusterboot K-Means k=4 identik 100% dengan km_fit
+# Strictly verify that the K-Means k=4 clusterboot reference partition matches km_fit 100%
 ari_km4_cb <- mclust::adjustedRandIndex(models_by_k[["4"]]$KMeans$cl, models_by_k[["4"]]$KMeans$cb_part)
 stopifnot("Partisi KMeans k=4 dan referensi clusterboot tidak identik!" = abs(ari_km4_cb - 1.0) < 1e-12)
 
@@ -357,7 +355,7 @@ cat("[Tahap 3] Perbandingan Optimum Biner Kasar (k=2) vs Puncak Multi-Rezim (k=4
 print(eval_table |> filter(k %in% c(2, 4)))
 cat("\n")
 
-# Diagnostik Konsentrasi Batas Atas 100% & Sensitivitas Spesifikasi Kovarians GMM (k = 4)
+# 100% ceiling concentration diagnostics & GMM covariance specification sensitivity (k = 4)
 gmm4_vev <- models_by_k[["4"]]$GMM$fit
 gmm4_eii <- Mclust(X23_scaled, G = 4, modelNames = "EII", verbose = FALSE)
 sig_arr  <- gmm4_vev$parameters$variance$sigma
@@ -392,7 +390,7 @@ cat("[Tahap 3] Diagnostik Konsentrasi Batas Atas & Sensitivitas Kovarians GMM (k
 print(gmm_ceiling_diag |> select(spesifikasi_gmm, n_negara, var_elec_access, var_clean_cook, silhouette_k4, ari_vs_kmeans4))
 cat("\n")
 
-# Penyelarasan urutan label rezim k=4 (R1 s/d R4) dan alternatif biner k=2 (B1 s/d B2)
+# Deterministic label ordering for k=4 regimes (R1 to R4) and k=2 binary alternative (B1 to B2)
 order_regime_labels <- function(raw_cl, df_ref) {
   agg <- df_ref |>
     mutate(raw_cl = raw_cl) |>
@@ -413,7 +411,7 @@ order_regime_labels <- function(raw_cl, df_ref) {
 
 k2_models <- models_by_k[["2"]]
 k2_means  <- tapply(d23$elec_access, k2_models$KMeans$cl, mean)
-k2_perm   <- as.integer(names(sort(k2_means))) # B1 = defisit akses, B2 = terelektrifikasi
+k2_perm   <- as.integer(names(sort(k2_means))) # B1 = access-deficit, B2 = electrified
 k2_map    <- setNames(1:2, k2_perm)
 cl_k2_ord <- unname(k2_map[as.character(k2_models$KMeans$cl)])
 jac_k2_ord <- round(k2_models$KMeans$jac[k2_perm], 4)
@@ -436,16 +434,16 @@ dimnames(ari_mat) <- list(names(cl4_list), names(cl4_list))
 ari_df <- as_tibble(ari_mat, rownames = "metode")
 write_csv(ari_df, file.path(tab_dir, "table_05_ari_agreement_between_methods.csv"))
 
-# Sensitivitas imputasi missMDA: model di-fit pada n=207 ekonomi, ARI dihitung pada 189 kasus bersama
+# missMDA imputation sensitivity: fit on n=207 economies, ARI computed on 189 shared complete cases
 sens_ord <- order_regime_labels(km_sens$cluster[match(d23$iso3, d23_partial$iso3)], d23)
 ari_sens <- mclust::adjustedRandIndex(km4_ord$aligned, sens_ord$aligned)
 cat(sprintf("[Validasi Sensitivitas] ARI pada %d negara bersama (fit Complete-Case n=%d vs fit Imputasi PCA missMDA n=%d): %.4f\n\n",
             nrow(d23), nrow(d23), nrow(d23_partial), ari_sens))
 
 # ==============================================================================
-# TAHAP 4: INTERPRETASI REZIM (k=4 & ALTERNATIF k=2), DINAMIKA 2019-2023, & ASEAN
+# STAGE 4: REGIME INTERPRETATION (k=4 & k=2 ALTERNATIVE), 2019-2023 DYNAMICS, & ASEAN
 # ==============================================================================
-# Tabel 10: Profil Alternatif Dua Rezim (k = 2) & Hubungan Bersarang terhadap k = 4
+# Table 10: Two-regime alternative profile (k = 2) and nested composition against k = 4
 k2_profiles <- d23 |>
   mutate(regime_k2 = cl_k2_ord, regime_k4 = km4_ord$aligned) |>
   group_by(regime_k2) |>
@@ -628,7 +626,7 @@ cat("\n[Tahap 4] Matriks Migrasi Rezim Energi-Iklim Global (2019 -> 2023):\n")
 print(mig_matrix)
 
 # ==============================================================================
-# TAHAP 5: VISUALISASI STATIS (PNG 300 DPI)
+# STAGE 5: STATIC VISUALISATIONS (300 DPI PNG)
 # ==============================================================================
 pal_regime <- c(
   "R1" = "#B45309",
@@ -805,9 +803,9 @@ p6 <- ggplot(mig_long, aes(x = kode_2023, y = factor(kode_2019, levels = paste0(
 ggsave(file.path(fig_dir, "fig06_migration_matrix_2019_2023.png"), p6, width = 8.5, height = 6, dpi = 300)
 
 # ==============================================================================
-# TAHAP 5B: JALUR PERUBAHAN 2019-2023 (FANNY)
+# STAGE 5B: 2019-2023 CHANGE PATHWAYS (FANNY)
 # ==============================================================================
-# Kohort: 189 negara yang sama (lengkap 2019 & 2023), nilai mentah tanpa pembulatan dari migration_df.
+# Cohort: same 189 economies (complete in 2019 & 2023), unrounded raw differences from migration_df.
 chg_raw <- with(migration_df, data.frame(
   d_elec   = elec_2023 - elec_2019,
   d_cook   = cooking_2023 - cooking_2019,
@@ -816,7 +814,7 @@ chg_raw <- with(migration_df, data.frame(
   d_int    = energy_int_2023 - energy_int_2019,
   d_co2    = co2_pc_2023 - co2_pc_2019
 ))
-# Fitur utama: selisih poin persen untuk tiga pangsa, selisih log1p untuk tiga fitur miring
+# Primary features: percentage-point differences for the three shares, log1p differences for the three skewed features
 chg_feat <- transform(chg_raw,
   d_cap = log1p(migration_df$renew_cap_2023) - log1p(migration_df$renew_cap_2019),
   d_int = log1p(migration_df$energy_int_2023) - log1p(migration_df$energy_int_2019),
@@ -830,9 +828,9 @@ Z_chg <- scale(chg_feat)
 Z_raw <- scale(chg_raw)
 rownames(Z_chg) <- rownames(Z_raw) <- migration_df$iso3
 
-# Eksponen keanggotaan: nilai terbesar dari grid yang memberi k klaster tegas berbeda untuk semua k = 2..6.
-# Grid ini dan ambang struktur lemah di bawah adalah pilihan eksploratif yang dibuat setelah fit awal.
-# Bawaan fanny (2) menghasilkan keanggotaan seragam 1/k pada data ini, sehingga dilaporkan sebagai degenerasi.
+# Membership exponent: largest value from the grid yielding k distinct crisp clusters across all k = 2..6.
+# This grid and the weak-structure thresholds below are exploratory choices made after initial fits.
+# FANNY's default (2) collapses to uniform 1/k memberships on this dataset, so it is reported as degenerate.
 memb_grid <- c(2, 1.7, 1.5, 1.3, 1.2)
 fanny_fit <- function(Z, k, r) suppressWarnings(fanny(Z, k, memb.exp = r, maxit = 1000))
 memb_check <- sapply(memb_grid, function(r) all(sapply(2:6, function(k) length(unique(fanny_fit(Z_chg, k, r)$clustering)) == k)))
@@ -842,7 +840,7 @@ stopifnot("Tidak ada eksponen keanggotaan yang menghasilkan k klaster!" = !is.na
 perms <- function(v) if (length(v) <= 1) list(v) else
   do.call(c, lapply(seq_along(v), function(i) lapply(perms(v[-i]), function(p) c(v[i], p))))
 align_labels <- function(lab, ref, k) {
-  # Label sampel ulang dipetakan ke label referensi dengan permutasi yang memaksimalkan kecocokan
+  # Map resample labels onto reference labels using the permutation that maximises agreement
   P <- perms(seq_len(k))
   best <- P[[which.max(vapply(P, function(p) sum(p[lab] == ref), numeric(1)))]]
   best[lab]
@@ -899,13 +897,13 @@ path_eval <- bind_rows(lapply(path_configs, function(cfg) bind_rows(lapply(2:6, 
 }))))
 write_csv(path_eval, file.path(tab_dir, "table_12_change_pathways_k_comparison.csv"))
 
-# Aturan pemilihan: FANNY pada fitur utama, ukuran klaster minimum >= 10, Jaccard rerata tertinggi.
-# Struktur dilaporkan lemah bila Silhouette < 0,25 (Kaufman & Rousseeuw, 1990) atau Jaccard < 0,75 (Hennig, 2007).
+# Selection rule: FANNY on primary features, minimum cluster size >= 10, highest mean Jaccard.
+# Structure is flagged as weak if Silhouette < 0.25 (Kaufman & Rousseeuw, 1990) or Jaccard < 0.75 (Hennig, 2007).
 cand <- path_eval |> filter(metode == "FANNY", fitur == "log_diff_std", n_klaster_tegas == k, ukuran_min >= 10)
 K_PATH <- cand$k[which.max(cand$jaccard_rerata)]
 path_weak <- with(cand[which.max(cand$jaccard_rerata), ], silhouette < 0.25 || jaccard_rerata < 0.75)
 fz <- path_fits[[paste("FANNY", "log_diff_std", K_PATH)]]
-# Urutan jalur: median kenaikan memasak bersih menurun (P1 = kenaikan terbesar)
+# Pathway ordering: descending median clean-cooking gain (P1 = largest increase)
 path_order <- order(-tapply(chg_raw$d_cook, fz$cl, median), -tabulate(fz$cl, K_PATH))
 path_id <- match(fz$cl, path_order)
 U_path <- fz$U[, path_order, drop = FALSE]
@@ -944,12 +942,12 @@ cat(sprintf("  ARI jalur vs PAM = %.4f, vs FANNY selisih mentah = %.4f, vs rezim
 print(path_profiles |> select(pathway, n_negara, keanggotaan_rerata, starts_with("med_")))
 
 # ==============================================================================
-# TAHAP 5C: PROYEKSI 2027 HORIZON 4 TAHUN (2019 -> 2023 -> 2027) & PERPINDAHAN REZIM
+# STAGE 5C: 4-YEAR 2027 PROJECTION (2019 -> 2023 -> 2027) & REGIME MIGRATION
 # ==============================================================================
-# Data resmi UNSD & World Bank tahun 2025-2026 belum tersedia (0 baris pada seri SDG 7),
-# sementara 2024 kehilangan separuh negara pada 7.2.1 & 7.3.1. Tahun 2019 lengkap 189/189,
-# sehingga horizon 4 tahun (2019 -> 2023) dipakai untuk validasi silang 10 lipatan dan
-# memproyeksikan 2027 (2023 + 4) pada keenam indikator serta posisi rezim pada centroid 2023.
+# Official UNSD & World Bank 2025-2026 series are not yet published (0 rows on SDG 7),
+# while 2024 drops half of economies on 7.2.1 & 7.3.1. 2019 is 189/189 complete, so the
+# matched 4-year horizon (2019 -> 2023) is used for 10-fold CV and to project 2027 (2023 + 4)
+# across all six indicators and regime assignments against the 2023 centroids.
 K_OUTER <- 10L
 alpha_grid <- seq(0.1, 1, by = 0.1)
 set.seed(2026)
@@ -979,12 +977,12 @@ X23_fc <- with(migration_df, cbind(
 ))
 
 target_specs_2027 <- list(
-  list(id = "clean_cooking",    col_x = "cook",    y23 = migration_df$cooking_2023,     y19 = d19$clean_cooking,     log_scale = FALSE, clip_max = 100, unit = "pp"),
-  list(id = "renew_share_tfec", col_x = "rshare",  y23 = migration_df$renew_share_2023, y19 = d19$renew_share_tfec,  log_scale = FALSE, clip_max = 100, unit = "pp"),
-  list(id = "energy_intensity", col_x = "log_int", y23 = migration_df$energy_int_2023,  y19 = d19$energy_intensity,  log_scale = TRUE,  clip_max = Inf, unit = "MJ/$"),
-  list(id = "elec_access",      col_x = "elec",    y23 = migration_df$elec_2023,        y19 = d19$elec_access,       log_scale = FALSE, clip_max = 100, unit = "pp"),
-  list(id = "renew_cap_wpc",    col_x = "log_cap", y23 = migration_df$renew_cap_2023,   y19 = d19$renew_cap_wpc,     log_scale = TRUE,  clip_max = Inf, unit = "W/cap"),
-  list(id = "co2_per_capita",   col_x = "log_co2", y23 = migration_df$co2_pc_2023,      y19 = d19$co2_per_capita,    log_scale = TRUE,  clip_max = Inf, unit = "t/cap")
+  list(id = "clean_cooking",    col_x = "cook",    y23 = migration_df$cooking_2023,     log_scale = FALSE, clip_max = 100, unit = "pp"),
+  list(id = "renew_share_tfec", col_x = "rshare",  y23 = migration_df$renew_share_2023, log_scale = FALSE, clip_max = 100, unit = "pp"),
+  list(id = "energy_intensity", col_x = "log_int", y23 = migration_df$energy_int_2023,  log_scale = TRUE,  clip_max = Inf, unit = "MJ/$"),
+  list(id = "elec_access",      col_x = "elec",    y23 = migration_df$elec_2023,        log_scale = FALSE, clip_max = 100, unit = "pp"),
+  list(id = "renew_cap_wpc",    col_x = "log_cap", y23 = migration_df$renew_cap_2023,   log_scale = TRUE,  clip_max = Inf, unit = "W/cap"),
+  list(id = "co2_per_capita",   col_x = "log_co2", y23 = migration_df$co2_pc_2023,      log_scale = TRUE,  clip_max = Inf, unit = "t/cap")
 )
 
 back_clip <- function(val, spec) {
@@ -1034,7 +1032,7 @@ for (ti in seq_along(target_specs_2027)) {
     c(mean(d), ci)
   }
 
-  # Fit penuh 2019 -> 2023 lalu proyeksikan ke 2027 memakai fitur 2023
+  # Fit full 2019 -> 2023 model, then project to 2027 using 2023 features
   set.seed(2026 + ti * 100)
   tn_full <- tune_enet(X19, y_mod, sample(rep(1:10, length.out = nrow(X19))))
   pred27_mod <- as.numeric(predict(tn_full$cv, X23_fc, s = "lambda.min"))
@@ -1065,7 +1063,7 @@ for (ti in seq_along(target_specs_2027)) {
 fc27_cv_tbl <- bind_rows(fc27_cv_rows)
 write_csv(fc27_cv_tbl, file.path(tab_dir, "table_15_forecast_2027_cv_metrics.csv"))
 
-# Validasi out-of-fold perpindahan rezim (2019 -> 2023) & proyeksi rezim 2027 pada centroid 2023
+# Out-of-fold regime migration validation (2019 -> 2023) & 2027 regime projection onto 2023 centroids
 project_to_2023_regimes <- function(df6) {
   Z <- scale(transform_features(df6), center = mu_2023, scale = sd_2023)
   dists <- t(apply(Z, 1, function(r) sqrt(rowSums(sweep(centers_km4, 2, r)^2))))
@@ -1144,15 +1142,15 @@ cat(sprintf("\n[Tahap 5C] Proyeksi perpindahan rezim 2023 -> 2027: %d negara dip
 print(proj27_df |> filter(berubah_2027) |> select(iso3, country_en, kode_2023, kode_2027, margin_centroid_2027, d_elec_23_27, d_cook_23_27, d_rshare_23_27, d_int_23_27, d_co2_23_27))
 
 # ==============================================================================
-# TAHAP 6: EKSPOR JSON & PETA SVG ROBINSON UNTUK DASHBOARD INTERAKTIF
+# STAGE 6: JSON & ROBINSON SVG MAP EXPORT FOR INTERACTIVE DASHBOARD
 # ==============================================================================
 sf_use_s2(FALSE)
 robin_crs <- "+proj=robin +lon_0=0 +x_0=0 +y_0=0 +datum=WGS84 +units=m +no_defs"
-# Kebijakan batas: Natural Earth 1:50m (de facto), dikoreksi ke batas negara yang diakui PBB.
-# - Krimea & Sevastopol (UA-43, UA-40) -> Ukraina (Resolusi MU PBB 68/262).
-# - Wilayah pecahan tanpa kode ISO 3166-1 -> negara induk: Somaliland -> SOM, Siprus Utara -> CYP.
-# - Wilayah bersengketa lain (Sahara Barat, Kosovo, Siachen, garis kontrol Kashmir) dan dependensi
-#   yang berkode sendiri digambar terpisah sebagai "tanpa data" kecuali termasuk 189 negara analisis.
+# Border policy: Natural Earth 1:50m (de facto), adjusted to UN-recognised national borders.
+# - Crimea & Sevastopol (UA-43, UA-40) -> Ukraine (UN General Assembly Resolution 68/262).
+# - Breakaway territories without ISO 3166-1 codes -> parent state: Somaliland -> SOM, Northern Cyprus -> CYP.
+# - Other disputed areas (Western Sahara, Kosovo, Siachen, Kashmir LoC) and separately coded dependencies
+#   are drawn separately as "no data" unless included in the 189 analysed economies.
 fold_iso3 <- c(SOL = "SOM", CYN = "CYP")
 world_src <- ne_countries(scale = "medium", returnclass = "sf") |>
   filter(adm0_a3 != "ATA") |>
@@ -1165,15 +1163,15 @@ crimea <- st_as_sf(rnaturalearthdata::states50) |>
   st_transform(robin_crs)
 stopifnot("Poligon Krimea (UA-43, UA-40) tidak ditemukan!" = !st_is_empty(crimea))
 
-# Sederhanakan jaringan batas SEKALI agar dua negara bertetangga berbagi garis yang identik
-# (tanpa celah/tumpang tindih), lalu bentuk ulang poligon dan beri label dari sumber aslinya.
+# Simplify the border network ONCE so adjacent countries share identical edges
+# (no gaps/overlaps), then rebuild polygons and transfer labels from the original source.
 edges <- st_geometry(world_src) |> st_boundary() |> st_union() |> st_line_merge() |>
   st_simplify(dTolerance = 25000, preserveTopology = TRUE)
 faces <- st_sf(geometry = st_collection_extract(st_polygonize(edges), "POLYGON"))
 faces$face <- seq_len(nrow(faces))
-# Label = negara dengan tumpang tindih terluas. Muka dengan porsi daratan <25% adalah perairan yang
-# tertutup garis pantai (Laut Kaspia 1%, Pamlico Sound 15%) dan dibuang; pulau tipis/atol yang
-# bergeser karena simplifikasi tetap >=28% (Bahama, Kiribati, Diego Garcia).
+# Label = country with largest overlap area. Faces with <25% land share are enclosed water bodies
+# (Caspian Sea 1%, Pamlico Sound 15%) and are dropped; thin islands/atolls shifted by
+# simplification still retain >=28% overlap (Bahamas, Kiribati, Diego Garcia).
 face_lab <- st_intersection(faces, world_src["iso3_map"]) |>
   mutate(a = as.numeric(st_area(geometry))) |>
   st_drop_geometry() |>
@@ -1198,7 +1196,7 @@ geom_to_svg <- function(geom, bb, W, H) {
   if (st_is_empty(geom)) return("")
   xy <- st_coordinates(geom)
   if (nrow(xy) < 3) return("")
-  # Semua kolom L (cincin, poligon, fitur): tiap batas luar & lubang menjadi subpath sendiri
+  # All L columns (ring, polygon, feature): each outer boundary and hole becomes its own subpath
   ring_id <- do.call(paste, c(as.data.frame(xy[, -(1:2), drop = FALSE]), sep = "_"))
   rings <- split(seq_len(nrow(xy)), ring_id)
   parts <- vapply(rings, function(idx) {
@@ -1219,7 +1217,7 @@ map_df <- tibble(iso3 = world_sf$iso3_map, name_map = world_sf$name, d = svg_pat
   group_by(iso3) |>
   summarise(name_map = first(name_map), d = paste(d, collapse = " "), .groups = "drop")
 
-# Pemeriksaan geometri peta
+# Map geometry checks
 svg_rings <- function(d) regmatches(d, gregexpr("M[^MZ]*Z", d))[[1]]
 ring_pts <- function(s) sort(unique(strsplit(trimws(gsub("[MLZ]", " ", s)), "\\s+")[[1]]))
 lso_rings <- svg_rings(map_df$d[map_df$iso3 == "LSO"])
