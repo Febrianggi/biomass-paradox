@@ -199,8 +199,12 @@ Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transi
 ├── worker/
 │   ├── worker.js      proxy Cloudflare Worker opsional (Gemini utama, Groq cadangan)
 │   └── wrangler.toml
-└── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
+├── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
+├── CHANGELOG.md       riwayat perubahan per commit (English)
+└── CHANGELOG.id.md    riwayat perubahan per commit (Bahasa Indonesia)
 ```
+
+Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Cara mereproduksi dan menjalankan di lokal
 

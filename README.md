@@ -199,8 +199,12 @@ All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_ana
 ├── worker/
 │   ├── worker.js      optional Cloudflare Worker proxy (Gemini primary, Groq failover)
 │   └── wrangler.toml
-└── index.html         bilingual landing page linking to dashboard/
+├── index.html         bilingual landing page linking to dashboard/
+├── CHANGELOG.md       commit-by-commit change history (English)
+└── CHANGELOG.id.md    commit-by-commit change history (Bahasa Indonesia)
 ```
+
+See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the full commit history.
 
 ## How to reproduce and run locally
 
