@@ -6,458 +6,753 @@ Commit-by-commit change history and modified files in this repository (newest fi
 
 Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
-## `8aeef68` · 2026-11-30 — Animate dashboard charts and scroll to active tab panel
+## Contents
 
-- **Summary:** Added chart entry animations and automatic scrolling to the selected tab panel in `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+- [2026-12-07 — Standardize control pill, animated theme toggle, and detailed changelogs](#2026-12-07-standardize-control-pill-animated-theme-toggle-and-detailed-changelogs)
+- [`6b8e71d` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#6b8e71d-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
+- [`8aeef68` · 2026-11-30 — Animate dashboard charts and scroll to active tab panel](#8aeef68-2026-11-30-animate-dashboard-charts-and-scroll-to-active-tab-panel)
+- [`6fa3376` · 2026-11-30 — Clean unused CSS/i18n rules, fix download script bug, and translate R comments](#6fa3376-2026-11-30-clean-unused-cssi18n-rules-fix-download-script-bug-and-translate-r-comments)
+- [`3e76088` · 2026-11-28 — Introduce BiOT assistant and fixed hero on phone](#3e76088-2026-11-28-introduce-biot-assistant-and-fixed-hero-on-phone)
+- [`e8f8ed9` · 2026-11-27 — Open landing page with forest video intro](#e8f8ed9-2026-11-27-open-landing-page-with-forest-video-intro)
+- [`e55eaf7` · 2026-11-27 — Add bot icon and entry notification nudge for dashboard assistant](#e55eaf7-2026-11-27-add-bot-icon-and-entry-notification-nudge-for-dashboard-assistant)
+- [`70eaf9e` · 2026-11-26 — Simplify dashboard narrative copy](#70eaf9e-2026-11-26-simplify-dashboard-narrative-copy)
+- [`fdbc9fc` · 2026-11-26 — Move regime-shift legends for migration matrices](#fdbc9fc-2026-11-26-move-regime-shift-legends-for-migration-matrices)
+- [`a58ee1c` · 2026-11-26 — Balance card heights, streamline Model Evaluation, and animate CV table selection](#a58ee1c-2026-11-26-balance-card-heights-streamline-model-evaluation-and-animate-cv-table-selection)
+- [`4418b65` · 2026-11-26 — Reorganize 2019-2027 & ASEAN tab, add roster modal, and link CV table to forecast plot](#4418b65-2026-11-26-reorganize-2019-2027--asean-tab-add-roster-modal-and-link-cv-table-to-forecast-plot)
+- [`2e9039d` · 2026-11-26 — Rename 2023 panel CSV and remove remaining 2015 references](#2e9039d-2026-11-26-rename-2023-panel-csv-and-remove-remaining-2015-references)
+- [`468e48a` · 2026-11-26 — Standardize 2019-2027 pipeline, upgrade PCA biplot quadrants, and add literature foundation](#468e48a-2026-11-26-standardize-2019-2027-pipeline-upgrade-pca-biplot-quadrants-and-add-literature-foundation)
+- [`32bb661` · 2026-11-26 — Add 2027 multi-target Elastic Net projections](#32bb661-2026-11-26-add-2027-multi-target-elastic-net-projections)
+- [`62ee948` · 2026-11-26 — Remove redundant legend hint text in dashboard](#62ee948-2026-11-26-remove-redundant-legend-hint-text-in-dashboard)
+- [`c625c02` · 2026-11-26 — Enhance dashboard plot interactions and features](#c625c02-2026-11-26-enhance-dashboard-plot-interactions-and-features)
+- [`3e0c68c` · 2026-11-26 — Expand explanations of analysis findings](#3e0c68c-2026-11-26-expand-explanations-of-analysis-findings)
+- [`eff078c` · 2026-11-26 — Add continent map scopes with dynamic regime counts and stable topbar](#eff078c-2026-11-26-add-continent-map-scopes-with-dynamic-regime-counts-and-stable-topbar)
+- [`49c8327` · 2026-11-26 — Rewrite README with dashboard guide and assistant instructions](#49c8327-2026-11-26-rewrite-readme-with-dashboard-guide-and-assistant-instructions)
+- [`e055348` · 2026-11-26 — Align Indonesian and English country names to ISO 3166-1 (part 2)](#e055348-2026-11-26-align-indonesian-and-english-country-names-to-iso-3166-1-part-2)
+- [`f6131e7` · 2026-11-26 — Simplify assistant welcome message](#f6131e7-2026-11-26-simplify-assistant-welcome-message)
+- [`081cd2c` · 2026-11-26 — Align country names to ISO 3166-1, add Alpha-2 support, and polish assistant](#081cd2c-2026-11-26-align-country-names-to-iso-3166-1-add-alpha-2-support-and-polish-assistant)
+- [`f57735a` · 2026-11-25 — Refine English brand tag text on dashboard](#f57735a-2026-11-25-refine-english-brand-tag-text-on-dashboard)
+- [`9a1e38a` · 2026-11-25 — Refine brand tag text in dashboard header](#9a1e38a-2026-11-25-refine-brand-tag-text-in-dashboard-header)
+- [`34d328f` · 2026-11-25 — Adjust assistant footer labels in dashboard/bot.js](#34d328f-2026-11-25-adjust-assistant-footer-labels-in-dashboardbotjs)
+- [`79a6e1f` · 2026-11-25 — Add hybrid AI and typo-tolerant local data assistant with Cloudflare Worker proxy](#79a6e1f-2026-11-25-add-hybrid-ai-and-typo-tolerant-local-data-assistant-with-cloudflare-worker-proxy)
+- [`edf27f4` · 2026-11-25 — Blend dashboard masthead gradient in light theme](#edf27f4-2026-11-25-blend-dashboard-masthead-gradient-in-light-theme)
+- [`31842ad` · 2026-11-25 — Simplify landing page eyebrow and footer text](#31842ad-2026-11-25-simplify-landing-page-eyebrow-and-footer-text)
+- [`3db6f34` · 2026-11-25 — Unify favicon and synchronize dashboard/landing updates](#3db6f34-2026-11-25-unify-favicon-and-synchronize-dashboardlanding-updates)
+- [`cc91510` · 2026-11-25 — Launch Biomass Paradox landing page, visual assets, and data assistant](#cc91510-2026-11-25-launch-biomass-paradox-landing-page-visual-assets-and-data-assistant)
+- [`6c8ade4` · 2026-11-25 — Redesign energy dashboard and fix table and matrix interactions](#6c8ade4-2026-11-25-redesign-energy-dashboard-and-fix-table-and-matrix-interactions)
+- [`462e15e` · 2026-11-25 — Improve country hover outline contrast in both map themes](#462e15e-2026-11-25-improve-country-hover-outline-contrast-in-both-map-themes)
+- [`702de03` · 2026-11-25 — Add transition pathways, clean predictions, and dashboard selection improvements](#702de03-2026-11-25-add-transition-pathways-clean-predictions-and-dashboard-selection-improvements)
+- [`37529e5` · 2026-11-24 — Redesign energy dashboard and correct interactive country boundaries](#37529e5-2026-11-24-redesign-energy-dashboard-and-correct-interactive-country-boundaries)
+- [`166b3bc` · 2026-11-24 — Standardize English filenames, dashboard scripts, and bilingual documentation](#166b3bc-2026-11-24-standardize-english-filenames-dashboard-scripts-and-bilingual-documentation)
+- [`45ab277` · 2026-11-24 — Revert filename and documentation standardization commit](#45ab277-2026-11-24-revert-filename-and-documentation-standardization-commit)
+- [`373af91` · 2026-11-24 — Standardize filenames to English and clean up dashboard and script text](#373af91-2026-11-24-standardize-filenames-to-english-and-clean-up-dashboard-and-script-text)
+- [`07480e3` · 2026-11-24 — Rewrite README and add Indonesian README](#07480e3-2026-11-24-rewrite-readme-and-add-indonesian-readme)
+- [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
+- [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## `6fa3376` · 2026-11-30 — Clean up unused CSS/i18n rules, fix download script bug, and translate R comments
+## 2026-12-07: Standardize control pill, animated theme toggle, and detailed changelogs
 
-- **Summary:** Removed unused CSS and i18n keys in `dashboard/index.html`, `index.html`, and `dashboard/bot.js`, fixed a bug in `download_sdg_data.R`, and standardized R script comments in English.
-- **Changed files (5):**
-  - `M` `dashboard/bot.js`
-  - `M` `dashboard/index.html`
-  - `M` `download_sdg_data.R`
-  - `M` `index.html`
-  - `M` `sdg_energy_transition_analysis.R`
+Unified the language switcher and theme toggle inside a frosted `.control-pill` with an animated moon/sun button across both the landing page and dashboard, and overhauled the bilingual changelogs with clickable navigation and per-commit breakdowns.
 
-## `3e76088` · 2026-11-28 — Introduce BiOT data assistant and mobile fixed hero
+### What changed
 
-- **Summary:** Named and branded the dashboard assistant as BiOT with a dedicated icon (`dashboard/img/biot-96.webp`), updated assistant prompts and responses (`dashboard/bot.js`, `worker/worker.js`), refined mobile hero layout in `index.html`, and documented BiOT in both READMEs.
-- **Changed files (7):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/bot.js`
-  - `A` `dashboard/img/biot-96.webp`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
-  - `M` `worker/worker.js`
+- **Unified control pill and theme toggle (`index.html`, `dashboard/index.html`):** Replaced the `.icon-btn` toggle with the circular `.theme-btn` inside `.control-pill` (matching `ind-flood-vuln`), adding `.theme-icons` SVG rotation/scale transitions, `.is-animating` ripple ring, and `prefers-reduced-motion` rules.
+- **Theme state synchronization (`index.html`, `dashboard/index.html`):** Added `syncThemeState()` and a `matchMedia('(prefers-color-scheme: dark)')` listener so `document.documentElement.dataset.theme` and `aria-pressed` stay aligned with `meta[name="color-scheme"]` and `localStorage`.
+- **Changelog overhaul (`CHANGELOG.md`, `CHANGELOG.id.md`):** Backfilled commit `6b8e71d`, added clickable `## Contents` / `## Daftar Isi` anchors, narrative overviews, `What changed` / `Ringkasan perubahan` bullets, and annotated `A`/`M`/`D`/`R` file lists.
 
-## `e8f8ed9` · 2026-11-27 — Open landing page with forest video intro
+### Changed files (4)
 
-- **Summary:** Added desktop/mobile forest intro videos and poster (`media/forest-intro.mp4`, `media/forest-intro-mobile.mp4`, `media/forest-intro.webp`) controlled by `forest-intro.js` on `index.html`, and updated both READMEs.
-- **Changed files (7):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `A` `forest-intro.js`
-  - `M` `index.html`
-  - `A` `media/forest-intro-mobile.mp4`
-  - `A` `media/forest-intro.mp4`
-  - `A` `media/forest-intro.webp`
+- `M` `CHANGELOG.id.md` — Overhauled Indonesian changelog with ToC, backfilled hash, and annotated file history
+- `M` `CHANGELOG.md` — Overhauled English changelog with ToC, backfilled hash, and annotated file history
+- `M` `dashboard/index.html` — Wrapped ID/EN switcher and animated circular theme button in .control-pill with syncThemeState()
+- `M` `index.html` — Wrapped landing-page ID/EN switcher and animated theme toggle in .control-pill with syncThemeState()
 
-## `e55eaf7` · 2026-11-27 — Add bot icon and entry notification nudge for dashboard assistant
+## `6b8e71d` (2026-12-06): Add bilingual per-commit changelogs and link from READMEs
 
-- **Summary:** Added a launcher icon and entry notification prompt for the data assistant in `dashboard/bot.js`, `dashboard/index.html`, and `index.html`.
-- **Changed files (3):**
-  - `M` `dashboard/bot.js`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
+Introduced initial commit-by-commit changelogs in English and Indonesian covering all 38 prior commits and linked them from both README files.
 
-## `70eaf9e` · 2026-11-26 — Simplify dashboard narrative copy
+### What changed
 
-- **Summary:** Condensed narrative text and explanations across `dashboard/index.html` for clearer reading.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+- **Bilingual changelogs (`CHANGELOG.md`, `CHANGELOG.id.md`):** Documented commit history from initial upload `42e0dd3` through `8aeef68` with status legends and modified file lists.
+- **Documentation links (`README.md`, `README.id.md`):** Added changelog references in the repository structure and overview sections.
 
-## `fdbc9fc` · 2026-11-26 — Reposition regime-shift legends for migration matrices
+### Changed files (4)
 
-- **Summary:** Adjusted legend placement for the regime migration matrices in `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+- `A` `CHANGELOG.id.md` — Added Indonesian per-commit changelog
+- `A` `CHANGELOG.md` — Added English per-commit changelog
+- `M` `README.id.md` — Added changelog links to Indonesian README
+- `M` `README.md` — Added changelog links to English README
 
-## `a58ee1c` · 2026-11-26 — Balance card heights, streamline Model Evaluation, and animate CV table selection
+## `8aeef68` (2026-11-30): Animate dashboard charts and scroll to active tab panel
 
-- **Summary:** Equalized card heights across dashboard tabs, streamlined the Model Evaluation view, animated cross-validation table selection in `dashboard/index.html`, and updated both READMEs.
-- **Changed files (3):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/index.html`
+Added smooth left-to-right reveal animations to model evaluation curves and ASEAN stacked bars, and aligned tab switches so newly selected panels scroll neatly below the sticky navigation bar.
 
-## `4418b65` · 2026-11-26 — Reorganize 2019–2027 & ASEAN tab, add roster modal, and link CV table to forecast plot
+### What changed
 
-- **Summary:** Reorganized the 2019–2027 & ASEAN tab layout, added a country roster modal, connected CV table selection to the forecast chart in `dashboard/index.html`, and updated both READMEs.
-- **Changed files (3):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/index.html`
+- **Chart reveal animations (`dashboard/index.html`):** Added `@keyframes chart-reveal` (clip-path sweep under `prefers-reduced-motion: no-preference`) on `.model-series` and `.bar-segments` triggered via `IntersectionObserver`.
+- **Tab panel scroll alignment (`dashboard/index.html`):** Introduced `switchTab()` to scroll the newly activated tab panel directly beneath `.nav-bar` when switching tabs by click or keyboard.
 
-## `2e9039d` · 2026-11-26 — Rename 2023 panel CSV and remove remaining 2015 references
+### Changed files (1)
 
-- **Summary:** Renamed `data/sdg_energy_climate_panel_2015_2023.csv` to `data/sdg_energy_climate_panel_2023.csv` and removed remaining 2015 baseline references across R scripts, worker, and both READMEs.
-- **Changed files (7):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `D` `data/sdg_energy_climate_panel_2015_2023.csv`
-  - `A` `data/sdg_energy_climate_panel_2023.csv`
-  - `M` `download_sdg_data.R`
-  - `M` `sdg_energy_transition_analysis.R`
-  - `M` `worker/worker.js`
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
 
-## `468e48a` · 2026-11-26 — Standardize 2019–2027 pipeline, upgrade PCA biplot quadrants, and add literature foundation
+## `6fa3376` (2026-11-30): Clean unused CSS/i18n rules, fix download script bug, and translate R comments
 
-- **Summary:** Standardized the `2019 -> 2023 -> 2027` analytical pipeline, upgraded PCA biplot quadrant annotations, refreshed tables/figures/dashboard JSON, and added literature references across `index.html`, `dashboard/index.html`, and both READMEs.
+Removed dead CSS selectors and unused i18n keys from the dashboard and landing page, hardened external link attributes, fixed a bug in the SDG data download script, and standardized R script comments to English.
+
+### What changed
+
+- **Dead CSS and i18n cleanup (`dashboard/index.html`, `index.html`):** Removed unused `.quad-btn`, `.q-top`, `.legend-hint`, and `.mig-layout` rules, dropped dead `why1`/`whyBullets`/`proj27TargetLbl` keys, and added `rel="noopener noreferrer"` on external links.
+- **Assistant & R script maintenance (`dashboard/bot.js`, `download_sdg_data.R`, `sdg_energy_transition_analysis.R`):** Updated `bot.js` header comment to reference BiOT, fixed bug in `download_sdg_data.R`, and translated R script comments into English.
+
+### Changed files (5)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `download_sdg_data.R` — Updated official SDG data acquisition script
+- `M` `index.html` — Updated landing page layout, copy, or assets
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
+
+## `3e76088` (2026-11-28): Introduce BiOT assistant and fixed hero on phone
+
+Branded the dashboard data assistant as BiOT with a custom WebP mascot icon, refined its greeting and prompts across client and worker scripts, improved mobile hero layout, and documented BiOT in both READMEs.
+
+### What changed
+
+- **BiOT identity & mascot (`dashboard/bot.js`, `dashboard/img/biot-96.webp`, `worker/worker.js`):** Replaced generic chat strings (`Tanya data` / `Ask the data`) with `BiOT`, wired `biot-96.webp` into the launcher, nudge popover, and dialog header, and updated worker instructions.
+- **Landing & documentation (`index.html`, `dashboard/index.html`, `README.md`, `README.id.md`):** Stabilized the mobile hero layout in `index.html` and added the "Meet BiOT, the data assistant" section to both READMEs.
+
+### Changed files (7)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `A` `dashboard/img/biot-96.webp` — Added BiOT mascot WebP icon (96px)
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
+- `M` `worker/worker.js` — Updated Cloudflare Worker prompt, grounding context, or country handling
+
+## `e8f8ed9` (2026-11-27): Open landing page with forest video intro
+
+Added a silent fullscreen forest video intro overlay on the landing page with responsive desktop/mobile MP4 streams, a WebP poster frame, Skip/Replay controls, and reduced-motion bypass.
+
+### What changed
+
+- **Intro film controller (`forest-intro.js`, `index.html`):** Built `<dialog id="forest-film">` modal logic with `HTMLDialogElement.showModal()`, `Skip animation` / `Replay animation` triggers, stall timeout guard, and `prefers-reduced-motion` / `saveData` bypass.
+- **Video & documentation assets (`media/`, `README.md`, `README.id.md`):** Added `forest-intro.mp4`, `forest-intro-mobile.mp4`, and `forest-intro.webp` poster, and documented the intro controls in both READMEs.
+
+### Changed files (7)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `A` `forest-intro.js` — Added forest video intro controller handling modal playback, mobile source selection, and reduced motion
+- `M` `index.html` — Added `#forest-film` intro modal markup, Skip/Replay controls, and poster styling
+- `A` `media/forest-intro-mobile.mp4` — Added portrait mobile forest intro video
+- `A` `media/forest-intro.mp4` — Added desktop forest intro video
+- `A` `media/forest-intro.webp` — Added poster frame image for the forest intro film
+
+## `e55eaf7` (2026-11-27): Add bot icon and entry notification nudge for dashboard assistant
+
+Added a custom robot icon badge and a timed entry notification nudge above the floating assistant launcher so visitors immediately notice the interactive data Q&A tool.
+
+### What changed
+
+- **Bot icon & nudge popover (`dashboard/bot.js`):** Added `BOT_ICON` SVG badge, `.bp-nudge` speech bubble appearing after 900ms with a close button persisted in `sessionStorage` (`bp_bot_nudge_dismissed`), and an active dot indicator.
+- **Cache-busted script tags (`index.html`, `dashboard/index.html`):** Updated module script references to `bot.js?v=4`.
+
+### Changed files (3)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
+
+## `70eaf9e` (2026-11-26): Simplify dashboard narrative copy
+
+Condensed tab labels, card subtitles, and footer attribution strings across `dashboard/index.html` to keep explanatory copy crisp without changing analytical values.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `fdbc9fc` (2026-11-26): Move regime-shift legends for migration matrices
+
+Moved the migration legend rows and note beneath the country roster column inside `.mig-side` / `.mig-foot` in `dashboard/index.html` so both 4x4 matrices align cleanly with their rosters.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `a58ee1c` (2026-11-26): Balance card heights, streamline Model Evaluation, and animate CV table selection
+
+Equalized grid card heights across dashboard tabs, moved the scatter plot guide into a 4-column card, streamlined the Model Evaluation narrative, and added row selection transitions on the 4-year CV table.
+
+### What changed
+
+- **Balanced card heights & 4-column guide (`dashboard/index.html`):** Stretched `.atlas-grid` and `.two-col` cards to equal height and moved `#eda-guide` into a full-width 4-column card.
+- **Streamlined Model Evaluation & animated CV table (`dashboard/index.html`, `README.md`, `README.id.md`):** Simplified `#model-insight-box` (filtering OOF regime table to Elastic Net), added `slideSelection` transitions on `.cv-table-wrap`, and updated tab descriptions in both READMEs.
+
+### Changed files (3)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `4418b65` (2026-11-26): Reorganize 2019-2027 & ASEAN tab, add roster modal, and link CV table to forecast plot
+
+Restructured the 2019-2027 & ASEAN tab into stacked matrix-and-roster split cards, added a pop-up modal for large cell rosters (`+N`), and replaced the 2027 target dropdown with clickable rows in the 4-year cross-validation table.
+
+### What changed
+
+- **Split matrix layout & roster modal (`dashboard/index.html`):** Added `.mig-split` side-by-side matrix/roster layout and `.modal-backdrop` dialog opened by `+N` buttons when a cell exceeds 20 economies.
+- **Interactive CV-driven forecast plot (`dashboard/index.html`, `README.md`, `README.id.md`):** Replaced `#proj27-target-select` with clickable `.cv-pick-row` rows in the 4-year CV table controlling `#proj27-scatter-wrap`, and updated tab guides in both READMEs.
+
+### Changed files (3)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `2e9039d` (2026-11-26): Rename 2023 panel CSV and remove remaining 2015 references
+
+Replaced `data/sdg_energy_climate_panel_2015_2023.csv` with the clean 2023-only `data/sdg_energy_climate_panel_2023.csv` and scrubbed remaining 2015 baseline references from R scripts, Cloudflare Worker context, and both READMEs.
+
+### What changed
+
+- **Panel CSV cleanup (`data/sdg_energy_climate_panel_2023.csv`):** Removed the legacy 2015-2023 CSV and saved the dedicated 2023 panel CSV.
+- **Pipeline & documentation sync (`download_sdg_data.R`, `sdg_energy_transition_analysis.R`, `worker/worker.js`, `README.md`, `README.id.md`):** Updated file paths and removed outdated 2015 references across R scripts, AI proxy prompts, and READMEs.
+
+### Changed files (7)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `D` `data/sdg_energy_climate_panel_2015_2023.csv` — Removed superseded 2015-baseline output file
+- `A` `data/sdg_energy_climate_panel_2023.csv` — Added dataset or reference CSV file
+- `M` `download_sdg_data.R` — Updated official SDG data acquisition script
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
+- `M` `worker/worker.js` — Updated Cloudflare Worker prompt, grounding context, or country handling
+
+## `468e48a` (2026-11-26): Standardize 2019-2027 pipeline, upgrade PCA biplot quadrants, and add literature foundation
+
+Standardized the entire analytical pipeline and outputs onto the matched `2019 -> 2023 -> 2027*` window, upgraded the PCA biplot with interactive quadrant bars and clickable canvas quadrants, and added seven peer-reviewed literature references.
+
+### What changed
+
+- **2019-2023-2027 pipeline standardization (`sdg_energy_transition_analysis.R`, `output/`, `dashboard/data/`):** Replaced 2015-2023 migration tables and figure (`table_07`, `table_08`, `fig06`) with 2019-2023 equivalents, renumbered 2027 forecast tables (`table_15`–`table_17`), and regenerated `dashboard_data.json` / `dashboard_data.js` and `console_summary.txt`.
+- **Interactive PCA biplot quadrants (`dashboard/index.html`, `dashboard/bot.js`):** Added `Q-1`–`Q-4` (`K-1`–`K-4` in ID) quadrant selection bar and clickable SVG quadrant hit zones on the PCA biplot, plus updated assistant grounding.
+- **Peer-reviewed literature foundation (`index.html`, `dashboard/index.html`, `README.md`, `README.id.md`):** Added the 2017-2025 seven-article scientific foundation section with DOI links across the landing page, Data & Methods accordion, and both READMEs.
+
 <details>
 <summary>Changed files (25)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `M` `dashboard/bot.js`
-- `M` `dashboard/data/dashboard_data.js`
-- `M` `dashboard/data/dashboard_data.json`
-- `M` `dashboard/index.html`
-- `M` `index.html`
-- `M` `output/console_summary.txt`
-- `D` `output/figures/fig06_migration_matrix_2015_2023.png`
-- `A` `output/figures/fig06_migration_matrix_2019_2023.png`
-- `D` `output/tables/table_07_full_results_189_countries_2015_2023.csv`
-- `A` `output/tables/table_07_full_results_189_countries_2019_2023.csv`
-- `D` `output/tables/table_08_migration_matrix_2015_2023.csv`
-- `A` `output/tables/table_08_migration_matrix_2019_2023.csv`
-- `M` `output/tables/table_09_indonesia_asean_benchmark.csv`
-- `M` `output/tables/table_12_change_pathways_k_comparison.csv`
-- `M` `output/tables/table_13_change_pathway_profiles.csv`
-- `M` `output/tables/table_14_change_pathway_memberships.csv`
-- `D` `output/tables/table_15_clean_cooking_forecast_metrics.csv`
-- `R` `output/tables/table_18_forecast_2027_cv_metrics.csv` -> `output/tables/table_15_forecast_2027_cv_metrics.csv`
-- `D` `output/tables/table_16_clean_cooking_forecast_oof.csv`
-- `R` `output/tables/table_19_forecast_2027_regime_migration.csv` -> `output/tables/table_16_forecast_2027_regime_migration.csv`
-- `D` `output/tables/table_17_clean_cooking_forecast_tuning.csv`
-- `R` `output/tables/table_20_forecast_2027_country_projections.csv` -> `output/tables/table_17_forecast_2027_country_projections.csv`
-- `M` `sdg_energy_transition_analysis.R`
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
+- `M` `output/console_summary.txt` — Updated R console summary output
+- `D` `output/figures/fig06_migration_matrix_2015_2023.png` — Removed superseded 2015-baseline output file
+- `A` `output/figures/fig06_migration_matrix_2019_2023.png` — Added 300-DPI analysis figure
+- `D` `output/tables/table_07_full_results_189_countries_2015_2023.csv` — Removed superseded 2015-baseline output file
+- `A` `output/tables/table_07_full_results_189_countries_2019_2023.csv` — Added analysis output CSV table
+- `D` `output/tables/table_08_migration_matrix_2015_2023.csv` — Removed superseded 2015-baseline output file
+- `A` `output/tables/table_08_migration_matrix_2019_2023.csv` — Added analysis output CSV table
+- `M` `output/tables/table_09_indonesia_asean_benchmark.csv` — Updated analysis output CSV table
+- `M` `output/tables/table_12_change_pathways_k_comparison.csv` — Updated analysis output CSV table
+- `M` `output/tables/table_13_change_pathway_profiles.csv` — Updated analysis output CSV table
+- `M` `output/tables/table_14_change_pathway_memberships.csv` — Updated analysis output CSV table
+- `D` `output/tables/table_15_clean_cooking_forecast_metrics.csv` — Removed earlier clean-cooking-only forecast table superseded by multi-target 2027 tables
+- `R` `output/tables/table_18_forecast_2027_cv_metrics.csv` -> `output/tables/table_15_forecast_2027_cv_metrics.csv` — Renamed `output/tables/table_18_forecast_2027_cv_metrics.csv` to `output/tables/table_15_forecast_2027_cv_metrics.csv`
+- `D` `output/tables/table_16_clean_cooking_forecast_oof.csv` — Removed earlier clean-cooking-only forecast table superseded by multi-target 2027 tables
+- `R` `output/tables/table_19_forecast_2027_regime_migration.csv` -> `output/tables/table_16_forecast_2027_regime_migration.csv` — Renamed `output/tables/table_19_forecast_2027_regime_migration.csv` to `output/tables/table_16_forecast_2027_regime_migration.csv`
+- `D` `output/tables/table_17_clean_cooking_forecast_tuning.csv` — Removed earlier clean-cooking-only forecast table superseded by multi-target 2027 tables
+- `R` `output/tables/table_20_forecast_2027_country_projections.csv` -> `output/tables/table_17_forecast_2027_country_projections.csv` — Renamed `output/tables/table_20_forecast_2027_country_projections.csv` to `output/tables/table_17_forecast_2027_country_projections.csv`
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
 
 </details>
 
-## `32bb661` · 2026-11-26 — Add 2027 multi-target Elastic Net projections
+## `32bb661` (2026-11-26): Add 2027 multi-target Elastic Net projections
 
-- **Summary:** Added 2019 baseline panel (`data/sdg_energy_climate_panel_2019.csv`), ISO 3166 country mapping, and Elastic Net 2027 projection tables (`table_15` to `table_17`), updating R scripts, dashboard data/UI, and both READMEs.
-- **Changed files (12):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/data/dashboard_data.js`
-  - `M` `dashboard/data/dashboard_data.json`
-  - `M` `dashboard/index.html`
-  - `A` `data/iso3166_country_names.csv`
-  - `A` `data/sdg_energy_climate_panel_2019.csv`
-  - `M` `download_sdg_data.R`
-  - `A` `output/tables/table_18_forecast_2027_cv_metrics.csv`
-  - `A` `output/tables/table_19_forecast_2027_regime_migration.csv`
-  - `A` `output/tables/table_20_forecast_2027_country_projections.csv`
-  - `M` `sdg_energy_transition_analysis.R`
+Added the 100%-complete 2019 baseline panel and multi-target `glmnet` Elastic Net models validated on `2019 -> 2023` to project all six SDG 7 and SDG 13 indicators and potential regime shifts to 2027.
 
-## `62ee948` · 2026-11-26 — Remove redundant legend hint text in dashboard
+### What changed
 
-- **Summary:** Removed the unused `edaLegendHint` label and inline hint span from `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+- **2019 baseline & ISO mapping (`data/sdg_energy_climate_panel_2019.csv`, `data/iso3166_country_names.csv`, `download_sdg_data.R`):** Saved the complete 189-economy 2019 panel and ISO 3166 country-name reference table.
+- **2027 Elastic Net modeling & outputs (`sdg_energy_transition_analysis.R`, `output/tables/table_18`–`table_20`):** Trained 10-fold nested CV Elastic Net models for all six targets and exported CV metrics, regime migration, and country projections.
+- **Dashboard 2027 views (`dashboard/index.html`, `dashboard/data/`, `README.md`, `README.id.md`):** Added the `proj2027` map layer, `#proj27-card` migration matrix, scatter plot, and updated both READMEs.
 
-## `c625c02` · 2026-11-26 — Enhance dashboard plot interactions and features
+<details>
+<summary>Changed files (12)</summary>
 
-- **Summary:** Expanded interactive chart controls and plot details in `dashboard/index.html` and updated corresponding descriptions in both READMEs.
-- **Changed files (3):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/index.html`
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `A` `data/iso3166_country_names.csv` — Added dataset or reference CSV file
+- `A` `data/sdg_energy_climate_panel_2019.csv` — Added dataset or reference CSV file
+- `M` `download_sdg_data.R` — Updated official SDG data acquisition script
+- `A` `output/tables/table_18_forecast_2027_cv_metrics.csv` — Added analysis output CSV table
+- `A` `output/tables/table_19_forecast_2027_regime_migration.csv` — Added analysis output CSV table
+- `A` `output/tables/table_20_forecast_2027_country_projections.csv` — Added analysis output CSV table
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
 
-## `3e0c68c` · 2026-11-26 — Expand explanations of analysis findings
+</details>
 
-- **Summary:** Added deeper interpretation notes on key findings across `dashboard/index.html`, `README.md`, and `README.id.md`.
-- **Changed files (3):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/index.html`
+## `62ee948` (2026-11-26): Remove redundant legend hint text in dashboard
 
-## `eff078c` · 2026-11-26 — Add continent map scopes with dynamic regime counts and stable topbar
+Removed the redundant `edaLegendHint` label and inline hint span from `#eda-legend` in `dashboard/index.html`.
 
-- **Summary:** Added regional/continent zoom scopes with live regime counts and a stabilized top navigation bar in `dashboard/index.html`, updating both READMEs.
-- **Changed files (3):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/index.html`
+### Changed files (1)
 
-## `49c8327` · 2026-11-26 — Rewrite README with dashboard guide and assistant instructions
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
 
-- **Summary:** Rewrote `README.md` and `README.id.md` to prioritize main findings and document dashboard tabs and data assistant usage.
-- **Changed files (2):**
-  - `M` `README.id.md`
-  - `M` `README.md`
+## `c625c02` (2026-11-26): Enhance dashboard plot interactions and features
 
-## `e055348` · 2026-11-26 — Align Indonesian and English country names to ISO 3166-1 (part 2)
+Made the `R1` to `R4` regime legend interactive on the scatter plots with smooth laminar ring-transition animations between regimes and single-country focus.
 
-- **Summary:** Completed ISO 3166-1 country name alignment across `dashboard/data/`, `dashboard/index.html`, `dashboard/bot.js`, `index.html`, and `README.id.md`.
-- **Changed files (6):**
-  - `M` `README.id.md`
-  - `M` `dashboard/bot.js`
-  - `M` `dashboard/data/dashboard_data.js`
-  - `M` `dashboard/data/dashboard_data.json`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
+### What changed
 
-## `f6131e7` · 2026-11-26 — Simplify assistant welcome message
+- **Clickable regime legend & ring transitions (`dashboard/index.html`):** Added `.legend-btn` toggles in `#eda-legend`, `captureEdaRings()`, `drawEdaRings()`, and `laminarPair()` animations when switching regimes or returning to single-country mode.
+- **Documentation updates (`README.md`, `README.id.md`):** Documented interactive legend highlighting in the Biomass Paradox tab table.
 
-- **Summary:** Shortened the opening greeting text in `dashboard/bot.js`.
-- **Changed files (1):**
-  - `M` `dashboard/bot.js`
+### Changed files (3)
 
-## `081cd2c` · 2026-11-26 — Align country names to ISO 3166-1, add Alpha-2 support, and polish assistant
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
 
-- **Summary:** Standardized country names to ISO 3166-1, added ISO Alpha-2 lookup support, and refined `dashboard/bot.js`, `worker/worker.js`, `dashboard/data/`, `dashboard/index.html`, and `index.html`.
-- **Changed files (6):**
-  - `M` `dashboard/bot.js`
-  - `M` `dashboard/data/dashboard_data.js`
-  - `M` `dashboard/data/dashboard_data.json`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
-  - `M` `worker/worker.js`
+## `3e0c68c` (2026-11-26): Expand explanations of analysis findings
 
-## `f57735a` · 2026-11-25 — Refine English brand tag text on dashboard
+Added deeper method and plot-reading explanations inside the dashboard and both READMEs, covering regime label alignment, `k = 4` vs `k = 2` rationale, and quadrant interpretations for all three scatter views.
 
-- **Summary:** Updated the English `brand` header label to `SDG 7 · 13` in `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+### What changed
 
-## `9a1e38a` · 2026-11-25 — Refine brand tag text in dashboard header
+- **In-dashboard explainers (`dashboard/index.html`):** Added `#regime-explainer` accordion on the Regime Map tab, `.guide-box` / `.quad-grid` under the Biomass Paradox plots, and structured `k = 4` vs `k = 2` bullets in Model Evaluation.
+- **README guides (`README.md`, `README.id.md`):** Added sections explaining what a regime means across all four clustering algorithms, why `k = 4` was chosen over `k = 2`, and how to read each Biomass Paradox plot.
 
-- **Summary:** Standardized the `brand` header label to `SDG 7 · 13` in `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+### Changed files (3)
 
-## `34d328f` · 2026-11-25 — Adjust assistant footer labels in dashboard/bot.js
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
 
-- **Summary:** Updated local-mode and AI-mode footer indicator strings in `dashboard/bot.js`.
-- **Changed files (1):**
-  - `M` `dashboard/bot.js`
+## `eff078c` (2026-11-26): Add continent map scopes with dynamic regime counts and stable topbar
 
-## `79a6e1f` · 2026-11-25 — Add hybrid AI and typo-tolerant local data assistant with Cloudflare Worker proxy
+Expanded map extent controls from a two-way World/ASEAN switch into an 8-region selector covering continents with dynamically recomputed KPI and regime-card counts, and stabilized the topbar download button width.
 
-- **Summary:** Introduced `dashboard/bot.js` (typo-tolerant local Q&A grounded in `dashboard_data.json`), optional Cloudflare Worker proxy (`worker/worker.js`, `worker/wrangler.toml`), and updated both READMEs.
-- **Changed files (5):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/bot.js`
-  - `A` `worker/worker.js`
-  - `A` `worker/wrangler.toml`
+### What changed
 
-## `edf27f4` · 2026-11-25 — Blend dashboard masthead gradient in light theme
+- **8-region map scopes (`dashboard/index.html`):** Replaced `#zoom-world` / `#zoom-asean` with `#map-scope-select` (`world`, `asean`, `asia`, `africa`, `europe`, `north_america`, `south_america`, `oceania`), `CONTINENT_GROUPS`, `SCOPE_VIEWBOX`, and live scoped counts.
+- **Topbar & README updates (`dashboard/index.html`, `README.md`, `README.id.md`):** Fixed `#download-csv-btn` min-width and aspect ratio on `#world-svg`, and updated map extent instructions in both READMEs.
 
-- **Summary:** Added `--page-bg` variables and blended masthead background styling for the light theme in `dashboard/index.html`.
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+### Changed files (3)
 
-## `31842ad` · 2026-11-25 — Simplify landing page eyebrow and footer text
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
 
-- **Summary:** Simplified the eyebrow label and removed the extra image caption line in `index.html`.
-- **Changed files (1):**
-  - `M` `index.html`
+## `49c8327` (2026-11-26): Rewrite README with dashboard guide and assistant instructions
 
-## `3db6f34` · 2026-11-25 — Unify favicon and synchronize dashboard/landing updates
+Restructured both `README.md` and `README.id.md` to lead with a descriptive title and key findings, followed by a tab-by-tab dashboard guide and instructions for the data assistant.
 
-- **Summary:** Standardized the site favicon and synced assistant/page updates across `index.html`, `dashboard/index.html`, and `dashboard/bot.js`.
-- **Changed files (3):**
-  - `M` `dashboard/bot.js`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
+### What changed
 
-## `cc91510` · 2026-11-25 — Launch Biomass Paradox landing page, visual assets, and data assistant
+- **Findings-first structure (`README.md`, `README.id.md`):** Moved main findings and the `k = 4` regime summary table near the top with clear descriptive headings.
+- **Dashboard & assistant guides (`README.md`, `README.id.md`):** Added the 5-tab guide table, quick reading tips, and supported query types/modes for the data assistant.
 
-- **Summary:** Replaced the root redirect `index.html` with a full bilingual landing page backed by local WebP imagery (`dashboard/img/`), added `dashboard/bot.js`, updated `dashboard/index.html`, and updated both READMEs.
-- **Changed files (11):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `A` `dashboard/bot.js`
-  - `A` `dashboard/img/forest-canopy-1280.webp`
-  - `A` `dashboard/img/forest-canopy-1920.webp`
-  - `A` `dashboard/img/forest-canopy-768.webp`
-  - `A` `dashboard/img/mist-band.webp`
-  - `A` `dashboard/img/wood-chips-300.webp`
-  - `A` `dashboard/img/wood-chips-600.webp`
-  - `M` `dashboard/index.html`
-  - `M` `index.html`
+### Changed files (2)
 
-## `6c8ade4` · 2026-11-25 — Redesign energy dashboard and fix table and matrix interactions
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
 
-- **Summary:** Redesigned `dashboard/index.html`, added cooking stove photography assets (`dashboard/img/laos-wood-stove-*.webp`), and fixed sorting and matrix click interactions.
-- **Changed files (3):**
-  - `A` `dashboard/img/laos-wood-stove-1240.webp`
-  - `A` `dashboard/img/laos-wood-stove-640.webp`
-  - `M` `dashboard/index.html`
+## `e055348` (2026-11-26): Align Indonesian and English country names to ISO 3166-1 (part 2)
 
-## `462e15e` · 2026-11-25 — Improve country hover outline contrast in both map themes
+Completed ISO 3166-1 bilingual country name alignment across the data bundle, dashboard pickers/tables, landing page, assistant diacritic normalization, and Indonesian README.
 
-- **Summary:** Added `--map-hover` and `.map-hover-halo` styles so hovered country borders stand out clearly in both light and dark map themes (`dashboard/index.html`).
-- **Changed files (1):**
-  - `M` `dashboard/index.html`
+### What changed
 
-## `702de03` · 2026-11-25 — Add transition pathways, cleaned projections, and dashboard selection improvements
+- **ISO 3166-1 data & UI sync (`dashboard/data/`, `dashboard/index.html`, `index.html`, `README.id.md`):** Regenerated `dashboard_data.json` / `dashboard_data.js`, sorted picker and table rows by localized `cName()`, and aligned Indonesian `Vietnam` spelling.
+- **Assistant normalization (`dashboard/bot.js`):** Added Unicode NFD diacritic stripping in `norm()` and additional aliases (`naoero`, `lao pdr`), plus bumped `bot.js?v=2`.
 
-- **Summary:** Added 2019→2023 change-pathway clustering tables (`table_12`–`table_14`) and console output (`output/console_summary.txt`), refreshed dashboard JSON/UI, and updated both READMEs.
-- **Changed files (13):**
-  - `M` `README.id.md`
-  - `M` `README.md`
-  - `M` `dashboard/data/dashboard_data.js`
-  - `M` `dashboard/data/dashboard_data.json`
-  - `M` `dashboard/index.html`
-  - `M` `output/console_summary.txt`
-  - `A` `output/tables/table_12_change_pathways_k_comparison.csv`
-  - `A` `output/tables/table_13_change_pathway_profiles.csv`
-  - `A` `output/tables/table_14_change_pathway_memberships.csv`
-  - `A` `output/tables/table_15_clean_cooking_forecast_metrics.csv`
-  - `A` `output/tables/table_16_clean_cooking_forecast_oof.csv`
-  - `A` `output/tables/table_17_clean_cooking_forecast_tuning.csv`
-  - `M` `sdg_energy_transition_analysis.R`
+### Changed files (6)
 
-## `37529e5` · 2026-11-24 — Redesign energy dashboard and correct interactive country boundaries
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
 
-- **Summary:** Updated `sdg_energy_transition_analysis.R`, regenerated `dashboard_data.json` / `dashboard_data.js`, and refined interactive country boundary mapping in `dashboard/index.html`.
-- **Changed files (4):**
-  - `M` `dashboard/data/dashboard_data.js`
-  - `M` `dashboard/data/dashboard_data.json`
-  - `M` `dashboard/index.html`
-  - `M` `sdg_energy_transition_analysis.R`
+## `f6131e7` (2026-11-26): Simplify assistant welcome message
 
-## `166b3bc` · 2026-11-24 — Standardize English filenames, dashboard scripts, and bilingual documentation
+Trimmed the opening `intro` string inside `dashboard/bot.js` in both Indonesian and English for a shorter first impression.
 
-- **Summary:** Standardized R scripts, data dictionary, output tables, figures, console summary, and dashboard scripts to English filenames and updated both READMEs.
+### Changed files (1)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+
+## `081cd2c` (2026-11-26): Align country names to ISO 3166-1, add Alpha-2 support, and polish assistant
+
+Standardized country names to ISO 3166-1 (`country_en` / `country_id`), added ISO Alpha-2 code lookup with collision guards in the assistant, added session response caching, and synced worker and dashboard data.
+
+### What changed
+
+- **Alpha-2 & localized name matching (`dashboard/bot.js`, `worker/worker.js`):** Added `ISO2_UPPER_ONLY` guard alongside `ISO3_UPPER_ONLY`, indexed `country_id` names, added `summaryContext` + `replyCache`, and updated worker prompt handling.
+- **Data & UI synchronization (`dashboard/data/`, `dashboard/index.html`, `index.html`):** Updated `dashboard_data.json` / `dashboard_data.js` and synced localized country name rendering across dashboard and landing page.
+
+### Changed files (6)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
+- `M` `worker/worker.js` — Updated Cloudflare Worker prompt, grounding context, or country handling
+
+## `f57735a` (2026-11-25): Refine English brand tag text on dashboard
+
+Updated the Indonesian `brand` header tag text to `SDG 7 · 13` in `dashboard/index.html`.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `9a1e38a` (2026-11-25): Refine brand tag text in dashboard header
+
+Standardized the header `.brand-tag` and English `brand` i18n label to `SDG 7 · 13` in `dashboard/index.html`.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `34d328f` (2026-11-25): Adjust assistant footer labels in dashboard/bot.js
+
+Shortened the `footLocal` and `footAi` status footer labels in `dashboard/bot.js` for both Indonesian and English.
+
+### Changed files (1)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+
+## `79a6e1f` (2026-11-25): Add hybrid AI and typo-tolerant local data assistant with Cloudflare Worker proxy
+
+Upgraded `dashboard/bot.js` into a hybrid assistant pairing an optional Cloudflare Worker AI proxy (Gemini primary, Groq failover) with an enhanced typo-tolerant local fuzzy fallback engine, and documented deployment in both READMEs.
+
+### What changed
+
+- **Hybrid assistant engine (`dashboard/bot.js`):** Added `WORKER_URL` integration, compact 189-country grounding context, fuzzy Levenshtein/alias matching, and methodology intents (`methods`, `pathways`, `forecast`, `outliers`).
+- **Cloudflare Worker proxy & docs (`worker/worker.js`, `worker/wrangler.toml`, `README.md`, `README.id.md`):** Created the serverless Worker proxy and Wrangler config, and documented local fallback vs AI mode setup in both READMEs.
+
+### Changed files (5)
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `A` `worker/worker.js` — Added Cloudflare Worker AI proxy (Gemini primary, Groq failover)
+- `A` `worker/wrangler.toml` — Added Cloudflare Worker deployment configuration
+
+## `edf27f4` (2026-11-25): Blend dashboard masthead gradient in light theme
+
+Added `--page-bg` variables and refined the masthead gradient transition into `--bg` in `dashboard/index.html` for smoother light-theme rendering.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `31842ad` (2026-11-25): Simplify landing page eyebrow and footer text
+
+Trimmed the eyebrow tagline and removed redundant photo caption lines in `index.html`.
+
+### Changed files (1)
+
+- `M` `index.html` — Updated landing page layout, copy, or assets
+
+## `3db6f34` (2026-11-25): Unify favicon and synchronize dashboard/landing updates
+
+Unified the Biomass Paradox inline SVG leaf-and-flame favicon and synchronized shared UI/assistant updates across the landing page, dashboard, and bot script.
+
+### What changed
+
+- **Shared favicon & visual sync (`index.html`, `dashboard/index.html`):** Applied the unified dark-forest SVG icon across both entry pages and aligned header/masthead styles.
+- **Assistant alignment (`dashboard/bot.js`):** Synced assistant styling and copy updates with the landing page and dashboard.
+
+### Changed files (3)
+
+- `M` `dashboard/bot.js` — Updated data assistant logic, aliases, prompts, or UI strings
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Updated landing page layout, copy, or assets
+
+## `cc91510` (2026-11-25): Launch Biomass Paradox landing page, visual assets, and data assistant
+
+Replaced the root HTML redirect with a full bilingual landing page backed by local WebP photography, added the initial rule-based `dashboard/bot.js` assistant, and updated the dashboard and both READMEs.
+
+### What changed
+
+- **Bilingual landing page & imagery (`index.html`, `dashboard/img/`):** Built the narrative landing page introducing the biomass paradox with local `forest-canopy-*.webp`, `mist-band.webp`, and `wood-chips-*.webp` images.
+- **Rule-based data assistant (`dashboard/bot.js`, `dashboard/index.html`):** Created `dashboard/bot.js` for zero-backend country, ASEAN, regime, and extreme lookups from `dashboard_data.json`, and linked it from both pages.
+- **Documentation (`README.md`, `README.id.md`):** Documented the landing page and local data assistant.
+
+<details>
+<summary>Changed files (11)</summary>
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `A` `dashboard/bot.js` — Added local rule-based data assistant module
+- `A` `dashboard/img/forest-canopy-1280.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/forest-canopy-1920.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/forest-canopy-768.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/mist-band.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/wood-chips-300.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/wood-chips-600.webp` — Added local WebP visual asset for landing page or dashboard
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `index.html` — Replaced redirect with full bilingual Biomass Paradox landing page
+
+</details>
+
+## `6c8ade4` (2026-11-25): Redesign energy dashboard and fix table and matrix interactions
+
+Refreshed `dashboard/index.html` with a warm editorial palette, pill controls, lime primary accent, stove photography assets, WCAG-safe scroll padding, and fixed table sorting and migration matrix click behavior.
+
+### What changed
+
+- **Warm editorial theme & photography (`dashboard/index.html`, `dashboard/img/laos-wood-stove-*.webp`):** Adopted `#F8F8F6` / `#161614` warm neutral tokens, `--lime` primary CTA styling, pill-shaped buttons/inputs, and added 640px/1240px stove WebP photos.
+- **Interaction fixes (`dashboard/index.html`):** Fixed table column sorting and migration-matrix cell click/pinning behavior plus sticky offset `scroll-padding-top`.
+
+### Changed files (3)
+
+- `A` `dashboard/img/laos-wood-stove-1240.webp` — Added local WebP visual asset for landing page or dashboard
+- `A` `dashboard/img/laos-wood-stove-640.webp` — Added local WebP visual asset for landing page or dashboard
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `462e15e` (2026-11-25): Improve country hover outline contrast in both map themes
+
+Added `--map-hover` violet outline colors and a surface-colored `.map-hover-halo` underlay in `dashboard/index.html` so hovered country borders stay crisp in both light and dark modes.
+
+### Changed files (1)
+
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+
+## `702de03` (2026-11-25): Add transition pathways, clean predictions, and dashboard selection improvements
+
+Extended the R pipeline with fuzzy FANNY change-pathway clustering (`table_12`–`table_14`) and 10-fold CV clean-cooking predictions (`table_15`–`table_17`), updated dashboard JSON/UI with sticky utility dock and animated selection rings, and updated both READMEs.
+
+### What changed
+
+- **Change pathways & forecast modeling (`sdg_energy_transition_analysis.R`, `output/tables/table_12`–`table_17`, `output/console_summary.txt`):** Added fuzzy FANNY (`k = 2` to `6`, 200 subsamples) and Elastic Net / OLS / persistence nested CV for 2023 clean cooking.
+- **Dashboard UI & data refresh (`dashboard/index.html`, `dashboard/data/`):** Added the Change Pathways and Clean Cooking Prediction sections, `.utility-dock`, `.selection-ring`, and `.selection-slide` animations, and regenerated JSON/JS data.
+- **Documentation (`README.md`, `README.id.md`):** Added research questions 4–5, methods 8–9, pathway/prediction findings, and `glmnet` dependency.
+
+<details>
+<summary>Changed files (13)</summary>
+
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `output/console_summary.txt` — Updated R console summary output
+- `A` `output/tables/table_12_change_pathways_k_comparison.csv` — Added analysis output CSV table
+- `A` `output/tables/table_13_change_pathway_profiles.csv` — Added analysis output CSV table
+- `A` `output/tables/table_14_change_pathway_memberships.csv` — Added analysis output CSV table
+- `A` `output/tables/table_15_clean_cooking_forecast_metrics.csv` — Added analysis output CSV table
+- `A` `output/tables/table_16_clean_cooking_forecast_oof.csv` — Added analysis output CSV table
+- `A` `output/tables/table_17_clean_cooking_forecast_tuning.csv` — Added analysis output CSV table
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
+
+</details>
+
+## `37529e5` (2026-11-24): Redesign energy dashboard and correct interactive country boundaries
+
+Redesigned `dashboard/index.html` around editorial data journalism typography (`Newsreader`, `Inter`, `JetBrains Mono`) and regenerated the Natural Earth SVG map boundaries in `sdg_energy_transition_analysis.R` and `dashboard/data/`.
+
+### What changed
+
+- **Editorial redesign (`dashboard/index.html`):** Switched to `Newsreader` + `Inter` + `JetBrains Mono`, refined light/dark slate tokens, and tightened semantic regime ink contrast.
+- **Map boundary fix (`sdg_energy_transition_analysis.R`, `dashboard/data/dashboard_data.json`, `dashboard/data/dashboard_data.js`):** Fixed country geometry export in R and regenerated dashboard data.
+
+### Changed files (4)
+
+- `M` `dashboard/data/dashboard_data.js` — Regenerated dashboard JS data bundle
+- `M` `dashboard/data/dashboard_data.json` — Regenerated dashboard JSON dataset from R pipeline
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `M` `sdg_energy_transition_analysis.R` — Updated R analysis pipeline, modeling, or comments
+
+## `166b3bc` (2026-11-24): Standardize English filenames, dashboard scripts, and bilingual documentation
+
+Re-applied the repository-wide rename of R scripts, data dictionary, 6 figures, 11 tables, and console summary to English filenames, and updated references across the dashboard and both READMEs.
+
+### What changed
+
+- **English asset & script renames (21 `R` entries):** Renamed `analisis_sdg_transisi_energi.R` -> `sdg_energy_transition_analysis.R`, `unduh_data_resmi_sdg.R` -> `download_sdg_data.R`, `kamus_data_sdg.csv` -> `sdg_data_dictionary.csv`, `ringkasan_konsol.txt` -> `console_summary.txt`, `fig01`–`fig06`, and `table_01`–`table_11`.
+- **Reference synchronization (`dashboard/index.html`, `README.md`, `README.id.md`):** Updated all script, table, figure, and console summary links across the dashboard and bilingual READMEs.
+
 <details>
 <summary>Changed files (24)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `M` `dashboard/index.html`
-- `R` `data/kamus_data_sdg.csv` -> `data/sdg_data_dictionary.csv`
-- `R` `unduh_data_resmi_sdg.R` -> `download_sdg_data.R`
-- `R` `output/ringkasan_konsol.txt` -> `output/console_summary.txt`
-- `R` `output/figures/fig01_evaluasi_komparatif_4_metode.png` -> `output/figures/fig01_four_method_comparison.png`
-- `R` `output/figures/fig02_paradoks_biomassa_sdg7.png` -> `output/figures/fig02_biomass_paradox_sdg7.png`
-- `R` `output/figures/fig03_pca_biplot_rezim_global.png` -> `output/figures/fig03_pca_biplot_global_regimes.png`
-- `R` `output/figures/fig04_profil_zscore_centroid.png` -> `output/figures/fig04_centroid_zscore_profiles.png`
-- `R` `output/figures/fig05_bauran_ebt_indonesia_asean.png` -> `output/figures/fig05_renewable_mix_indonesia_asean.png`
-- `R` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` -> `output/figures/fig06_migration_matrix_2015_2023.png`
-- `R` `output/tables/tabel_01_audit_kualitas_data_2023.csv` -> `output/tables/table_01_data_quality_audit_2023.csv`
-- `R` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` -> `output/tables/table_02_descriptive_stats_transformation.csv`
-- `R` `output/tables/tabel_03_pencilan_mahalanobis.csv` -> `output/tables/table_03_mahalanobis_outliers.csv`
-- `R` `output/tables/tabel_04_evaluasi_komparatif_model.csv` -> `output/tables/table_04_model_comparison.csv`
-- `R` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` -> `output/tables/table_05_ari_agreement_between_methods.csv`
-- `R` `output/tables/tabel_06_profil_rezim_global_2023.csv` -> `output/tables/table_06_global_regime_profiles_2023.csv`
-- `R` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` -> `output/tables/table_07_full_results_189_countries_2015_2023.csv`
-- `R` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` -> `output/tables/table_08_migration_matrix_2015_2023.csv`
-- `R` `output/tables/tabel_09_benchmark_indonesia_asean.csv` -> `output/tables/table_09_indonesia_asean_benchmark.csv`
-- `R` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` -> `output/tables/table_10_two_regime_alternative_k2.csv`
-- `R` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` -> `output/tables/table_11_gmm_covariance_sensitivity.csv`
-- `R` `analisis_sdg_transisi_energi.R` -> `sdg_energy_transition_analysis.R`
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `R` `data/kamus_data_sdg.csv` -> `data/sdg_data_dictionary.csv` — Renamed `data/kamus_data_sdg.csv` to `data/sdg_data_dictionary.csv`
+- `R` `unduh_data_resmi_sdg.R` -> `download_sdg_data.R` — Renamed `unduh_data_resmi_sdg.R` to `download_sdg_data.R`
+- `R` `output/ringkasan_konsol.txt` -> `output/console_summary.txt` — Renamed `output/ringkasan_konsol.txt` to `output/console_summary.txt`
+- `R` `output/figures/fig01_evaluasi_komparatif_4_metode.png` -> `output/figures/fig01_four_method_comparison.png` — Renamed `output/figures/fig01_evaluasi_komparatif_4_metode.png` to `output/figures/fig01_four_method_comparison.png`
+- `R` `output/figures/fig02_paradoks_biomassa_sdg7.png` -> `output/figures/fig02_biomass_paradox_sdg7.png` — Renamed `output/figures/fig02_paradoks_biomassa_sdg7.png` to `output/figures/fig02_biomass_paradox_sdg7.png`
+- `R` `output/figures/fig03_pca_biplot_rezim_global.png` -> `output/figures/fig03_pca_biplot_global_regimes.png` — Renamed `output/figures/fig03_pca_biplot_rezim_global.png` to `output/figures/fig03_pca_biplot_global_regimes.png`
+- `R` `output/figures/fig04_profil_zscore_centroid.png` -> `output/figures/fig04_centroid_zscore_profiles.png` — Renamed `output/figures/fig04_profil_zscore_centroid.png` to `output/figures/fig04_centroid_zscore_profiles.png`
+- `R` `output/figures/fig05_bauran_ebt_indonesia_asean.png` -> `output/figures/fig05_renewable_mix_indonesia_asean.png` — Renamed `output/figures/fig05_bauran_ebt_indonesia_asean.png` to `output/figures/fig05_renewable_mix_indonesia_asean.png`
+- `R` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` -> `output/figures/fig06_migration_matrix_2015_2023.png` — Renamed `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` to `output/figures/fig06_migration_matrix_2015_2023.png`
+- `R` `output/tables/tabel_01_audit_kualitas_data_2023.csv` -> `output/tables/table_01_data_quality_audit_2023.csv` — Renamed `output/tables/tabel_01_audit_kualitas_data_2023.csv` to `output/tables/table_01_data_quality_audit_2023.csv`
+- `R` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` -> `output/tables/table_02_descriptive_stats_transformation.csv` — Renamed `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` to `output/tables/table_02_descriptive_stats_transformation.csv`
+- `R` `output/tables/tabel_03_pencilan_mahalanobis.csv` -> `output/tables/table_03_mahalanobis_outliers.csv` — Renamed `output/tables/tabel_03_pencilan_mahalanobis.csv` to `output/tables/table_03_mahalanobis_outliers.csv`
+- `R` `output/tables/tabel_04_evaluasi_komparatif_model.csv` -> `output/tables/table_04_model_comparison.csv` — Renamed `output/tables/tabel_04_evaluasi_komparatif_model.csv` to `output/tables/table_04_model_comparison.csv`
+- `R` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` -> `output/tables/table_05_ari_agreement_between_methods.csv` — Renamed `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` to `output/tables/table_05_ari_agreement_between_methods.csv`
+- `R` `output/tables/tabel_06_profil_rezim_global_2023.csv` -> `output/tables/table_06_global_regime_profiles_2023.csv` — Renamed `output/tables/tabel_06_profil_rezim_global_2023.csv` to `output/tables/table_06_global_regime_profiles_2023.csv`
+- `R` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` -> `output/tables/table_07_full_results_189_countries_2015_2023.csv` — Renamed `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` to `output/tables/table_07_full_results_189_countries_2015_2023.csv`
+- `R` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` -> `output/tables/table_08_migration_matrix_2015_2023.csv` — Renamed `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` to `output/tables/table_08_migration_matrix_2015_2023.csv`
+- `R` `output/tables/tabel_09_benchmark_indonesia_asean.csv` -> `output/tables/table_09_indonesia_asean_benchmark.csv` — Renamed `output/tables/tabel_09_benchmark_indonesia_asean.csv` to `output/tables/table_09_indonesia_asean_benchmark.csv`
+- `R` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` -> `output/tables/table_10_two_regime_alternative_k2.csv` — Renamed `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` to `output/tables/table_10_two_regime_alternative_k2.csv`
+- `R` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` -> `output/tables/table_11_gmm_covariance_sensitivity.csv` — Renamed `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` to `output/tables/table_11_gmm_covariance_sensitivity.csv`
+- `R` `analisis_sdg_transisi_energi.R` -> `sdg_energy_transition_analysis.R` — Renamed `analisis_sdg_transisi_energi.R` to `sdg_energy_transition_analysis.R`
 
 </details>
 
-## `45ab277` · 2026-11-24 — Revert filename and documentation standardization commit
+## `45ab277` (2026-11-24): Revert filename and documentation standardization commit
 
-- **Summary:** Reverted commit `373af91`, temporarily restoring the earlier Indonesian filenames and structure across scripts, figures, tables, dashboard, and READMEs.
+Reverted commit `373af91`, temporarily restoring the original Indonesian script, dictionary, table, figure, and console summary filenames along with matching dashboard and README references.
+
+### What changed
+
+- **Reverted renames (21 `R` entries):** Restored `analisis_sdg_transisi_energi.R`, `unduh_data_resmi_sdg.R`, `kamus_data_sdg.csv`, `ringkasan_konsol.txt`, `fig01`–`fig06`, and `tabel_01`–`tabel_11`.
+- **Restored references (`dashboard/index.html`, `README.md`, `README.id.md`):** Reverted file links in the dashboard and both READMEs prior to the clean re-application in `166b3bc`.
+
 <details>
 <summary>Changed files (24)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `R` `sdg_energy_transition_analysis.R` -> `analisis_sdg_transisi_energi.R`
-- `M` `dashboard/index.html`
-- `R` `data/sdg_data_dictionary.csv` -> `data/kamus_data_sdg.csv`
-- `R` `output/figures/fig01_four_method_comparison.png` -> `output/figures/fig01_evaluasi_komparatif_4_metode.png`
-- `R` `output/figures/fig02_biomass_paradox_sdg7.png` -> `output/figures/fig02_paradoks_biomassa_sdg7.png`
-- `R` `output/figures/fig03_pca_biplot_global_regimes.png` -> `output/figures/fig03_pca_biplot_rezim_global.png`
-- `R` `output/figures/fig04_centroid_zscore_profiles.png` -> `output/figures/fig04_profil_zscore_centroid.png`
-- `R` `output/figures/fig05_renewable_mix_indonesia_asean.png` -> `output/figures/fig05_bauran_ebt_indonesia_asean.png`
-- `R` `output/figures/fig06_migration_matrix_2015_2023.png` -> `output/figures/fig06_matriks_migrasi_paris_2015_2023.png`
-- `R` `output/console_summary.txt` -> `output/ringkasan_konsol.txt`
-- `R` `output/tables/table_01_data_quality_audit_2023.csv` -> `output/tables/tabel_01_audit_kualitas_data_2023.csv`
-- `R` `output/tables/table_02_descriptive_stats_transformation.csv` -> `output/tables/tabel_02_statistik_deskriptif_transformasi.csv`
-- `R` `output/tables/table_03_mahalanobis_outliers.csv` -> `output/tables/tabel_03_pencilan_mahalanobis.csv`
-- `R` `output/tables/table_04_model_comparison.csv` -> `output/tables/tabel_04_evaluasi_komparatif_model.csv`
-- `R` `output/tables/table_05_ari_agreement_between_methods.csv` -> `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv`
-- `R` `output/tables/table_06_global_regime_profiles_2023.csv` -> `output/tables/tabel_06_profil_rezim_global_2023.csv`
-- `R` `output/tables/table_07_full_results_189_countries_2015_2023.csv` -> `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv`
-- `R` `output/tables/table_08_migration_matrix_2015_2023.csv` -> `output/tables/tabel_08_matriks_migrasi_2015_2023.csv`
-- `R` `output/tables/table_09_indonesia_asean_benchmark.csv` -> `output/tables/tabel_09_benchmark_indonesia_asean.csv`
-- `R` `output/tables/table_10_two_regime_alternative_k2.csv` -> `output/tables/tabel_10_alternatif_dua_rezim_k2.csv`
-- `R` `output/tables/table_11_gmm_covariance_sensitivity.csv` -> `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv`
-- `R` `download_sdg_data.R` -> `unduh_data_resmi_sdg.R`
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `R` `sdg_energy_transition_analysis.R` -> `analisis_sdg_transisi_energi.R` — Renamed `sdg_energy_transition_analysis.R` to `analisis_sdg_transisi_energi.R`
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `R` `data/sdg_data_dictionary.csv` -> `data/kamus_data_sdg.csv` — Renamed `data/sdg_data_dictionary.csv` to `data/kamus_data_sdg.csv`
+- `R` `output/figures/fig01_four_method_comparison.png` -> `output/figures/fig01_evaluasi_komparatif_4_metode.png` — Renamed `output/figures/fig01_four_method_comparison.png` to `output/figures/fig01_evaluasi_komparatif_4_metode.png`
+- `R` `output/figures/fig02_biomass_paradox_sdg7.png` -> `output/figures/fig02_paradoks_biomassa_sdg7.png` — Renamed `output/figures/fig02_biomass_paradox_sdg7.png` to `output/figures/fig02_paradoks_biomassa_sdg7.png`
+- `R` `output/figures/fig03_pca_biplot_global_regimes.png` -> `output/figures/fig03_pca_biplot_rezim_global.png` — Renamed `output/figures/fig03_pca_biplot_global_regimes.png` to `output/figures/fig03_pca_biplot_rezim_global.png`
+- `R` `output/figures/fig04_centroid_zscore_profiles.png` -> `output/figures/fig04_profil_zscore_centroid.png` — Renamed `output/figures/fig04_centroid_zscore_profiles.png` to `output/figures/fig04_profil_zscore_centroid.png`
+- `R` `output/figures/fig05_renewable_mix_indonesia_asean.png` -> `output/figures/fig05_bauran_ebt_indonesia_asean.png` — Renamed `output/figures/fig05_renewable_mix_indonesia_asean.png` to `output/figures/fig05_bauran_ebt_indonesia_asean.png`
+- `R` `output/figures/fig06_migration_matrix_2015_2023.png` -> `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` — Renamed `output/figures/fig06_migration_matrix_2015_2023.png` to `output/figures/fig06_matriks_migrasi_paris_2015_2023.png`
+- `R` `output/console_summary.txt` -> `output/ringkasan_konsol.txt` — Renamed `output/console_summary.txt` to `output/ringkasan_konsol.txt`
+- `R` `output/tables/table_01_data_quality_audit_2023.csv` -> `output/tables/tabel_01_audit_kualitas_data_2023.csv` — Renamed `output/tables/table_01_data_quality_audit_2023.csv` to `output/tables/tabel_01_audit_kualitas_data_2023.csv`
+- `R` `output/tables/table_02_descriptive_stats_transformation.csv` -> `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` — Renamed `output/tables/table_02_descriptive_stats_transformation.csv` to `output/tables/tabel_02_statistik_deskriptif_transformasi.csv`
+- `R` `output/tables/table_03_mahalanobis_outliers.csv` -> `output/tables/tabel_03_pencilan_mahalanobis.csv` — Renamed `output/tables/table_03_mahalanobis_outliers.csv` to `output/tables/tabel_03_pencilan_mahalanobis.csv`
+- `R` `output/tables/table_04_model_comparison.csv` -> `output/tables/tabel_04_evaluasi_komparatif_model.csv` — Renamed `output/tables/table_04_model_comparison.csv` to `output/tables/tabel_04_evaluasi_komparatif_model.csv`
+- `R` `output/tables/table_05_ari_agreement_between_methods.csv` -> `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` — Renamed `output/tables/table_05_ari_agreement_between_methods.csv` to `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv`
+- `R` `output/tables/table_06_global_regime_profiles_2023.csv` -> `output/tables/tabel_06_profil_rezim_global_2023.csv` — Renamed `output/tables/table_06_global_regime_profiles_2023.csv` to `output/tables/tabel_06_profil_rezim_global_2023.csv`
+- `R` `output/tables/table_07_full_results_189_countries_2015_2023.csv` -> `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` — Renamed `output/tables/table_07_full_results_189_countries_2015_2023.csv` to `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv`
+- `R` `output/tables/table_08_migration_matrix_2015_2023.csv` -> `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` — Renamed `output/tables/table_08_migration_matrix_2015_2023.csv` to `output/tables/tabel_08_matriks_migrasi_2015_2023.csv`
+- `R` `output/tables/table_09_indonesia_asean_benchmark.csv` -> `output/tables/tabel_09_benchmark_indonesia_asean.csv` — Renamed `output/tables/table_09_indonesia_asean_benchmark.csv` to `output/tables/tabel_09_benchmark_indonesia_asean.csv`
+- `R` `output/tables/table_10_two_regime_alternative_k2.csv` -> `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` — Renamed `output/tables/table_10_two_regime_alternative_k2.csv` to `output/tables/tabel_10_alternatif_dua_rezim_k2.csv`
+- `R` `output/tables/table_11_gmm_covariance_sensitivity.csv` -> `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` — Renamed `output/tables/table_11_gmm_covariance_sensitivity.csv` to `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv`
+- `R` `download_sdg_data.R` -> `unduh_data_resmi_sdg.R` — Renamed `download_sdg_data.R` to `unduh_data_resmi_sdg.R`
 
 </details>
 
-## `373af91` · 2026-11-24 — Standardize filenames to English and clean up dashboard and script text
+## `373af91` (2026-11-24): Standardize filenames to English and clean up dashboard and script text
 
-- **Summary:** Renamed R scripts, data dictionary, tables, and figures to English, updated `dashboard/index.html`, and standardized text in `README.md` and `README.id.md`.
+Renamed the R scripts, data dictionary, 11 output tables, 6 figures, and console summary from Indonesian to English, and removed coursework framing across the dashboard, scripts, and READMEs.
+
+### What changed
+
+- **English file standardization (21 `R` entries):** Renamed R scripts, `kamus_data_sdg.csv`, `ringkasan_konsol.txt`, `fig01`–`fig06`, and `tabel_01`–`tabel_11` to English equivalents.
+- **Text & reference cleanup (`dashboard/index.html`, `README.md`, `README.id.md`):** Updated path references and removed coursework framing.
+
 <details>
 <summary>Changed files (24)</summary>
 
-- `M` `README.id.md`
-- `M` `README.md`
-- `M` `dashboard/index.html`
-- `R` `data/kamus_data_sdg.csv` -> `data/sdg_data_dictionary.csv`
-- `R` `unduh_data_resmi_sdg.R` -> `download_sdg_data.R`
-- `R` `output/ringkasan_konsol.txt` -> `output/console_summary.txt`
-- `R` `output/figures/fig01_evaluasi_komparatif_4_metode.png` -> `output/figures/fig01_four_method_comparison.png`
-- `R` `output/figures/fig02_paradoks_biomassa_sdg7.png` -> `output/figures/fig02_biomass_paradox_sdg7.png`
-- `R` `output/figures/fig03_pca_biplot_rezim_global.png` -> `output/figures/fig03_pca_biplot_global_regimes.png`
-- `R` `output/figures/fig04_profil_zscore_centroid.png` -> `output/figures/fig04_centroid_zscore_profiles.png`
-- `R` `output/figures/fig05_bauran_ebt_indonesia_asean.png` -> `output/figures/fig05_renewable_mix_indonesia_asean.png`
-- `R` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` -> `output/figures/fig06_migration_matrix_2015_2023.png`
-- `R` `output/tables/tabel_01_audit_kualitas_data_2023.csv` -> `output/tables/table_01_data_quality_audit_2023.csv`
-- `R` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` -> `output/tables/table_02_descriptive_stats_transformation.csv`
-- `R` `output/tables/tabel_03_pencilan_mahalanobis.csv` -> `output/tables/table_03_mahalanobis_outliers.csv`
-- `R` `output/tables/tabel_04_evaluasi_komparatif_model.csv` -> `output/tables/table_04_model_comparison.csv`
-- `R` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` -> `output/tables/table_05_ari_agreement_between_methods.csv`
-- `R` `output/tables/tabel_06_profil_rezim_global_2023.csv` -> `output/tables/table_06_global_regime_profiles_2023.csv`
-- `R` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` -> `output/tables/table_07_full_results_189_countries_2015_2023.csv`
-- `R` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` -> `output/tables/table_08_migration_matrix_2015_2023.csv`
-- `R` `output/tables/tabel_09_benchmark_indonesia_asean.csv` -> `output/tables/table_09_indonesia_asean_benchmark.csv`
-- `R` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` -> `output/tables/table_10_two_regime_alternative_k2.csv`
-- `R` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` -> `output/tables/table_11_gmm_covariance_sensitivity.csv`
-- `R` `analisis_sdg_transisi_energi.R` -> `sdg_energy_transition_analysis.R`
+- `M` `README.id.md` — Updated Indonesian README documentation
+- `M` `README.md` — Updated English README documentation
+- `M` `dashboard/index.html` — Updated interactive dashboard UI, charts, or bilingual copy
+- `R` `data/kamus_data_sdg.csv` -> `data/sdg_data_dictionary.csv` — Renamed `data/kamus_data_sdg.csv` to `data/sdg_data_dictionary.csv`
+- `R` `unduh_data_resmi_sdg.R` -> `download_sdg_data.R` — Renamed `unduh_data_resmi_sdg.R` to `download_sdg_data.R`
+- `R` `output/ringkasan_konsol.txt` -> `output/console_summary.txt` — Renamed `output/ringkasan_konsol.txt` to `output/console_summary.txt`
+- `R` `output/figures/fig01_evaluasi_komparatif_4_metode.png` -> `output/figures/fig01_four_method_comparison.png` — Renamed `output/figures/fig01_evaluasi_komparatif_4_metode.png` to `output/figures/fig01_four_method_comparison.png`
+- `R` `output/figures/fig02_paradoks_biomassa_sdg7.png` -> `output/figures/fig02_biomass_paradox_sdg7.png` — Renamed `output/figures/fig02_paradoks_biomassa_sdg7.png` to `output/figures/fig02_biomass_paradox_sdg7.png`
+- `R` `output/figures/fig03_pca_biplot_rezim_global.png` -> `output/figures/fig03_pca_biplot_global_regimes.png` — Renamed `output/figures/fig03_pca_biplot_rezim_global.png` to `output/figures/fig03_pca_biplot_global_regimes.png`
+- `R` `output/figures/fig04_profil_zscore_centroid.png` -> `output/figures/fig04_centroid_zscore_profiles.png` — Renamed `output/figures/fig04_profil_zscore_centroid.png` to `output/figures/fig04_centroid_zscore_profiles.png`
+- `R` `output/figures/fig05_bauran_ebt_indonesia_asean.png` -> `output/figures/fig05_renewable_mix_indonesia_asean.png` — Renamed `output/figures/fig05_bauran_ebt_indonesia_asean.png` to `output/figures/fig05_renewable_mix_indonesia_asean.png`
+- `R` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` -> `output/figures/fig06_migration_matrix_2015_2023.png` — Renamed `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` to `output/figures/fig06_migration_matrix_2015_2023.png`
+- `R` `output/tables/tabel_01_audit_kualitas_data_2023.csv` -> `output/tables/table_01_data_quality_audit_2023.csv` — Renamed `output/tables/tabel_01_audit_kualitas_data_2023.csv` to `output/tables/table_01_data_quality_audit_2023.csv`
+- `R` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` -> `output/tables/table_02_descriptive_stats_transformation.csv` — Renamed `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` to `output/tables/table_02_descriptive_stats_transformation.csv`
+- `R` `output/tables/tabel_03_pencilan_mahalanobis.csv` -> `output/tables/table_03_mahalanobis_outliers.csv` — Renamed `output/tables/tabel_03_pencilan_mahalanobis.csv` to `output/tables/table_03_mahalanobis_outliers.csv`
+- `R` `output/tables/tabel_04_evaluasi_komparatif_model.csv` -> `output/tables/table_04_model_comparison.csv` — Renamed `output/tables/tabel_04_evaluasi_komparatif_model.csv` to `output/tables/table_04_model_comparison.csv`
+- `R` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` -> `output/tables/table_05_ari_agreement_between_methods.csv` — Renamed `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` to `output/tables/table_05_ari_agreement_between_methods.csv`
+- `R` `output/tables/tabel_06_profil_rezim_global_2023.csv` -> `output/tables/table_06_global_regime_profiles_2023.csv` — Renamed `output/tables/tabel_06_profil_rezim_global_2023.csv` to `output/tables/table_06_global_regime_profiles_2023.csv`
+- `R` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` -> `output/tables/table_07_full_results_189_countries_2015_2023.csv` — Renamed `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` to `output/tables/table_07_full_results_189_countries_2015_2023.csv`
+- `R` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` -> `output/tables/table_08_migration_matrix_2015_2023.csv` — Renamed `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` to `output/tables/table_08_migration_matrix_2015_2023.csv`
+- `R` `output/tables/tabel_09_benchmark_indonesia_asean.csv` -> `output/tables/table_09_indonesia_asean_benchmark.csv` — Renamed `output/tables/tabel_09_benchmark_indonesia_asean.csv` to `output/tables/table_09_indonesia_asean_benchmark.csv`
+- `R` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` -> `output/tables/table_10_two_regime_alternative_k2.csv` — Renamed `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` to `output/tables/table_10_two_regime_alternative_k2.csv`
+- `R` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` -> `output/tables/table_11_gmm_covariance_sensitivity.csv` — Renamed `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` to `output/tables/table_11_gmm_covariance_sensitivity.csv`
+- `R` `analisis_sdg_transisi_energi.R` -> `sdg_energy_transition_analysis.R` — Renamed `analisis_sdg_transisi_energi.R` to `sdg_energy_transition_analysis.R`
 
 </details>
 
-## `07480e3` · 2026-11-24 — Rewrite README and add Indonesian README
+## `07480e3` (2026-11-24): Rewrite README and add Indonesian README
 
-- **Summary:** Rewrote `README.md` and added `README.id.md` for bilingual documentation.
-- **Changed files (2):**
-  - `A` `README.id.md`
-  - `M` `README.md`
+Rewrote `README.md` with structured research questions, methods, key results, and reproduction steps, and added a full Indonesian translation in `README.id.md` with cross-language links.
 
-## `c9ec5f4` · 2026-11-24 — Fix root landing redirect page
+### What changed
 
-- **Summary:** Updated the root `index.html` redirect so visitors open the dashboard properly.
-- **Changed files (1):**
-  - `A` `index.html`
+- **Bilingual documentation (`README.md`, `README.id.md`):** Added `README.id.md` (140 lines) and expanded `README.md` with full method/result summaries and R setup commands.
 
-## `42e0dd3` · 2026-11-24 — Initial upload of clean energy transition analysis and interactive dashboard
+### Changed files (2)
 
-- **Summary:** Uploaded the initial R analysis (`analisis_sdg_transisi_energi.R`), 2015–2023 panel data and dictionary, 11 result tables, 6 figures, console summary, and interactive dashboard (`dashboard/`, `index.html`, `README.md`).
+- `A` `README.id.md` — Added Indonesian README translation
+- `M` `README.md` — Updated English README documentation
+
+## `c9ec5f4` (2026-11-24): Fix root landing redirect page
+
+Added a root `index.html` redirect page so GitHub Pages visitors at `/` automatically land on `dashboard/`.
+
+### Changed files (1)
+
+- `A` `index.html` — Added root HTML redirect to `dashboard/`
+
+## `42e0dd3` (2026-11-24): Upload clean energy transition analysis and interactive dashboard
+
+Initial repository release containing the R multivariate clustering pipeline, UNSD/World Bank data downloader, 2015-2023 panel dataset and dictionary, 11 result tables, 6 figures, console summary, and self-contained interactive dashboard.
+
+### What changed
+
+- **R analysis & data (`analisis_sdg_transisi_energi.R`, `unduh_data_resmi_sdg.R`, `data/`):** Added the 907-line R pipeline (`set.seed(2026)`), API acquisition script, `sdg_energy_climate_panel_2015_2023.csv`, and `kamus_data_sdg.csv`.
+- **Analytical outputs (`output/tables/`, `output/figures/`, `output/ringkasan_konsol.txt`):** Generated `tabel_01`–`tabel_11`, `fig01`–`fig06`, and console diagnostics.
+- **Interactive dashboard & docs (`dashboard/`, `README.md`):** Added `dashboard/index.html`, `dashboard_data.json` / `dashboard_data.js`, and initial `README.md`.
+
 <details>
 <summary>Changed files (26)</summary>
 
-- `A` `README.md`
-- `A` `analisis_sdg_transisi_energi.R`
-- `A` `dashboard/data/dashboard_data.js`
-- `A` `dashboard/data/dashboard_data.json`
-- `A` `dashboard/index.html`
-- `A` `data/kamus_data_sdg.csv`
-- `A` `data/sdg_energy_climate_panel_2015_2023.csv`
-- `A` `output/figures/fig01_evaluasi_komparatif_4_metode.png`
-- `A` `output/figures/fig02_paradoks_biomassa_sdg7.png`
-- `A` `output/figures/fig03_pca_biplot_rezim_global.png`
-- `A` `output/figures/fig04_profil_zscore_centroid.png`
-- `A` `output/figures/fig05_bauran_ebt_indonesia_asean.png`
-- `A` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png`
-- `A` `output/ringkasan_konsol.txt`
-- `A` `output/tables/tabel_01_audit_kualitas_data_2023.csv`
-- `A` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv`
-- `A` `output/tables/tabel_03_pencilan_mahalanobis.csv`
-- `A` `output/tables/tabel_04_evaluasi_komparatif_model.csv`
-- `A` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv`
-- `A` `output/tables/tabel_06_profil_rezim_global_2023.csv`
-- `A` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv`
-- `A` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv`
-- `A` `output/tables/tabel_09_benchmark_indonesia_asean.csv`
-- `A` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv`
-- `A` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv`
-- `A` `unduh_data_resmi_sdg.R`
+- `A` `README.md` — Created initial English README
+- `A` `analisis_sdg_transisi_energi.R` — Added main R clustering and diagnostics script
+- `A` `dashboard/data/dashboard_data.js` — Generated initial dashboard JS data bundle
+- `A` `dashboard/data/dashboard_data.json` — Generated initial dashboard JSON dataset
+- `A` `dashboard/index.html` — Added interactive SDG 7 & 13 dashboard
+- `A` `data/kamus_data_sdg.csv` — Added dataset or reference CSV file
+- `A` `data/sdg_energy_climate_panel_2015_2023.csv` — Added dataset or reference CSV file
+- `A` `output/figures/fig01_evaluasi_komparatif_4_metode.png` — Added 300-DPI analysis figure
+- `A` `output/figures/fig02_paradoks_biomassa_sdg7.png` — Added 300-DPI analysis figure
+- `A` `output/figures/fig03_pca_biplot_rezim_global.png` — Added 300-DPI analysis figure
+- `A` `output/figures/fig04_profil_zscore_centroid.png` — Added 300-DPI analysis figure
+- `A` `output/figures/fig05_bauran_ebt_indonesia_asean.png` — Added 300-DPI analysis figure
+- `A` `output/figures/fig06_matriks_migrasi_paris_2015_2023.png` — Added 300-DPI analysis figure
+- `A` `output/ringkasan_konsol.txt` — Added R console summary output
+- `A` `output/tables/tabel_01_audit_kualitas_data_2023.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_02_statistik_deskriptif_transformasi.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_03_pencilan_mahalanobis.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_04_evaluasi_komparatif_model.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_05_kesepakatan_ari_antar_metode.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_06_profil_rezim_global_2023.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_07_hasil_lengkap_189_negara_2015_2023.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_08_matriks_migrasi_2015_2023.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_09_benchmark_indonesia_asean.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_10_alternatif_dua_rezim_k2.csv` — Added analysis output CSV table
+- `A` `output/tables/tabel_11_uji_hipotesis_batas_atas_gmm.csv` — Added analysis output CSV table
+- `A` `unduh_data_resmi_sdg.R` — Added official UNSD/World Bank API download script
 
 </details>

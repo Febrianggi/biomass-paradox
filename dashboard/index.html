@@ -183,21 +183,68 @@ header.masthead:not(.is-home) .mist { display: none; }
   background: var(--surface-2); color: var(--muted);
 }
 .top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
-/* Match landing page language & theme toggle controls */
-.topbar .seg {
-  display: inline-flex; padding: 2px; gap: 2px; border: 0; border-radius: 12px;
+/* Match ind-flood-vuln frosted control pill + animated moon/sun toggle */
+.control-pill {
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
+  border-radius: var(--pill);
+  background: rgba(235, 236, 233, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 4px 16px rgba(6, 14, 24, 0.28);
+  transition: background-color 280ms ease, border-color 280ms ease;
+}
+[data-theme="dark"] .control-pill {
+  background: rgba(18, 33, 26, 0.92);
+  border-color: rgba(243, 240, 228, 0.22);
+}
+.control-pill .seg {
+  display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: var(--pill); background: transparent;
+}
+.control-pill .seg button {
+  font: 700 13px/1 var(--mono); min-height: 40px; min-width: 44px; padding: 0 13px; border: 0; border-radius: var(--pill);
+  background: transparent; color: #36414C; cursor: pointer; touch-action: manipulation;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+.control-pill .seg button:hover { background: rgba(11, 23, 17, 0.08); color: #0B1711; }
+.control-pill .seg button[aria-pressed="true"] { background: #0B1711; color: #F3F0E4; font-weight: 800; box-shadow: none; }
+[data-theme="dark"] .control-pill .seg button { color: #C3C9BC; }
+[data-theme="dark"] .control-pill .seg button:hover { background: rgba(243, 240, 228, 0.1); color: #F3F0E4; }
+[data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #F3F0E4; color: #0B1711; }
+.theme-btn {
+  position: relative; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(11, 23, 17, 0.16);
+  background: rgba(11, 23, 17, 0.055);
+  color: #15231B;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation;
+  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.theme-btn:hover { background: rgba(11, 23, 17, 0.11); transform: scale(1.06); }
+.theme-btn:active { transform: scale(0.94); }
+[data-theme="dark"] .theme-btn {
+  border-color: rgba(243, 240, 228, 0.24);
   background: rgba(243, 240, 228, 0.08);
+  color: #F3F0E4;
 }
-.topbar .seg button, .icon-btn {
-  font: 600 13px/1 var(--mono); min-height: 44px; min-width: 44px; padding: 0 12px; border: 0; border-radius: 10px;
-  background: transparent; color: #C3C9BC; cursor: pointer; touch-action: manipulation;
-  transition: background-color 300ms var(--ease), color 300ms var(--ease);
+[data-theme="dark"] .theme-btn:hover { background: rgba(243, 240, 228, 0.15); }
+.theme-btn::after {
+  content: ""; position: absolute; inset: -3px; border-radius: 50%;
+  border: 2px solid currentColor; opacity: 0; pointer-events: none;
 }
-.topbar .seg button:hover, .icon-btn:hover { color: #F3F0E4; background: rgba(243, 240, 228, 0.1); }
-.topbar .seg button[aria-pressed="true"] { background: #F3F0E4; color: #0B1711; font-weight: 600; box-shadow: none; }
-.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 0; }
-.icon-btn svg { width: 18px; height: 18px; }
-@media (prefers-reduced-motion: reduce) { .topbar .seg button, .icon-btn { transition: none; } }
+.theme-btn.is-animating::after { animation: theme-ripple 460ms ease-out; }
+@keyframes theme-ripple {
+  0% { transform: scale(0.75); opacity: 0.5; }
+  100% { transform: scale(1.38); opacity: 0; }
+}
+.theme-icons { position: relative; width: 20px; height: 20px; display: block; }
+.theme-icons svg {
+  position: absolute; inset: 0; width: 20px; height: 20px;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 240ms ease;
+}
+.theme-icons .icon-moon { opacity: 1; transform: rotate(0deg) scale(1); }
+.theme-icons .icon-sun { opacity: 0; transform: rotate(-90deg) scale(0.42); }
+[data-theme="dark"] .theme-icons .icon-moon { opacity: 0; transform: rotate(90deg) scale(0.42); }
+[data-theme="dark"] .theme-icons .icon-sun { opacity: 1; transform: rotate(0deg) scale(1); }
+@media (prefers-reduced-motion: reduce) { .control-pill, .control-pill .seg button, .theme-btn, .theme-icons svg { transition: none !important; animation: none !important; } }
 
 .btn, select, input[type="search"] {
   font: inherit; font-size: 13.5px; min-height: 44px; max-width: 100%;
@@ -675,13 +722,23 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
         <span class="brand-tag" data-i18n="brand">SDG 7 · 13</span>
       </div>
       <div class="top-actions">
-        <div class="seg" id="lang-group" role="group" aria-label="Bahasa">
-          <button type="button" id="lang-id" aria-pressed="true">ID</button>
-          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        <div class="control-pill">
+          <div class="seg" id="lang-group" role="group" aria-label="Bahasa">
+            <button type="button" id="lang-id" aria-pressed="true">ID</button>
+            <button type="button" id="lang-en" aria-pressed="false">EN</button>
+          </div>
+          <button type="button" class="theme-btn" id="theme-toggle" aria-pressed="false" aria-label="Ganti tema terang atau gelap">
+            <span class="theme-icons" aria-hidden="true">
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z"/>
+              </svg>
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4.2"/>
+                <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6"/>
+              </svg>
+            </span>
+          </button>
         </div>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Ganti tema terang atau gelap">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg>
-        </button>
         <button type="button" class="btn primary" id="download-csv-btn">
           <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.75 6.75M8 10l3.25-3.25M2.75 11.5v1.75h10.5V11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <span data-i18n="dlCsv">Unduh CSV (189 Negara)</span>
@@ -1686,9 +1743,20 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   };
 
   /* Theme toggle */
-  $("theme-toggle").addEventListener("click", () => {
-    const meta = document.querySelector('meta[name="color-scheme"]');
-    const osDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const themeBtn = $("theme-toggle");
+  const schemeMeta = document.querySelector('meta[name="color-scheme"]');
+  const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
+  function syncThemeState() {
+    let stored = null;
+    try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
+    const isDark = stored ? stored === "dark" : darkMq.matches;
+    document.documentElement.dataset.theme = isDark ? "dark" : "light";
+    themeBtn.setAttribute("aria-pressed", String(isDark));
+  }
+  syncThemeState();
+  darkMq.addEventListener("change", syncThemeState);
+  themeBtn.addEventListener("click", () => {
+    const osDark = darkMq.matches;
     let stored = null;
     try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
     const currentDark = stored ? stored === "dark" : osDark;
@@ -1698,7 +1766,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       if (targetMatchesOs) localStorage.removeItem("color-scheme");
       else localStorage.setItem("color-scheme", target);
     } catch (_) {}
-    meta.content = targetMatchesOs ? "light dark" : target;
+    schemeMeta.content = targetMatchesOs ? "light dark" : target;
+    themeBtn.classList.remove("is-animating");
+    void themeBtn.offsetWidth;
+    themeBtn.classList.add("is-animating");
+    syncThemeState();
   });
 
   /* Accessible tablist + hidden="until-found" sync */
