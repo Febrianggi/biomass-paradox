@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan](#2026-12-07-menyeragamkan-kapsul-kontrol-tombol-tema-beranimasi-dan-catatan-perubahan)
+- [2026-12-08 — Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun](#2026-12-08-gradasi-hijau-di-bawah-hero-sapaan-biot-berwaktu-kursor-daun)
+- [`9d23076` · 2026-12-07 — Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan](#9d23076-2026-12-07-menyeragamkan-kapsul-kontrol-tombol-tema-beranimasi-dan-catatan-perubahan)
 - [`6b8e71d` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkan dari README](#6b8e71d-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkan-dari-readme)
 - [`8aeef68` · 2026-11-30 — Menambahkan animasi grafik dashboard dan gulir otomatis ke tab aktif](#8aeef68-2026-11-30-menambahkan-animasi-grafik-dashboard-dan-gulir-otomatis-ke-tab-aktif)
 - [`6fa3376` · 2026-11-30 — Membersihkan aturan CSS/i18n tak terpakai, memperbaiki skrip unduh, dan menerjemahkan komentar R](#6fa3376-2026-11-30-membersihkan-aturan-cssi18n-tak-terpakai-memperbaiki-skrip-unduh-dan-menerjemahkan-komentar-r)
@@ -49,7 +50,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-07: Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan
+## 2026-12-08: Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun
+
+Mengganti pita abu-abu pada gradasi hutan ke halaman dengan titik warna bernuansa hijau, menghentikan sapaan BiOT yang menutupi kartu dan tombol penutup, dan menambahkan kursor daun.
+
+### Ringkasan perubahan
+
+- **Gradasi (`index.html`):** campuran satu langkah dari #0B1711 ke #F5F3EA melewati abu-abu datar; kini gradasinya hutan, lumut, sage, lichen, halaman sepanjang 320px (220px di ponsel). Di mode gelap semua titik menjadi warna hutan.
+- **Sapaan BiOT (`dashboard/bot.js`, `index.html`, `dashboard/index.html`):** gelembung tetap terbuka sampai ditutup manual dan menutupi isi serta tombol **Buka peta 189 negara**; kini tampil sekali per sesi selama 9 detik. Penanda cache dinaikkan ke `bot.js?v=6`.
+- **Kursor kustom (`index.html`, `dashboard/index.html`, `dashboard/bot.js`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+
+### Berkas berubah (5)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `dashboard/bot.js` — Sapaan tertutup otomatis setelah 9 detik; widget memakai pointer kustom
+- `M` `dashboard/index.html` — Kursor daun, bot.js v=6
+- `M` `index.html` — Gradasi hijau bertingkat, kursor daun, bot.js v=6
+
+---
+
+## `9d23076` (2026-12-07): Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan
 
 Menyeragamkan pengalih bahasa dan tombol tema ke dalam `.control-pill` buram dengan tombol bulan/matahari beranimasi di halaman pembuka dan dashboard, serta merombak catatan perubahan dwibahasa lengkap dengan daftar isi dan rincian per commit.
 

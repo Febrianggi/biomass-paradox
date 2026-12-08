@@ -57,6 +57,11 @@ if (window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype && !l
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
+:root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fff%22 stroke=%22%230B1711%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 25c0-6.5 4.6-11 12-11.5-.4 7.4-5 12-11.5 12%22 fill=%22%232E7D4F%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 25l6-6%22 stroke=%22%23fff%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%230B1711%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 25c0-6.5 4.6-11 12-11.5-.4 7.4-5 12-11.5 12%22 fill=%22%23A8D15A%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 25l6-6%22 stroke=%22%23fff%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, pointer; }
+html { cursor: var(--cur); }
+a[href], button:not(:disabled), select, summary, label[for], [role="button"], [role="tab"], [role="switch"], [role="option"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: var(--cur-pointer); }
+input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
 html { background: var(--page); -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
 body { margin: 0; background: var(--page); color: var(--ink); font: 500 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p, figure { margin: 0; }
@@ -106,7 +111,7 @@ img { display: block; max-width: 100%; }
 .control-pill .seg { display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: 999px; background: transparent; }
 .control-pill .seg button {
   font: 700 13px/1 var(--mono); min-height: 40px; min-width: 44px; padding: 0 13px; border: 0; border-radius: 999px;
-  background: transparent; color: #36414C; cursor: pointer; touch-action: manipulation;
+  background: transparent; color: #36414C; cursor: var(--cur-pointer); touch-action: manipulation;
   transition: background-color 220ms ease, color 220ms ease;
 }
 .control-pill .seg button:hover { background: rgba(11, 23, 17, 0.08); color: #0B1711; }
@@ -120,7 +125,7 @@ img { display: block; max-width: 100%; }
   border: 1px solid rgba(11, 23, 17, 0.16);
   background: rgba(11, 23, 17, 0.055);
   color: #15231B;
-  display: inline-flex; align-items: center; justify-content: center; cursor: pointer; touch-action: manipulation;
+  display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer); touch-action: manipulation;
   transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 .theme-btn:hover { background: rgba(11, 23, 17, 0.11); transform: scale(1.06); }
@@ -206,8 +211,15 @@ section { padding: 96px 0; }
 /* Febri's request: the forest fades into the page instead of ending on a hard edge.
    The fade lives on the first section (not inside the hero), so --page resolves to the
    current theme; the heading starts below the fade, so text never sits on the mid tones. */
-.after-hero { background: linear-gradient(180deg, var(--forest) 0, var(--page) 192px); background: linear-gradient(in oklab 180deg, var(--forest) 0, var(--page) 192px); padding-top: 208px; }
-@media (max-width: 640px) { .after-hero { background: linear-gradient(180deg, var(--forest) 0, var(--page) 128px); background: linear-gradient(in oklab 180deg, var(--forest) 0, var(--page) 128px); padding-top: 144px; } }
+/* A straight dark-to-cream blend passes through a flat grey band (the old fade looked dirty).
+   The stops keep the green hue: forest floor, moss, sage, pale lichen, page. In dark mode every stop
+   resolves to the forest colour, so the band disappears instead of flashing light green. */
+.after-hero {
+  --f1: light-dark(#16291e, #0B1711); --f2: light-dark(#3b5a45, #0B1711); --f3: light-dark(#9fb39c, #0B1711); --f4: light-dark(#dfe3d2, #0B1711);
+  background: linear-gradient(180deg, var(--forest) 0, var(--f1) 18%, var(--f2) 40%, var(--f3) 68%, var(--f4) 86%, var(--page) 100%) 0 0 / 100% 320px no-repeat, var(--page);
+  padding-top: 336px;
+}
+@media (max-width: 640px) { .after-hero { background-size: 100% 220px, auto; padding-top: 236px; } }
 .section-head { max-width: 680px; margin-bottom: 48px; }
 .section-head p { margin-top: 16px; color: var(--muted); }
 
@@ -284,7 +296,7 @@ html[data-film="opening"]::before {
 html[data-film] body > :not(#forest-film, .hero),
 html[data-film] .hero-inner, html[data-film] .hero-credit { visibility: hidden; }
 html[data-film="leaving"] #forest-film { opacity: 0; }
-.film-skip, .film-replay { font: inherit; cursor: pointer; color: #faf9f1; }
+.film-skip, .film-replay { font: inherit; cursor: var(--cur-pointer); color: #faf9f1; }
 .film-skip {
   position: absolute; right: max(20px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom)); min-height: 44px; padding: 8px 17px;
@@ -607,6 +619,6 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
 })();
 </script>
 <script src="forest-intro.js"></script>
-<script type="module" src="dashboard/bot.js?v=5"></script>
+<script type="module" src="dashboard/bot.js?v=6"></script>
 </body>
 </html>

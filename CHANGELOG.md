@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Standardize control pill, animated theme toggle, and detailed changelogs](#2026-12-07-standardize-control-pill-animated-theme-toggle-and-detailed-changelogs)
+- [2026-12-08 — Green fade below the hero, timed BiOT greeting, leaf cursor](#2026-12-08-green-fade-below-the-hero-timed-biot-greeting-leaf-cursor)
+- [`9d23076` · 2026-12-07 — Standardize control pill, animated theme toggle, and detailed changelogs](#9d23076-2026-12-07-standardize-control-pill-animated-theme-toggle-and-detailed-changelogs)
 - [`6b8e71d` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#6b8e71d-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`8aeef68` · 2026-11-30 — Animate dashboard charts and scroll to active tab panel](#8aeef68-2026-11-30-animate-dashboard-charts-and-scroll-to-active-tab-panel)
 - [`6fa3376` · 2026-11-30 — Clean unused CSS/i18n rules, fix download script bug, and translate R comments](#6fa3376-2026-11-30-clean-unused-cssi18n-rules-fix-download-script-bug-and-translate-r-comments)
@@ -49,7 +50,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-07: Standardize control pill, animated theme toggle, and detailed changelogs
+## 2026-12-08: Green fade below the hero, timed BiOT greeting, leaf cursor
+
+Replaced the grey band in the forest-to-page fade with green-hued stops, stopped the BiOT greeting from covering cards and the closing button, and added a leaf cursor.
+
+### What changed
+
+- **Fade (`index.html`):** a one-step blend from #0B1711 to #F5F3EA passed through flat grey; the fade now runs forest, moss, sage, lichen, page over 320px (220px on phones). In dark mode every stop resolves to the forest colour.
+- **BiOT greeting (`dashboard/bot.js`, `index.html`, `dashboard/index.html`):** the bubble stayed open until closed by hand and covered content and the **Buka peta 189 negara** button; it now shows once per session for 9 seconds. Cache-bust bumped to `bot.js?v=6`.
+- **Custom cursor (`index.html`, `dashboard/index.html`, `dashboard/bot.js`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it.
+
+### Changed files (5)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `dashboard/bot.js` — Greeting auto-hides after 9 s; widget uses the custom pointer
+- `M` `dashboard/index.html` — Leaf cursor, bot.js v=6
+- `M` `index.html` — Green multi-stop fade, leaf cursor, bot.js v=6
+
+---
+
+## `9d23076` (2026-12-07): Standardize control pill, animated theme toggle, and detailed changelogs
 
 Unified the language switcher and theme toggle inside a frosted `.control-pill` with an animated moon/sun button across both the landing page and dashboard, and overhauled the bilingual changelogs with clickable navigation and per-commit breakdowns.
 

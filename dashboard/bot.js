@@ -152,7 +152,7 @@ const css = `
 .bp-bot-launch {
   position: fixed; z-index: 45; right: 16px; bottom: 16px; display: inline-flex; align-items: center; gap: 8px;
   min-height: 48px; padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(243, 240, 228, 0.18);
-  background: #0B1711; color: #F3F0E4; font: 600 15px/1 "Manrope", system-ui, sans-serif; cursor: pointer;
+  background: #0B1711; color: #F3F0E4; font: 600 15px/1 "Manrope", system-ui, sans-serif; cursor: var(--cur-pointer, pointer);
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25); touch-action: manipulation;
   transition: background-color 300ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -186,7 +186,7 @@ const css = `
 }
 .bp-nudge-open {
   flex: 1 1 auto; min-width: 0; border: 0; padding: 2px 0; background: transparent;
-  color: inherit; font: inherit; text-align: left; cursor: pointer;
+  color: inherit; font: inherit; text-align: left; cursor: var(--cur-pointer, pointer);
   display: flex; align-items: flex-start; gap: 10px; touch-action: manipulation;
 }
 .bp-nudge-open:focus-visible, .bp-nudge-x:focus-visible {
@@ -203,7 +203,7 @@ const css = `
 .bp-nudge-x {
   flex: 0 0 auto; min-width: 32px; min-height: 32px; margin: -2px -2px 0 0;
   border: 0; border-radius: 8px; background: transparent;
-  color: light-dark(#4D5A50, #B9C2B5); cursor: pointer; font-size: 18px; line-height: 1;
+  color: light-dark(#4D5A50, #B9C2B5); cursor: var(--cur-pointer, pointer); font-size: 18px; line-height: 1;
   touch-action: manipulation;
 }
 .bp-nudge-x:hover { background: light-dark(rgba(21, 35, 27, 0.07), rgba(243, 240, 228, 0.09)); color: inherit; }
@@ -219,14 +219,14 @@ const css = `
 .bp-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 12px 12px 16px; border-bottom: 1px solid light-dark(#D9D5C6, #2A3F33); }
 .bp-head-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .bp-head h2 { margin: 0; font: 700 16px/1.3 "Manrope", system-ui, sans-serif; }
-.bp-x { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: pointer; font-size: 20px; line-height: 1; }
+.bp-x { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: inherit; cursor: var(--cur-pointer, pointer); font-size: 20px; line-height: 1; }
 .bp-x:hover { background: light-dark(rgba(21, 35, 27, 0.07), rgba(243, 240, 228, 0.09)); }
 .bp-body { padding: 12px 16px; overflow-y: auto; display: grid; gap: 12px; flex: 1 1 auto; min-height: 0; }
 .bp-body p { margin: 0; }
 .bp-muted { color: light-dark(#4D5A50, #B9C2B5); }
 .bp-small { font-size: 12.5px; }
 .bp-btn {
-  font: 600 14px/1 "Manrope", system-ui, sans-serif; min-height: 44px; padding: 8px 16px; border-radius: 12px; cursor: pointer;
+  font: 600 14px/1 "Manrope", system-ui, sans-serif; min-height: 44px; padding: 8px 16px; border-radius: 12px; cursor: var(--cur-pointer, pointer);
   border: 1px solid #A9D85A; background: #A9D85A; color: #0B1711; touch-action: manipulation;
 }
 .bp-btn:hover { background: #BCE477; }
@@ -239,7 +239,7 @@ const css = `
 .bp-msg.is-thinking { color: light-dark(#4D5A50, #B9C2B5); }
 .bp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .bp-chip {
-  font: 500 13px/1.3 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
+  font: 500 13px/1.3 "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 36px; padding: 6px 12px; border-radius: 999px; cursor: var(--cur-pointer, pointer);
   border: 1px solid light-dark(#8C8C85, #6F8A79); background: transparent; color: inherit; text-align: left; position: relative;
 }
 .bp-chip::after { content: ""; position: absolute; inset: -4px 0; }
@@ -451,6 +451,9 @@ if (!nudgeDismissed()) {
     nudge.hidden = false;
     launch.classList.add("has-nudge");
     requestAnimationFrame(() => nudge.classList.add("is-open"));
+    // The greeting covered cards and the closing call to action until dismissed by hand:
+    // show it once per session for 9 seconds, then fold it back into the launcher.
+    nudgeTimer = setTimeout(() => dismissNudge(true), 9000);
   }, 900);
 }
 
