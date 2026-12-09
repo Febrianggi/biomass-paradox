@@ -308,6 +308,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .hero { padding: var(--s3) 0 84px; }
 @media (max-width: 640px) { .hero { padding: var(--s3) 0 64px; } }
 .thesis { margin-top: var(--s2); color: var(--muted); max-width: 86ch; font-size: 14.5px; }
+.audience { margin-top: 6px; color: var(--muted); max-width: 86ch; font-size: 13px; }
 
 /* Key figures: a warm band below the map (the reference's stats row, flat instead of a photo overlay) */
 .kpi-strip {
@@ -395,7 +396,54 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .atlas-grid > .card, .two-col > .card { display: flex; flex-direction: column; height: 100%; }
 @media (max-width: 1020px) { .atlas-grid { grid-template-columns: 1fr; } }
 #panel-atlas { overflow-anchor: none; }
-.map-stage { background: var(--bg); border-radius: 10px; padding: var(--s2); flex: 1; display: flex; align-items: center; }
+.map-stage { background: var(--bg); border-radius: 10px; padding: var(--s2); flex: 1; display: flex; align-items: center; position: relative; }
+
+/* Country spotlight: landmark card docked over the left of the map while the map zooms to the country */
+.spot-overlay {
+  position: absolute; top: 10px; left: 10px; bottom: 10px; z-index: 6;
+  width: min(300px, 44%); display: flex; flex-direction: column;
+  background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--text);
+  border: 1px solid var(--line-strong); border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(9, 19, 13, 0.22); backdrop-filter: blur(12px); overflow: hidden;
+}
+.spot-overlay[hidden] { display: none; }
+.spot-overlay.is-open { animation: spot-in 280ms var(--ease) both; }
+.spot-overlay.is-closing { animation: spot-out 220ms ease-in both; pointer-events: none; }
+@keyframes spot-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@keyframes spot-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(-10px); } }
+.spot-photo { margin: 0; position: relative; flex: none; aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface-2); border-bottom: 1px solid var(--line); }
+.spot-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.spot-shape { width: 100%; height: 100%; display: block; padding: 12px 12px 40px; box-sizing: border-box; }
+.spot-shape circle { fill: none; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.spot-shape path { stroke: var(--surface); stroke-width: 1px; vector-effect: non-scaling-stroke; fill-rule: evenodd; }
+.spot-photo figcaption {
+  position: absolute; inset: auto 0 0 0; padding: 22px 12px 8px;
+  background: linear-gradient(180deg, rgba(11, 23, 17, 0) 0%, rgba(11, 23, 17, 0.86) 100%);
+  color: #FFFFFF; font: 700 13px/1.25 var(--sans);
+}
+.spot-close {
+  position: absolute; top: 8px; right: 8px; z-index: 2; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(11, 23, 17, 0.68); color: #FFFFFF;
+  font-size: 22px; line-height: 1; font-weight: 700; display: inline-flex; align-items: center; justify-content: center;
+  cursor: var(--cur-pointer); transition: background-color 180ms ease;
+}
+.spot-close:hover { background: rgba(11, 23, 17, 0.9); }
+.spot-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px 13px; display: flex; flex-direction: column; gap: 6px; }
+.spot-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.spot-eyebrow { font: 700 11px/1 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.spot-body h3 { font: 800 18px/1.2 var(--display); margin: 0; letter-spacing: -.01em; }
+.spot-desc { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--text); }
+.spot-stats { margin: 0; font-size: 12px; color: var(--muted); padding-top: 6px; border-top: 1px solid var(--line); }
+.spot-stats b { color: var(--text); font-family: var(--mono); font-weight: 600; }
+.spot-credit { margin: auto 0 0; padding-top: 5px; font-size: 11px; line-height: 1.3; color: var(--muted); }
+.spot-credit a { color: var(--link); }
+@media (max-width: 760px) {
+  .map-stage { flex-direction: column; align-items: stretch; gap: var(--s2); }
+  .spot-overlay { position: static; width: auto; }
+  .spot-body { overflow: visible; }
+  .spot-photo { aspect-ratio: 16 / 7; }
+}
+@media (prefers-reduced-motion: reduce) { .spot-overlay.is-open, .spot-overlay.is-closing { animation: none; } }
 .map-stage svg { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; max-height: 440px; }
 .country-path {
   fill-rule: evenodd; /* holes (e.g. Lesotho inside South Africa) stay unfilled and unclickable */
@@ -405,6 +453,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 @media (prefers-reduced-motion: reduce) { .country-path, .btn, select, input[type="search"], .pill { transition: none; } }
 .map-hover-outline, .map-hover-halo { fill: none; stroke: var(--map-hover); stroke-width: 2.5px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .map-hover-halo { stroke: var(--surface); stroke-width: 4.5px; }
+.spot-ring { fill: none; stroke: var(--text); stroke-width: 2px; vector-effect: non-scaling-stroke; pointer-events: none; }
 .country-path.is-selected { stroke: var(--text); stroke-width: 2.2px; }
 .country-path:focus { outline: none; }
 .country-path:focus-visible { stroke: var(--text); stroke-width: 3px; stroke-dasharray: 4 2; }
@@ -762,6 +811,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     <div class="hero">
       <h1 data-i18n="title">Paradoks Biomassa dalam Transisi Energi-Iklim Global</h1>
       <p class="thesis" data-i18n="thesis">Pangsa energi terbarukan yang tinggi tidak selalu berarti listrik bersih modern: 189 negara dikelompokkan dengan empat algoritma pada enam indikator SDG 7 dan SDG 13.</p>
+      <p class="audience" data-i18n="audience">Untuk peneliti, mahasiswa, jurnalis, dan publik yang ingin melihat posisi negaranya dalam transisi energi bersih dan aksi iklim.</p>
     </div>
   </div>
 </header>
@@ -780,7 +830,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 
 <main class="wrap">
   <div id="app-state" class="state-box" role="status">
-    <p id="state-msg">Memuat data terverifikasi dari hasil analisis R...</p>
+    <p id="state-msg" data-i18n="loading">Memuat data terverifikasi dari hasil analisis R...</p>
   </div>
 
   <div id="panels-root" hidden>
@@ -836,6 +886,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
             </div>
             <div class="map-stage">
               <svg id="world-svg" preserveAspectRatio="xMidYMid meet" role="group" aria-label="World map of clean energy transition regimes"></svg>
+              <aside class="spot-overlay" id="spot-overlay" hidden aria-live="polite"></aside>
             </div>
             <div class="legend-row" id="map-legend"></div>
           </section>
@@ -1144,6 +1195,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 </footer>
 
 <script src="./data/dashboard_data.js"></script>
+<script src="./data/landmarks.js"></script>
+<script src="./data/landmark_photos.js"></script>
 <script>
 (() => {
   "use strict";
@@ -1160,6 +1213,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       title: "Paradoks Biomassa dalam Transisi Energi-Iklim Global",
       thesis: "Pangsa energi terbarukan yang tinggi tidak selalu berarti listrik bersih modern: 189 negara dikelompokkan dengan empat algoritma pada enam indikator SDG 7 dan SDG 13.",
       tabs: ["Peta Rezim", "Paradoks Biomassa", "Evaluasi Model", "2019-2027", "Data & Metodologi"],
+      audience: "Untuk peneliti, mahasiswa, jurnalis, dan publik yang ingin melihat posisi negaranya dalam transisi energi bersih dan aksi iklim.",
       tablistLabel: "Bagian analisis dashboard",
       kpis: [
         ["189", "negara, 8,02 miliar jiwa", "Enam indikator resmi UN SDG 7 dan 13 lengkap untuk 2019 dan 2023. Data PDB dan urbanisasi tidak dipakai untuk membentuk klaster."],
@@ -1195,7 +1249,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pickerPh: "Indonesia, IDN...",
       pickerHint: "Ketik nama negara atau kode ISO3, lalu tekan Enter.",
       mapCardTitle: "Peta rezim transisi energi-iklim",
-      mapHint: "Pilih negara pada peta untuk membandingkan enam indikatornya dengan median rezim dan median global.",
+      mapHint: "Pilih negara pada peta untuk membandingkan enam indikatornya dengan median rezim dan median global. Peta akan memperbesar negara itu dan menampilkan landmark-nya.",
+      spotEyebrow: "Sorotan negara", spotClose: "Tutup sorotan negara dan kembali ke peta penuh", spotLandmark: "Landmark utama",
+      spotCredit: (au, lic) => `Foto: ${au} (${lic})`,
+      spotPath: "Rezim 2019 → 2023 → 2027*",
+      spotDataLine: (elec, cook, cap, code, rgName) => `Pada 2023, ${elec}% penduduk mendapat listrik dan ${cook}% memasak dengan bahan bakar bersih; kapasitas listrik terbarukannya ${cap} W per orang. Dari keenam indikator, negara ini masuk ${code}: ${rgName}.`,
       mapCount: (n, scope) => scope ? `${scope} · ${n} negara disorot` : `${n} negara disorot`,
       noRegimeInScope: (scope) => `Tidak ada negara di ${scope} pada rezim ini.`,
       mPop: "juta",
@@ -1219,6 +1277,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       countries: "negara",
       popLbl: "Populasi 2023",
       gdpExtLbl: "Median PDB PPP (eksternal)",
+      statMean: "rerata", statMed: "median",
+      medoidNote: (iso, code) => `*${iso} adalah medoid PAM untuk kelompok ini, tetapi K-Means menempatkannya di ${code}. PAM dan K-Means hanya sepakat sebagian (ARI 0,451).`,
       medoidLbl: "Contoh pusat / medoid PAM",
       bn: "miliar",
       lblStory: "Sorotan cerita",
@@ -1348,7 +1408,9 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       indicator: "Indikator", varCode: "Kode variabel", coverage: "Cakupan 2019 & 2023", globalMed: "Median global 2023", role: "Transformasi",
       leakText: (h) => `<p>(1) PDB per kapita PPP (uji Kruskal-Wallis eksternal H = ${h}, p &lt; 1e-24), tingkat urbanisasi, dan klasifikasi wilayah Bank Dunia tidak dipakai untuk membentuk klaster.</p><p style="margin-top:8px">(2) Data baseline 2019 maupun proyeksi 2027* ditransformasi dan distandardisasi dengan rata-rata serta simpangan baku 2023 sebelum dipetakan ke centroid terdekat, sehingga batas rezim tetap sama antarwaktu.</p>`,
       footer: 'Sumber data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener noreferrer">unstats.un.org/sdgs</a>) dan World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener noreferrer">data.worldbank.org</a>).',
+      loading: "Memuat data terverifikasi dari hasil analisis R...",
       loadError: "Gagal memuat berkas data dashboard.",
+      loadHint: "Jalankan folder <code>dashboard</code> dengan <code>python -m http.server 8000</code>, lalu buka <code>http://localhost:8000</code>.",
       pathTitle: "Jalur perubahan 2019 ke 2023 (FANNY)",
       pathSub: "Klaster fuzzy atas perubahan 4 tahun keenam indikator, terpisah dari rezim 2023.",
       pathLead: (k, r, sil, jac, aPam, aRaw, aReg, weak) => `FANNY (eksponen keanggotaan ${r}) atas perubahan terstandardisasi 2019 ke 2023: selisih poin persen untuk akses listrik, memasak bersih, dan pangsa EBT; selisih log(1 + x) untuk kapasitas EBT, intensitas energi, dan CO2. Aturan pemilihan memberi k = ${k} (Jaccard sub-sampel ${jac}, Silhouette ${sil}). ${weak ? `<strong>Strukturnya lemah:</strong> Silhouette di bawah 0,25 meski kesesuaian dengan PAM mencapai ARI ${aPam} dan dengan selisih mentah ARI ${aRaw}. Baca jalur sebagai ringkasan arah perubahan 4 tahun, bukan kelompok yang tegas.` : `Kesesuaian dengan PAM ARI ${aPam}, dengan selisih mentah ARI ${aRaw}.`} Kesesuaian dengan rezim 2023 hanya ARI ${aReg}, jadi jalur ini menggambarkan arah perubahan, bukan posisi statis 2023.`,
@@ -1406,6 +1468,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       title: "The Biomass Paradox in the Global Energy and Climate Transition",
       thesis: "A high renewable share does not always mean modern clean power: 189 countries clustered with four algorithms on six SDG 7 and SDG 13 indicators.",
       tabs: ["Regime Map", "Biomass Paradox", "Model Evaluation", "2019-2027", "Data & Methods"],
+      audience: "For researchers, students, journalists, and the public who want to see where a country stands in the clean energy and climate transition.",
       tablistLabel: "Dashboard analysis sections",
       kpis: [
         ["189", "countries, 8.02 billion people", "Six official UN SDG 7 and 13 indicators complete for 2019 and 2023. GDP and urbanisation are kept out of cluster formation."],
@@ -1441,7 +1504,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pickerPh: "Indonesia, IDN...",
       pickerHint: "Type a country name or ISO3 code, then press Enter.",
       mapCardTitle: "Energy and climate transition regimes",
-      mapHint: "Select a country on the map to compare its six indicators with its regime median and the global median.",
+      mapHint: "Select a country on the map to compare its six indicators with its regime median and the global median. The map zooms to that country and shows its landmark.",
+      spotEyebrow: "Country spotlight", spotClose: "Close the country spotlight and zoom back out", spotLandmark: "Signature landmark",
+      spotCredit: (au, lic) => `Photo: ${au} (${lic})`,
+      spotPath: "Regime 2019 → 2023 → 2027*",
+      spotDataLine: (elec, cook, cap, code, rgName) => `In 2023, ${elec}% of people had electricity and ${cook}% cooked with clean fuels; renewable power capacity was ${cap} W per person. On all six indicators, the country falls in ${code}: ${rgName}.`,
       mapCount: (n, scope) => scope ? `${scope} · ${n} countries highlighted` : `${n} countries highlighted`,
       noRegimeInScope: (scope) => `No countries in ${scope} fall in this regime.`,
       mPop: "M",
@@ -1465,6 +1532,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       countries: "countries",
       popLbl: "2023 population",
       gdpExtLbl: "Median GDP PPP (external)",
+      statMean: "mean", statMed: "median",
+      medoidNote: (iso, code) => `*${iso} is the PAM medoid for this group, but K-Means places it in ${code}. PAM and K-Means agree only partly (ARI 0.451).`,
       medoidLbl: "Central example / PAM medoid",
       bn: "bn",
       lblStory: "Story highlight",
@@ -1594,7 +1663,9 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       indicator: "Indicator", varCode: "Variable code", coverage: "2019 & 2023 coverage", globalMed: "2023 global median", role: "Transformation",
       leakText: (h) => `<p>(1) GDP per person PPP (external Kruskal-Wallis H = ${h}, p &lt; 1e-24), urbanisation and World Bank regions are excluded from cluster formation.</p><p style="margin-top:8px">(2) Both 2019 baseline values and 2027* projections are transformed and standardised with the 2023 means and standard deviations before nearest-centroid projection, so regime boundaries stay fixed over time.</p>`,
       footer: 'Data: UN Statistics Division SDG Indicators Database (<a href="https://unstats.un.org/sdgs/dataportal/database" target="_blank" rel="noopener noreferrer">unstats.un.org/sdgs</a>) and World Bank Open Data (<a href="https://data.worldbank.org" target="_blank" rel="noopener noreferrer">data.worldbank.org</a>).',
+      loading: "Loading verified data from the R analysis...",
       loadError: "Could not load the dashboard data file.",
+      loadHint: "Serve the <code>dashboard</code> folder with <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.",
       pathTitle: "Change pathways, 2019 to 2023 (FANNY)",
       pathSub: "Fuzzy clusters of 4-year changes across all six indicators, kept separate from 2023 regimes.",
       pathLead: (k, r, sil, jac, aPam, aRaw, aReg, weak) => `FANNY (membership exponent ${r}) on standardised 2019-to-2023 changes: percentage-point differences for electricity access, clean cooking and renewable share; differences of log(1 + x) for renewable capacity, energy intensity and CO2. The selection rule gives k = ${k} (subsample Jaccard ${jac}, Silhouette ${sil}). ${weak ? `<strong>The structure is weak:</strong> Silhouette is below 0.25 even though agreement with PAM reaches ARI ${aPam} and with raw differences ARI ${aRaw}. Read the pathways as a summary of 4-year direction of change, not as sharply separated groups.` : `Agreement with PAM is ARI ${aPam}, with raw differences ARI ${aRaw}.`} Agreement with the 2023 regimes is only ARI ${aReg}, so the pathways describe direction of change rather than static 2023 position.`,
@@ -1713,6 +1784,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     selectedIso: "IDN",
     mapLayer: "km2023",
     mapZoom: "world",
+    spotIso: null,
     regimeFilter: "ALL",
     edaPreset: "paradox",
     edaRegime: null,
@@ -2003,11 +2075,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
         p.tabIndex = 0;
         p.setAttribute("role", "button");
         p.setAttribute("aria-label", `${cName(c)} (${c.kode_2023})`);
-        p.addEventListener("click", () => selectCountry(c.iso3));
+        p.addEventListener("click", () => selectCountry(c.iso3, { spot: true }));
         p.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            selectCountry(c.iso3);
+            selectCountry(c.iso3, { spot: true });
           }
         });
       }
@@ -2029,7 +2101,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     outline.id = "map-sel-outline";
     outline.setAttribute("class", "sel-outline");
     outline.setAttribute("aria-hidden", "true");
-    frag.append(hoverHalo, hoverOutline, outline);
+    const ring = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    ring.id = "map-spot-ring";
+    ring.setAttribute("class", "spot-ring");
+    ring.setAttribute("aria-hidden", "true");
+    frag.append(hoverHalo, hoverOutline, outline, ring);
     svg.replaceChildren(frag);
   }
 
@@ -2058,7 +2134,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       : state.mapZoom === "asean"
         ? DATA.meta.asean_viewbox
         : (SCOPE_VIEWBOX[state.mapZoom] || DATA.meta.svg_viewbox);
-    svg.setAttribute("viewBox", vb.join(" "));
+    animateViewBox(svg, (state.spotIso && spotViewBox(state.spotIso)) || vb);
     const isScoped = state.mapZoom !== "world";
     let activeCount = 0;
     for (const p of svg.querySelectorAll(".country-path")) {
@@ -2079,6 +2155,15 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     }
     const selPath = svg.querySelector(`.country-path[data-iso3="${state.selectedIso}"]`);
     $("map-sel-outline").setAttribute("d", selPath ? selPath.getAttribute("d") : "");
+    // small island states are only a few pixels wide even when zoomed, so a ring marks where they are
+    const ringBox = state.spotIso ? focusBox(state.spotIso) : null;
+    const ringEl = $("map-spot-ring");
+    if (ringBox && Math.max(ringBox.w, ringBox.h) < 6) {
+      ringEl.setAttribute("cx", ringBox.x + ringBox.w / 2);
+      ringEl.setAttribute("cy", ringBox.y + ringBox.h / 2);
+      ringEl.setAttribute("r", Math.max(ringBox.w, ringBox.h) / 2 + 2);
+      ringEl.style.display = "";
+    } else ringEl.style.display = "none";
     $("map-count-lbl").textContent = T().mapCount(activeCount, isScoped ? scopeLabel() : "");
 
     const t = T();
@@ -2188,6 +2273,9 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     const use2019 = layer === "km2019";
     $("regime-cards").innerHTML = DATA.regimes.map((rg) => {
       if (!isScoped && layer === "km2023") {
+        const medC = BY_ISO.get(rg.medoid_pam_iso3);
+        const medR = medC ? getCountryRegime(medC, "km2023") : rg.regime_km;
+        const medoidOff = Number(medR) !== Number(rg.regime_km) ? `R${medR}` : "";
         return `<article class="regime-card" data-r="${rg.regime_km}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
             <span class="badge r${rg.regime_km}">${rg.kode_rezim} · ${rg.n_negara} ${t.countries}</span>
@@ -2196,13 +2284,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
           <h3>${state.lang === "id" ? rg.nama_id : rg.nama_en}</h3>
           <dl class="regime-dl">
             <dt>${t.popLbl}</dt><dd>${fmt(rg.populasi_miliar, 2)} ${t.bn}</dd>
-            <dt>SDG 7.1.1 / 7.1.2</dt><dd>${fmt(rg.elec_mean, 1)}% / ${fmt(rg.cooking_mean, 1)}%</dd>
-            <dt>SDG 7.2.1</dt><dd>${fmt(rg.renew_share_mean, 1)}%</dd>
-            <dt>SDG 7.b.1 (median)</dt><dd>${fmt(rg.renew_cap_median, 1)} ${t.perCap}</dd>
-            <dt>SDG 7.3.1 / CO2</dt><dd>${fmt(rg.energy_int_mean, 2)} MJ / ${fmt(rg.co2_pc_median, 2)} t</dd>
+            <dt>SDG 7.1.1 / 7.1.2 (${t.statMean})</dt><dd>${fmt(rg.elec_mean, 1)}% / ${fmt(rg.cooking_mean, 1)}%</dd>
+            <dt>SDG 7.2.1 (${t.statMean})</dt><dd>${fmt(rg.renew_share_mean, 1)}%</dd>
+            <dt>SDG 7.b.1 (${t.statMed})</dt><dd>${fmt(rg.renew_cap_median, 1)} ${t.perCap}</dd>
+            <dt>SDG 7.3.1 (${t.statMean}) / CO2 (${t.statMed})</dt><dd>${fmt(rg.energy_int_mean, 2)} MJ / ${fmt(rg.co2_pc_median, 2)} t</dd>
             <dt>${t.gdpExtLbl}</dt><dd>$${fmt(rg.gdp_ppp_median_ext, 0)}</dd>
-            <dt>${t.medoidLbl}</dt><dd>${rg.iso3_contoh_pusat} / ${rg.medoid_pam_iso3}</dd>
+            <dt>${t.medoidLbl}</dt><dd>${rg.iso3_contoh_pusat} / ${rg.medoid_pam_iso3}${medoidOff ? "*" : ""}</dd>
           </dl>
+          ${medoidOff ? `<p class="muted" style="font-size:12px;margin:0">${t.medoidNote(rg.medoid_pam_iso3, medoidOff)}</p>` : ""}
           <p class="muted" style="font-size:12.5px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)">${REGIME_POLICY[state.lang][rg.regime_km]}</p>
         </article>`;
       }
@@ -2239,10 +2328,10 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
         <h3>${state.lang === "id" ? rg.nama_id : rg.nama_en}</h3>
         <dl class="regime-dl">
           <dt>${t.popLbl}</dt><dd>${popTxt}</dd>
-          <dt>SDG 7.1.1 / 7.1.2</dt><dd>${fmt(mean(grp.map((c) => c[kE])), 1)}% / ${fmt(mean(grp.map((c) => c[kC])), 1)}%</dd>
-          <dt>SDG 7.2.1</dt><dd>${fmt(mean(grp.map((c) => c[kS])), 1)}%</dd>
-          <dt>SDG 7.b.1 (median)</dt><dd>${fmt(median(grp.map((c) => c[kP])), 1)} ${t.perCap}</dd>
-          <dt>SDG 7.3.1 / CO2</dt><dd>${fmt(mean(grp.map((c) => c[kI])), 2)} MJ / ${fmt(median(grp.map((c) => c[kO])), 2)} t</dd>
+          <dt>SDG 7.1.1 / 7.1.2 (${t.statMean})</dt><dd>${fmt(mean(grp.map((c) => c[kE])), 1)}% / ${fmt(mean(grp.map((c) => c[kC])), 1)}%</dd>
+          <dt>SDG 7.2.1 (${t.statMean})</dt><dd>${fmt(mean(grp.map((c) => c[kS])), 1)}%</dd>
+          <dt>SDG 7.b.1 (${t.statMed})</dt><dd>${fmt(median(grp.map((c) => c[kP])), 1)} ${t.perCap}</dd>
+          <dt>SDG 7.3.1 (${t.statMean}) / CO2 (${t.statMed})</dt><dd>${fmt(mean(grp.map((c) => c[kI])), 2)} MJ / ${fmt(median(grp.map((c) => c[kO])), 2)} t</dd>
           <dt>${t.gdpExtLbl}</dt><dd>${gdpTxt}</dd>
         </dl>
         <p class="muted" style="font-size:12.5px;margin-top:auto;padding-top:6px;border-top:1px solid var(--line)">${REGIME_POLICY[state.lang][rg.regime_km]}</p>
@@ -3455,12 +3544,162 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 
   /* Country selection shared by map, picker, scatter, chips, table and ASEAN bars */
   function pickerLabel(c) { return `${cName(c)} (${c.iso3})`; }
+  /* Country spotlight: animated zoom to the country and a landmark card over the map */
+  const escHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const FOCUS_CACHE = new Map();
+  let vbNow = null;
+  let vbFrame = 0;
+  function setViewBox(svg, vb) {
+    vbNow = vb.slice();
+    svg.setAttribute("viewBox", vb.map((v) => Math.round(v * 100) / 100).join(" "));
+  }
+  // zoom by interpolating the centre linearly and the size on a log scale, so it feels like a steady zoom
+  function animateViewBox(svg, target) {
+    cancelAnimationFrame(vbFrame);
+    const from = vbNow;
+    if (!from || reduceMotion.matches || from.every((v, i) => Math.abs(v - target[i]) < 0.01)) { setViewBox(svg, target); return; }
+    const fc = [from[0] + from[2] / 2, from[1] + from[3] / 2];
+    const tc = [target[0] + target[2] / 2, target[1] + target[3] / 2];
+    const t0 = performance.now();
+    const ms = 700;
+    const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      const e = ease(k);
+      const w = from[2] * Math.pow(target[2] / from[2], e);
+      const h = from[3] * Math.pow(target[3] / from[3], e);
+      const cx = fc[0] + (tc[0] - fc[0]) * e;
+      const cy = fc[1] + (tc[1] - fc[1]) * e;
+      setViewBox(svg, [cx - w / 2, cy - h / 2, w, h]);
+      if (k < 1) vbFrame = requestAnimationFrame(step);
+    };
+    vbFrame = requestAnimationFrame(step);
+  }
+  // box around the main landmass: rings far from the largest one (Alaska, overseas islands, pieces across the date line) are left out
+  function focusBox(iso3) {
+    if (FOCUS_CACHE.has(iso3)) return FOCUS_CACHE.get(iso3);
+    const item = DATA.world_map.find((m) => m.iso3 === iso3);
+    if (!item) return null;
+    const rings = (item.d.match(/M[^M]*/g) || []).map((part) => {
+      const nums = part.match(/-?\d+(?:\.\d+)?/g).map(Number);
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, area = 0;
+      for (let i = 0; i < nums.length; i += 2) {
+        const x = nums[i], y = nums[i + 1];
+        x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y);
+        const j = (i + 2) % nums.length;
+        area += x * nums[j + 1] - nums[j] * y;
+      }
+      return { x0, y0, x1, y1, area: Math.abs(area) / 2, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+    });
+    if (!rings.length) return null;
+    const main = rings.reduce((a, b) => (b.area > a.area ? b : a));
+    const reach = Math.max(130, (main.x1 - main.x0) * 0.9);
+    const keep = rings.filter((r) => Math.abs(r.cx - main.cx) <= reach && Math.abs(r.cy - main.cy) <= reach);
+    const box = {
+      x: Math.min(...keep.map((r) => r.x0)), y: Math.min(...keep.map((r) => r.y0)),
+      x1: Math.max(...keep.map((r) => r.x1)), y1: Math.max(...keep.map((r) => r.y1))
+    };
+    box.w = box.x1 - box.x; box.h = box.y1 - box.y;
+    FOCUS_CACHE.set(iso3, box);
+    return box;
+  }
+  // fit the country in the part of the map that the docked card does not cover
+  function spotViewBox(iso3) {
+    const b = focusBox(iso3);
+    const svg = $("world-svg");
+    const rect = svg.getBoundingClientRect();
+    if (!b || !rect.width || !rect.height) return null;
+    const aspect = rect.width / rect.height;
+    const ov = $("spot-overlay");
+    const docked = !ov.hidden && getComputedStyle(ov).position === "absolute";
+    const cover = docked ? Math.min(0.5, Math.max(0, (ov.getBoundingClientRect().right - rect.left + 12) / rect.width)) : 0;
+    let h = Math.max(b.h * 1.4, (b.w * 1.4) / ((1 - cover) * aspect));
+    let w = h * aspect;
+    const minW = 70 / (1 - cover);
+    if (w < minW) { w = minW; h = w / aspect; }
+    const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    return [cx - (cover + (1 - cover) / 2) * w, cy - h / 2, w, h];
+  }
+  let spotHideTimer = 0;
+  function renderSpot() {
+    const ov = $("spot-overlay");
+    const c = state.spotIso ? BY_ISO.get(state.spotIso) : null;
+    clearTimeout(spotHideTimer);
+    if (!c) {
+      if (ov.hidden) return;
+      ov.classList.remove("is-open");
+      if (reduceMotion.matches) { ov.hidden = true; ov.innerHTML = ""; return; }
+      ov.classList.add("is-closing");
+      spotHideTimer = setTimeout(() => { ov.hidden = true; ov.classList.remove("is-closing"); ov.innerHTML = ""; }, 220);
+      return;
+    }
+    const t = T();
+    const lang = state.lang;
+    const lm = (window.LANDMARKS || {})[c.iso3];
+    const ph = (window.LANDMARK_PHOTOS || {})[c.iso3];
+    const rg = DATA.regimes.find((x) => Number(x.regime_km) === Number(c.regime_2023));
+    const rgName = rg ? (lang === "id" ? rg.nama_id : rg.nama_en) : "";
+    const lmName = lm ? lm.lm[lang] : "";
+    let media;
+    if (ph && ph.file) {
+      media = `<img src="img/landmarks/${escHtml(ph.file)}" alt="${escHtml(lmName)} (${escHtml(cName(c))})" width="640" height="400" decoding="async">`;
+    } else {
+      const b = focusBox(c.iso3);
+      const item = DATA.world_map.find((m) => m.iso3 === c.iso3);
+      if (b && item) {
+        // islands smaller than a few map units get a wider frame and a ring so they stay visible
+        const tiny = Math.max(b.w, b.h) < 6;
+        const size = tiny ? 14 : Math.max(b.w, b.h) * 1.12;
+        const cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+        const ring = tiny ? `<circle cx="${cx}" cy="${cy}" r="${Math.max(b.w, b.h) / 2 + 1.6}" stroke="var(--r${c.regime_2023})"/>` : "";
+        media = `<svg class="spot-shape" viewBox="${cx - size / 2} ${cy - size / 2} ${size} ${size}" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${item.d}" fill="var(--r${c.regime_2023})"/>${ring}</svg>`;
+      } else media = "";
+    }
+    const credit = ph && ph.author
+      ? `<p class="spot-credit">${ph.source ? `<a href="${escHtml(ph.source)}" target="_blank" rel="noopener noreferrer">${escHtml(t.spotCredit(ph.author, ph.license || ""))}</a>` : escHtml(t.spotCredit(ph.author, ph.license || ""))}</p>`
+      : "";
+    const dataLine = t.spotDataLine(fmt(c.elec_2023, 1), fmt(c.cooking_2023, 0), fmt(c.renew_cap_2023, 1), c.kode_2023, rgName);
+    const wasOpen = !ov.hidden && !ov.classList.contains("is-closing");
+    ov.classList.remove("is-closing");
+    ov.innerHTML = `
+      <figure class="spot-photo">
+        <button type="button" class="spot-close" id="spot-close" aria-label="${escHtml(t.spotClose)}" title="${escHtml(t.spotClose)}">&times;</button>
+        ${media}
+        ${lmName ? `<figcaption>${escHtml(lmName)}</figcaption>` : ""}
+      </figure>
+      <div class="spot-body">
+        <div class="spot-meta-row">
+          <span class="spot-eyebrow">${escHtml(t.spotEyebrow)}</span>
+          <span class="badge r${c.regime_2023}">${escHtml(c.kode_2023)}</span>
+        </div>
+        <h3>${escHtml(cName(c))}</h3>
+        ${lm ? `<p class="spot-desc"><strong>${escHtml(t.spotLandmark)}: ${escHtml(lmName)}.</strong> ${escHtml(lm.desc[lang])}</p>` : ""}
+        <p class="spot-desc">${escHtml(dataLine)}</p>
+        <p class="spot-stats">${escHtml(t.spotPath)} <b>${escHtml(c.kode_2019)} → ${escHtml(c.kode_2023)} → ${escHtml(c.kode_2027 || c.kode_2023)}</b></p>
+        ${credit}
+      </div>`;
+    ov.hidden = false;
+    if (!wasOpen) { ov.classList.remove("is-open"); void ov.offsetWidth; ov.classList.add("is-open"); }
+    $("spot-close").addEventListener("click", (e) => { e.stopPropagation(); closeSpot(); });
+  }
+  function closeSpot() {
+    if (!state.spotIso) return;
+    const iso = state.spotIso;
+    state.spotIso = null;
+    renderSpot();
+    updateMapColorsAndZoom();
+    const p = $("world-svg").querySelector(`.country-path[data-iso3="${iso}"]`);
+    if (p) p.focus({ preventScroll: true });
+  }
+
   function selectCountry(iso3, opts = {}) {
     if (!BY_ISO.has(iso3)) return;
     if (!opts.keepEdaRegime) { state.edaRegime = null; state.edaQuad = null; }
     const body = $("country-tbody");
     slideSelection(body.closest(".table-wrapper"), body.querySelector(".is-active"), body.querySelector('[data-iso="' + iso3 + '"]'));
     state.selectedIso = iso3;
+    if (opts.spot || state.spotIso) state.spotIso = iso3;
+    renderSpot();
     const picker = $("country-picker");
     picker.value = pickerLabel(BY_ISO.get(iso3));
     picker.removeAttribute("aria-invalid");
@@ -3479,7 +3718,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     return partial.length === 1 ? partial[0].iso3 : null;
   }
 
-  function applyLanguage() {
+  // text that needs no data, so the loading screen already follows the chosen language
+  function applyStaticText() {
     const t = T();
     document.documentElement.lang = state.lang;
     document.title = t.pageTitle;
@@ -3498,6 +3738,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     $("t-footer").innerHTML = t.footer;
     tablist.setAttribute("aria-label", t.tablistLabel);
     tabs.forEach((tab, i) => { tab.textContent = t.tabs[i]; });
+  }
+
+  function applyLanguage() {
+    const t = T();
+    applyStaticText();
 
     const layerSel = $("map-layer-select");
     t.mapLayers.forEach(([, txt], i) => { layerSel.options[i].textContent = txt; });
@@ -3564,7 +3809,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     $("lang-" + l).addEventListener("click", () => {
       state.lang = l;
       try { localStorage.setItem("lang", l); } catch (_) {}
-      applyLanguage();
+      if (DATA) applyLanguage(); else applyStaticText();
     });
   }
   $("map-layer-select").addEventListener("change", (e) => {
@@ -3574,12 +3819,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   });
   $("map-scope-select").addEventListener("change", (e) => {
     state.mapZoom = e.target.value;
+    state.spotIso = null;
+    renderSpot();
     updateMapColorsAndZoom();
   });
   const picker = $("country-picker");
   const commitPicker = () => {
     const iso = resolvePicker(picker.value);
-    if (iso) selectCountry(iso);
+    if (iso) selectCountry(iso, { spot: true });
     else if (picker.value.trim()) picker.setAttribute("aria-invalid", "true");
   };
   picker.addEventListener("change", commitPicker);
@@ -3612,7 +3859,20 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   });
   $("roster-modal-close").addEventListener("click", closeRosterModal);
   $("roster-modal").addEventListener("click", (e) => { if (e.target === $("roster-modal")) closeRosterModal(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeRosterModal(); });
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if ($("roster-modal") && !$("roster-modal").hidden) { closeRosterModal(); return; }
+    closeSpot();
+  });
+  let spotResize = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(spotResize);
+    spotResize = setTimeout(() => {
+      if (!DATA || !state.spotIso) return;
+      const vb = spotViewBox(state.spotIso);
+      if (vb) setViewBox($("world-svg"), vb);
+    }, 150);
+  });
   document.querySelectorAll("#table-year-seg [data-tyear]").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.tableYear = btn.dataset.tyear;
@@ -3621,6 +3881,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   });
 
   /* Boot */
+  applyStaticText();
   loadData().then((payload) => {
     DATA = payload;
     BY_ISO = new Map(DATA.countries.map((c) => [c.iso3, c]));
@@ -3639,7 +3900,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     applyLanguage();
   }).catch((err) => {
     $("app-state").classList.add("error");
-    $("state-msg").innerHTML = `<strong>${T().loadError}</strong><br>Serve the <code>dashboard</code> folder with <code>python -m http.server 8000</code> and open <code>http://localhost:8000</code>.<br><span class="muted">${String(err)}</span>`;
+    $("state-msg").innerHTML = `<strong>${T().loadError}</strong><br>${T().loadHint}<br><span class="muted">${String(err)}</span>`;
   });
 })();
 </script>

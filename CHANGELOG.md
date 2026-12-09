@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Green fade below the hero, timed BiOT greeting, leaf cursor](#2026-12-08-green-fade-below-the-hero-timed-biot-greeting-leaf-cursor)
+- [2026-12-09 — Country spotlight with landmark and zoom, audience line, mean and median labels](#2026-12-09-country-spotlight-with-landmark-and-zoom-audience-line-mean-and-median-labels)
+- [`034d231` · 2026-12-08 — Green fade below the hero, timed BiOT greeting, leaf cursor](#034d231-2026-12-08-green-fade-below-the-hero-timed-biot-greeting-leaf-cursor)
 - [`9d23076` · 2026-12-07 — Standardize control pill, animated theme toggle, and detailed changelogs](#9d23076-2026-12-07-standardize-control-pill-animated-theme-toggle-and-detailed-changelogs)
 - [`6b8e71d` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#6b8e71d-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`8aeef68` · 2026-11-30 — Animate dashboard charts and scroll to active tab panel](#8aeef68-2026-11-30-animate-dashboard-charts-and-scroll-to-active-tab-panel)
@@ -50,7 +51,33 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-08: Green fade below the hero, timed BiOT greeting, leaf cursor
+## 2026-12-09: Country spotlight with landmark and zoom, audience line, mean and median labels
+
+Clicking a country on the regime map now zooms to it and opens a spotlight card with a signature landmark, as on the flood dashboard. The same commit names who the dashboard is for, labels means and medians on the regime cards, flags the PAM medoid that K-Means places in another regime, translates the loading screen, and fills the empty space under the wood-chips photo on the landing page.
+
+### What changed
+
+- **Country spotlight (`dashboard/index.html`, `dashboard/data/landmarks.js`, `dashboard/data/landmark_photos.js`):** a click on a country, or a pick in **Find a country**, animates the map viewBox to the country (centre moves linearly, size on a log scale, 700 ms) and docks a card over the left of the map: landmark, short description, 2023 figures, and the regime path 2019 → 2023 → 2027*. **×**, `Esc`, or a new **Extent** zooms back out with the same animation, and the card slides away. Each of the 189 countries has one landmark in English and Indonesian. Until photos are added in `landmark_photos.js`, the card shows the country outline in its regime colour; small island states get a ring on the map and in the card. On phones the card sits below the map.
+- **Audience line (`dashboard/index.html`):** a new line under the thesis names the users: researchers, students, journalists, and the public.
+- **Mean and median labels (`dashboard/index.html`):** regime card rows now read `(mean)` or `(median)`. The R4 renewable share of 7.3% is a mean, while the Biomass Paradox plot guide quotes the 1.31% median; the cards no longer look like they contradict it.
+- **PAM medoid note (`dashboard/index.html`):** when the PAM medoid of a group sits in another K-Means regime (Slovenia for R4, placed in R3 by K-Means), the card marks it with `*` and explains why.
+- **Loading screen (`dashboard/index.html`):** `applyStaticText()` sets the page language, tab names, and the loading message before the data arrive, so English users no longer see Indonesian while the dashboard loads. The load-error hint is translated too.
+- **Wood-chips panel (`index.html`):** the photo stretches to the height of the text beside it, so no blank space is left under it; phones keep the full-width photo.
+
+### Changed files (8)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `M` `README.id.md` — Explains the country spotlight in the Peta Rezim row (Indonesian)
+- `M` `README.md` — Explains the country spotlight in the Regime Map row
+- `A` `dashboard/data/landmark_photos.js` — Empty photo list with the format for adding landmark photos and credits
+- `A` `dashboard/data/landmarks.js` — One landmark and description per country, English and Indonesian
+- `M` `dashboard/index.html` — Country spotlight and animated zoom, audience line, mean/median labels, medoid note, translated loading screen
+- `M` `index.html` — Wood-chips photo fills the panel height
+
+---
+
+## `034d231` (2026-12-08): Green fade below the hero, timed BiOT greeting, leaf cursor
 
 Replaced the grey band in the forest-to-page fade with green-hued stops, stopped the BiOT greeting from covering cards and the closing button, and added a leaf cursor.
 

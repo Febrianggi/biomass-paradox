@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun](#2026-12-08-gradasi-hijau-di-bawah-hero-sapaan-biot-berwaktu-kursor-daun)
+- [2026-12-09 — Sorotan negara dengan landmark dan zoom, baris pengguna, label rerata dan median](#2026-12-09-sorotan-negara-dengan-landmark-dan-zoom-baris-pengguna-label-rerata-dan-median)
+- [`034d231` · 2026-12-08 — Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun](#034d231-2026-12-08-gradasi-hijau-di-bawah-hero-sapaan-biot-berwaktu-kursor-daun)
 - [`9d23076` · 2026-12-07 — Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan](#9d23076-2026-12-07-menyeragamkan-kapsul-kontrol-tombol-tema-beranimasi-dan-catatan-perubahan)
 - [`6b8e71d` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan menautkan dari README](#6b8e71d-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-menautkan-dari-readme)
 - [`8aeef68` · 2026-11-30 — Menambahkan animasi grafik dashboard dan gulir otomatis ke tab aktif](#8aeef68-2026-11-30-menambahkan-animasi-grafik-dashboard-dan-gulir-otomatis-ke-tab-aktif)
@@ -50,7 +51,33 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-08: Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun
+## 2026-12-09: Sorotan negara dengan landmark dan zoom, baris pengguna, label rerata dan median
+
+Klik negara di peta rezim kini memperbesar peta ke negara itu dan membuka kartu sorotan berisi landmark utamanya, seperti di dashboard banjir. Commit yang sama menyebut untuk siapa dashboard dibuat, memberi label rerata dan median pada kartu rezim, menandai medoid PAM yang oleh K-Means ditempatkan di rezim lain, menerjemahkan layar muat, dan mengisi ruang kosong di bawah foto serpih kayu di halaman pembuka.
+
+### Ringkasan perubahan
+
+- **Sorotan negara (`dashboard/index.html`, `dashboard/data/landmarks.js`, `dashboard/data/landmark_photos.js`):** klik negara, atau pilih lewat **Cari negara**, menganimasikan viewBox peta ke negara itu (pusat bergerak linear, ukuran pada skala log, 700 ms) dan menampilkan kartu di sisi kiri peta: landmark, deskripsi singkat, angka 2023, dan jalur rezim 2019 → 2023 → 2027*. **×**, `Esc`, atau **Cakupan** baru memperkecil peta kembali dengan animasi yang sama, dan kartu bergeser keluar. Setiap 189 negara punya satu landmark dalam bahasa Inggris dan Indonesia. Selama foto belum ditambahkan di `landmark_photos.js`, kartu menampilkan siluet negara dalam warna rezimnya; negara pulau kecil diberi cincin di peta dan di kartu. Di ponsel kartu berada di bawah peta.
+- **Baris pengguna (`dashboard/index.html`):** baris baru di bawah tesis menyebut penggunanya: peneliti, mahasiswa, jurnalis, dan publik.
+- **Label rerata dan median (`dashboard/index.html`):** baris kartu rezim kini bertuliskan `(rerata)` atau `(median)`. Pangsa EBT R4 sebesar 7,3% adalah rerata, sedangkan panduan plot Paradoks Biomassa memakai median 1,31%; kartu tidak lagi tampak bertentangan.
+- **Catatan medoid PAM (`dashboard/index.html`):** jika medoid PAM sebuah kelompok berada di rezim K-Means lain (Slovenia untuk R4, yang oleh K-Means ditempatkan di R3), kartu memberi tanda `*` dan penjelasannya.
+- **Layar muat (`dashboard/index.html`):** `applyStaticText()` mengatur bahasa halaman, nama tab, dan pesan muat sebelum data tiba, sehingga pengguna bahasa Inggris tidak lagi melihat teks Indonesia saat dashboard dimuat. Petunjuk galat muat juga diterjemahkan.
+- **Panel serpih kayu (`index.html`):** foto meregang setinggi teks di sampingnya sehingga tidak ada ruang kosong di bawahnya; di ponsel foto tetap selebar panel.
+
+### Berkas berubah (8)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `M` `README.id.md` — Menjelaskan sorotan negara di baris Peta Rezim
+- `M` `README.md` — Menjelaskan sorotan negara di baris Regime Map (bahasa Inggris)
+- `A` `dashboard/data/landmark_photos.js` — Daftar foto kosong beserta format untuk menambah foto landmark dan kreditnya
+- `A` `dashboard/data/landmarks.js` — Satu landmark dan deskripsi per negara, bahasa Inggris dan Indonesia
+- `M` `dashboard/index.html` — Sorotan negara dan zoom beranimasi, baris pengguna, label rerata/median, catatan medoid, layar muat dwibahasa
+- `M` `index.html` — Foto serpih kayu mengisi tinggi panel
+
+---
+
+## `034d231` (2026-12-08): Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun
 
 Mengganti pita abu-abu pada gradasi hutan ke halaman dengan titik warna bernuansa hijau, menghentikan sapaan BiOT yang menutupi kartu dan tombol penutup, dan menambahkan kursor daun.
 

@@ -238,9 +238,10 @@ section { padding: 96px 0; }
 .tag.trad { color: var(--r1); }
 .tag.modern { color: var(--r3); }
 .side { display: grid; gap: 16px; align-content: start; }
-.chips-fig { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: start; }
-.chips-fig img { width: 132px; height: auto; aspect-ratio: 300 / 156; object-fit: cover; border-radius: 8px; }
-@media (max-width: 420px) { .chips-fig { grid-template-columns: 1fr; } .chips-fig img { width: 100%; } }
+/* The photo stretches to the height of the text beside it, so no empty space is left under it. */
+.chips-fig { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.chips-fig img { width: 132px; height: 100%; min-height: 69px; object-fit: cover; border-radius: 8px; }
+@media (max-width: 420px) { .chips-fig { grid-template-columns: 1fr; } .chips-fig img { width: 100%; height: auto; aspect-ratio: 300 / 156; } }
 .credit { margin-top: 8px; color: var(--muted); }
 .credit a { color: var(--link); }
 
@@ -399,7 +400,7 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
           <article class="panel reveal">
             <span class="tag modern caption-3" data-i18n="modTag">Bioenergi modern</span>
             <div class="chips-fig">
-              <img src="dashboard/img/wood-chips-600.webp" srcset="dashboard/img/wood-chips-300.webp 300w, dashboard/img/wood-chips-600.webp 600w" sizes="(max-width: 420px) calc(100vw - 82px), 132px"
+              <img src="dashboard/img/wood-chips-600.webp" srcset="dashboard/img/wood-chips-300.webp 300w, dashboard/img/wood-chips-600.webp 600w" sizes="(max-width: 420px) calc(100vw - 82px), 300px"
                 width="600" height="312" loading="lazy" decoding="async"
                 alt="Ilustrasi buatan AI: tumpukan serpih kayu kering berwarna cokelat muda." data-i18n-alt="chipsAlt">
               <div>
