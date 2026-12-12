@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Show transition errors against the fixed regime map](#2026-12-12-show-transition-errors-against-the-fixed-regime-map)
+- [2026-12-12: Keep the forest photo behind every view and move the tabs into the top bar](#2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
+- [`b93f578` (2026-12-12): Show transition errors against the fixed regime map](#b93f578-2026-12-12-show-transition-errors-against-the-fixed-regime-map)
 - [`68b575b` · 2026-12-09 — Add 189 Wikimedia Commons landmark photos and credits for country spotlight](#68b575b-2026-12-09-add-189-wikimedia-commons-landmark-photos-and-credits-for-country-spotlight)
 - [`b4d7d0b` · 2026-12-09 — Country spotlight with landmark and zoom, audience line, mean and median labels](#b4d7d0b-2026-12-09-country-spotlight-with-landmark-and-zoom-audience-line-mean-and-median-labels)
 - [`034d231` · 2026-12-08 — Green fade below the hero, timed BiOT greeting, leaf cursor](#034d231-2026-12-08-green-fade-below-the-hero-timed-biot-greeting-leaf-cursor)
@@ -53,7 +54,29 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-12: Show transition errors against the fixed regime map
+## 2026-12-12: Keep the forest photo behind every view and move the tabs into the top bar
+
+The forest canopy photo now stays fixed behind the whole dashboard under a light or dark veil, instead of showing only in the header band, and the five view tabs sit in the top bar beside the language and theme switch, so the dashboard has one sticky header instead of two.
+
+### What changed
+
+- **Fixed background (`dashboard/index.html`):** `body::before` paints `forest-canopy-1280.webp` (`1920` above 1280 px) with `position: fixed`, and the mist layer moved out of the masthead and is fixed to the top 60% of the viewport, so the photo and the mist stay in place while the page scrolls. The mist sits above the veils and below the content (the content layers get `z-index: 1`), fades toward the bottom of the screen with a mask, keeps the same opacity while scrolling, and now shows on every view. Its drift speed (`54s`) and opacity (`0.55`, `0.32` on phones) now match the landing page hero.
+- **One photo, two veils (`dashboard/index.html`):** the masthead no longer carries its own photo (`.mast-photo` removed), which had scrolled over the fixed copy. Its background is now a dark veil (78%) over the fixed photo that fades into the page veil. `main` carries a full-width `--veil` (88% light, 84% dark) through a `border-image`, so text keeps its contrast and the fixed tooltip and modal are not clipped. The body no longer paints its own background, the cards stay solid, and the unused `--page-bg` token is removed.
+- **Tabs in the top bar (`dashboard/index.html`):** the tablist moved from its own `.nav-bar` into `.topbar`, between the brand and the language pill. From 1340 px everything sits on one row (the `SDG 7 · 13` tag hides there); below that the tabs take a second row inside the same sticky header. On phones the header boxes use `display: contents`, so the brand and language rows scroll away and only the tab row stays pinned, as before.
+- **Sticky offsets (`dashboard/index.html`):** the script measures the whole header (or the tab row on phones) for `--nav-height`, which positions the control bar and the scroll target when a tab is opened. `--stick-top` and `--utility-height` are removed.
+- **Opening film once per tab (`index.html`):** the boot script stores `bp-film-seen` in `sessionStorage`, so the forest film plays on the first visit in a browser tab and not again when you come back from the dashboard. **Replay animation** still plays it on demand.
+- **READMEs (`README.md`, `README.id.md`):** the dashboard guide mentions where the tabs are now and that the photo stays behind every view, and the landing guide says the film plays once per tab.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Add this entry and backfill hash `b93f578` for the previous commit.
+- `M` `CHANGELOG.md` — Add this entry and backfill hash `b93f578` for the previous commit.
+- `M` `README.id.md` — Describe the tabs in the top bar, the fixed forest background and the once-per-tab film.
+- `M` `README.md` — Describe the tabs in the top bar, the fixed forest background and the once-per-tab film.
+- `M` `dashboard/index.html` — Fixed forest photo and mist, a hero veil instead of a second photo, a page veil on `main`, tabs moved into the top bar, and sticky offsets measured from the new header.
+- `M` `index.html` — Play the opening film only on the first visit in a browser tab.
+
+## `b93f578` (2026-12-12): Show transition errors against the fixed regime map
 
 Agreement with 2023 labels includes stable countries. The shift table makes the three missed changes visible.
 

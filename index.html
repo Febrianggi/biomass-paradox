@@ -10,7 +10,10 @@ try {
   if (s === "light" || s === "dark") document.querySelector('meta[name="color-scheme"]').content = s;
 } catch (_) {}
 document.documentElement.classList.add("js");
-if (window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype && !location.hash &&
+// The film opens the first visit in a tab only; coming back from the dashboard goes straight to the page.
+let filmSeen = false;
+try { filmSeen = sessionStorage.getItem("bp-film-seen") === "1"; sessionStorage.setItem("bp-film-seen", "1"); } catch (_) {}
+if (!filmSeen && window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype && !location.hash &&
     !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
   document.documentElement.dataset.film = 'opening';
   // Release the cover even if subsequent page scripts cannot initialize.

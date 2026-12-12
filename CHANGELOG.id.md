@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Menampilkan galat perpindahan pada peta rezim tetap](#2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
+- [2026-12-12: Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
+- [`b93f578` (2026-12-12): Menampilkan galat perpindahan pada peta rezim tetap](#b93f578-2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
 - [`68b575b` · 2026-12-09 — Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara](#68b575b-2026-12-09-menambahkan-189-foto-landmark-wikimedia-commons-dan-kredit-untuk-sorotan-negara)
 - [`b4d7d0b` · 2026-12-09 — Sorotan negara dengan landmark dan zoom, baris pengguna, label rerata dan median](#b4d7d0b-2026-12-09-sorotan-negara-dengan-landmark-dan-zoom-baris-pengguna-label-rerata-dan-median)
 - [`034d231` · 2026-12-08 — Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun](#034d231-2026-12-08-gradasi-hijau-di-bawah-hero-sapaan-biot-berwaktu-kursor-daun)
@@ -53,7 +54,29 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-12: Menampilkan galat perpindahan pada peta rezim tetap
+## 2026-12-12: Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas
+
+Foto kanopi hutan kini menempel di belakang seluruh dashboard dengan lapisan tipis terang atau gelap, tidak lagi hanya di pita header, dan lima tombol tab kini berada di bilah atas di samping tombol bahasa dan tema, sehingga dashboard hanya punya satu header yang menempel.
+
+### Ringkasan perubahan
+
+- **Latar tetap (`dashboard/index.html`):** `body::before` menampilkan `forest-canopy-1280.webp` (`1920` di atas 1280 px) dengan `position: fixed`, dan lapisan kabut dipindah keluar dari masthead lalu ditempelkan di 60% bagian atas layar, sehingga foto dan kabut tetap diam saat halaman digulir. Kabut berada di atas lapisan latar dan di belakang konten (lapisan konten diberi `z-index: 1`), memudar ke arah bawah layar dengan mask, opasitasnya tetap saat digulir, dan kini tampil di semua tampilan. Kecepatan geraknya (`54s`) dan opasitasnya (`0.55`, `0.32` di ponsel) kini sama dengan hero halaman pembuka.
+- **Satu foto, dua lapisan (`dashboard/index.html`):** masthead tidak lagi membawa fotonya sendiri (`.mast-photo` dihapus), yang sebelumnya ikut tergulir di atas foto tetap. Latarnya kini lapisan gelap (78%) di atas foto tetap yang memudar ke lapisan halaman. `main` membawa `--veil` selebar layar (88% terang, 84% gelap) lewat `border-image`, sehingga teks tetap kontras dan tooltip serta modal yang fixed tidak terpotong. Body tidak lagi mewarnai latarnya sendiri, kartu tetap padat, dan token `--page-bg` yang tidak terpakai dihapus.
+- **Tab di bilah atas (`dashboard/index.html`):** tablist pindah dari `.nav-bar` sendiri ke `.topbar`, di antara brand dan pil bahasa. Mulai 1340 px semuanya satu baris (label `SDG 7 · 13` disembunyikan di sana); di bawahnya tab turun ke baris kedua di header yang sama. Di ponsel kotak header memakai `display: contents`, sehingga baris brand dan bahasa ikut tergulir dan hanya baris tab yang menempel, seperti sebelumnya.
+- **Offset sticky (`dashboard/index.html`):** skrip mengukur seluruh header (atau baris tab di ponsel) untuk `--nav-height`, yang menentukan posisi control bar dan titik gulir saat tab dibuka. `--stick-top` dan `--utility-height` dihapus.
+- **Video pembuka sekali per tab (`index.html`):** skrip awal menyimpan `bp-film-seen` di `sessionStorage`, sehingga video hutan diputar pada kunjungan pertama di satu tab browser dan tidak diputar lagi saat kembali dari dashboard. **Putar ulang animasi** tetap bisa memutarnya.
+- **README (`README.md`, `README.id.md`):** panduan dashboard menyebut posisi tab yang baru dan bahwa foto tetap terlihat di belakang setiap tampilan, dan panduan halaman pembuka menyebut video diputar sekali per tab.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Menambah entri ini dan mengisi hash `b93f578` untuk commit sebelumnya.
+- `M` `CHANGELOG.md` — Menambah entri ini dan mengisi hash `b93f578` untuk commit sebelumnya.
+- `M` `README.id.md` — Menjelaskan tab di bilah atas, latar hutan yang tetap, dan video sekali per tab.
+- `M` `README.md` — Menjelaskan tab di bilah atas, latar hutan yang tetap, dan video sekali per tab.
+- `M` `dashboard/index.html` — Foto hutan dan kabut tetap, lapisan gelap di hero menggantikan foto kedua, lapisan halaman di `main`, tab dipindah ke bilah atas, dan offset sticky diukur dari header baru.
+- `M` `index.html` — Memutar video pembuka hanya pada kunjungan pertama di satu tab browser.
+
+## `b93f578` (2026-12-12): Menampilkan galat perpindahan pada peta rezim tetap
 
 Kesesuaian label 2023 mencakup negara yang tetap. Tabel perpindahan memperlihatkan tiga perubahan yang terlewat.
 
