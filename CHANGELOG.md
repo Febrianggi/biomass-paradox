@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-09 — Add 189 Wikimedia Commons landmark photos and credits for country spotlight](#2026-12-09-add-189-wikimedia-commons-landmark-photos-and-credits-for-country-spotlight)
+- [2026-12-12: Show transition errors against the fixed regime map](#2026-12-12-show-transition-errors-against-the-fixed-regime-map)
+- [`68b575b` · 2026-12-09 — Add 189 Wikimedia Commons landmark photos and credits for country spotlight](#68b575b-2026-12-09-add-189-wikimedia-commons-landmark-photos-and-credits-for-country-spotlight)
 - [`b4d7d0b` · 2026-12-09 — Country spotlight with landmark and zoom, audience line, mean and median labels](#b4d7d0b-2026-12-09-country-spotlight-with-landmark-and-zoom-audience-line-mean-and-median-labels)
 - [`034d231` · 2026-12-08 — Green fade below the hero, timed BiOT greeting, leaf cursor](#034d231-2026-12-08-green-fade-below-the-hero-timed-biot-greeting-leaf-cursor)
 - [`9d23076` · 2026-12-07 — Standardize control pill, animated theme toggle, and detailed changelogs](#9d23076-2026-12-07-standardize-control-pill-animated-theme-toggle-and-detailed-changelogs)
@@ -52,7 +53,30 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-09: Add 189 Wikimedia Commons landmark photos and credits for country spotlight
+## 2026-12-12: Show transition errors against the fixed regime map
+
+Agreement with 2023 labels includes stable countries. The shift table makes the three missed changes visible.
+
+### What changed
+
+- **Method (`sdg_energy_transition_analysis.R`)** Cross predicted and observed changes using held-out indicator predictions.
+- **Interpretation (`dashboard/index.html`)** Attach margins to the seven projections and flag the two closest boundaries.
+
+<details><summary>Changed files (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Cross predicted and observed changes using held-out indicator predictions. Attach margins to the seven projections and flag the two closest boundaries.
+- `M` `README.md` — Cross predicted and observed changes using held-out indicator predictions. Attach margins to the seven projections and flag the two closest boundaries.
+- `M` `dashboard/data/dashboard_data.js` — Cross predicted and observed changes using held-out indicator predictions.
+- `M` `dashboard/data/dashboard_data.json` — Cross predicted and observed changes using held-out indicator predictions.
+- `M` `dashboard/index.html` — Attach margins to the seven projections and flag the two closest boundaries.
+- `A` `output/tables/table_16b_transition_check.csv` — Cross predicted and observed changes using held-out indicator predictions.
+- `M` `sdg_energy_transition_analysis.R` — Cross predicted and observed changes using held-out indicator predictions.
+
+</details>
+
+## `68b575b` (2026-12-09): Add 189 Wikimedia Commons landmark photos and credits for country spotlight
 
 Added free-licensed Wikimedia Commons landmark photographs for all 189 analysed countries in the regime map spotlight card, replacing the fallback polygon silhouettes with real 640 × 400 WebP photos and linked attribution.
 

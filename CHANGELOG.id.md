@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-09 — Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara](#2026-12-09-menambahkan-189-foto-landmark-wikimedia-commons-dan-kredit-untuk-sorotan-negara)
+- [2026-12-12: Menampilkan galat perpindahan pada peta rezim tetap](#2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
+- [`68b575b` · 2026-12-09 — Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara](#68b575b-2026-12-09-menambahkan-189-foto-landmark-wikimedia-commons-dan-kredit-untuk-sorotan-negara)
 - [`b4d7d0b` · 2026-12-09 — Sorotan negara dengan landmark dan zoom, baris pengguna, label rerata dan median](#b4d7d0b-2026-12-09-sorotan-negara-dengan-landmark-dan-zoom-baris-pengguna-label-rerata-dan-median)
 - [`034d231` · 2026-12-08 — Gradasi hijau di bawah hero, sapaan BiOT berwaktu, kursor daun](#034d231-2026-12-08-gradasi-hijau-di-bawah-hero-sapaan-biot-berwaktu-kursor-daun)
 - [`9d23076` · 2026-12-07 — Menyeragamkan kapsul kontrol, tombol tema beranimasi, dan catatan perubahan](#9d23076-2026-12-07-menyeragamkan-kapsul-kontrol-tombol-tema-beranimasi-dan-catatan-perubahan)
@@ -52,7 +53,30 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-09: Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara
+## 2026-12-12: Menampilkan galat perpindahan pada peta rezim tetap
+
+Kesesuaian label 2023 mencakup negara yang tetap. Tabel perpindahan memperlihatkan tiga perubahan yang terlewat.
+
+### Ringkasan perubahan
+
+- **Metode (`sdg_energy_transition_analysis.R`)** Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold.
+- **Interpretasi (`dashboard/index.html`)** Menyertakan margin untuk tujuh proyeksi dan menandai dua negara terdekat dengan batas.
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold. Menyertakan margin untuk tujuh proyeksi dan menandai dua negara terdekat dengan batas.
+- `M` `README.md` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold. Menyertakan margin untuk tujuh proyeksi dan menandai dua negara terdekat dengan batas.
+- `M` `dashboard/data/dashboard_data.js` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold.
+- `M` `dashboard/data/dashboard_data.json` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold.
+- `M` `dashboard/index.html` — Menyertakan margin untuk tujuh proyeksi dan menandai dua negara terdekat dengan batas.
+- `A` `output/tables/table_16b_transition_check.csv` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold.
+- `M` `sdg_energy_transition_analysis.R` — Menyilangkan perpindahan prediksi dan aktual berdasarkan prediksi indikator di luar fold.
+
+</details>
+
+## `68b575b` (2026-12-09): Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara
 
 Menambahkan foto landmark berlisensi bebas dari Wikimedia Commons untuk seluruh 189 negara yang dianalisis pada kartu sorotan peta rezim, menggantikan siluet poligon bawaan dengan foto WebP 640 × 400 beserta tautan atribusi.
 

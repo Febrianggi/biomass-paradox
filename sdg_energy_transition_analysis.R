@@ -1063,7 +1063,8 @@ for (ti in seq_along(target_specs_2027)) {
 fc27_cv_tbl <- bind_rows(fc27_cv_rows)
 write_csv(fc27_cv_tbl, file.path(tab_dir, "table_15_forecast_2027_cv_metrics.csv"))
 
-# Out-of-fold regime migration validation (2019 -> 2023) & 2027 regime projection onto 2023 centroids
+# Agreement with the fixed full-sample map. Only the indicators are predicted out of fold.
+# Regime migration comparison (2019 -> 2023) & 2027 regime projection onto 2023 centroids
 project_to_2023_regimes <- function(df6) {
   Z <- scale(transform_features(df6), center = mu_2023, scale = sd_2023)
   dists <- t(apply(Z, 1, function(r) sqrt(rowSums(sweep(centers_km4, 2, r)^2))))
@@ -1132,6 +1133,14 @@ write_csv(proj27_df, file.path(tab_dir, "table_17_forecast_2027_country_projecti
 mig_2027 <- proj27_df |>
   count(kode_2023, kode_2027) |>
   complete(kode_2023 = paste0("R", 1:4), kode_2027 = paste0("R", 1:4), fill = list(n = 0L))
+# Shifts are binary changes from the 2019 assignment on the frozen 2023 map.
+transition_check <- tibble(
+  actual_shift = reg19_proj$regime != migration_df$regime_2023,
+  predicted_shift = reg19_proj$regime != reg23_oof_en$regime
+) |>
+  count(actual_shift, predicted_shift, name = "n") |>
+  complete(actual_shift = c(FALSE, TRUE), predicted_shift = c(FALSE, TRUE), fill = list(n = 0L))
+write_csv(transition_check, file.path(tab_dir, "table_16b_transition_check.csv"))
 write_csv(bind_rows(mig_2027, regime_cv_summary), file.path(tab_dir, "table_16_forecast_2027_regime_migration.csv"))
 
 cat("\n[Tahap 5C] Validasi silang 4-tahunan (2019 -> 2023) 6 indikator (Elastic Net):\n")
@@ -1315,6 +1324,7 @@ dashboard_payload <- list(
     train_from = 2019L, train_to = 2023L, horizon_years = 4L, target_year = 2027L,
     k_outer = K_OUTER,
     cv_metrics = fc27_cv_tbl,
+    transition_check = transition_check,
     regime_cv = regime_cv_summary,
     migration_2027 = mig_2027,
     n_shifted = sum(proj27_df$berubah_2027)
