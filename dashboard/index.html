@@ -453,6 +453,18 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .atlas-grid { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr); gap: var(--s4); align-items: stretch; }
 .atlas-grid > .card, .two-col > .card { display: flex; flex-direction: column; height: 100%; }
 @media (max-width: 1020px) { .atlas-grid { grid-template-columns: 1fr; } }
+/* Map filters fold: the arrow always shows; folded, the bar is one "Filter negara" button */
+.filter-toggle {
+  display: inline-flex; align-items: center; gap: 6px; align-self: center; min-height: 44px; padding: 0 10px;
+  border: 0; border-radius: 999px; background: none; color: var(--muted); font-size: 12.5px; font-weight: 600;
+}
+.filter-toggle:hover { color: var(--text); background: var(--ink-soft); }
+.filter-toggle svg { width: 18px; height: 18px; flex: none; transition: transform 0.2s ease; }
+.control-bar:not(.is-folded) .filter-toggle svg { transform: rotate(180deg); }
+.control-bar:not(.is-folded) .filter-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.control-bar.is-folded { width: fit-content; padding: var(--s2); }
+.control-bar.is-folded > .field { display: none; }
+@media (prefers-reduced-motion: reduce) { .filter-toggle svg { transition: none; } }
 #panel-atlas { overflow-anchor: none; }
 .map-stage { background: var(--surface); border-radius: 14px; padding: var(--s2); flex: 1; display: flex; align-items: center; position: relative; box-shadow: var(--sink); }
 
@@ -874,6 +886,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   #panel-atlas .control-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); }
   #panel-atlas .control-bar > .field:has(#map-layer-select), #panel-atlas .control-bar > .field:has(.pills) { grid-column: 1 / -1; }
   #panel-atlas .control-bar > .field:has(.pills) { order: 1; }
+  #panel-atlas .filter-toggle { grid-column: 1 / -1; justify-self: start; }
   .control-bar .field-lbl, .control-bar .field label { font-size: 12px; }
   .control-bar input[type="search"] { min-width: 0; width: 100%; padding: 0 10px; }
   .control-bar .seg { flex-wrap: nowrap; }
@@ -989,7 +1002,11 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     <!-- PANEL 1: ATLAS & COUNTRY INSPECTOR -->
     <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden="until-found">
       <div class="panel-inner">
-        <div class="control-bar">
+        <div class="control-bar" id="atlas-controls">
+          <button type="button" class="filter-toggle" id="atlas-filter-toggle" aria-expanded="true" aria-controls="atlas-controls">
+            <span data-i18n="filterToggle">Filter negara</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17l5-5-5-5"/><path d="M13 17l5-5-5-5"/></svg>
+          </button>
           <div class="field">
             <label for="map-layer-select" data-i18n="lblMapLayer">Lapisan peta</label>
             <select id="map-layer-select">
@@ -1493,6 +1510,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
         ["oceania", "Oseania"]
       ],
       lblRegimeFilter: "Sorot rezim",
+      filterToggle: "Filter negara",
       all: "Semua",
       lblCountryPicker: "Cari negara",
       pickerPh: "Indonesia, IDN...",
@@ -1829,6 +1847,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
         ["oceania", "Oceania"]
       ],
       lblRegimeFilter: "Highlight regime",
+      filterToggle: "Country filters",
       all: "All",
       lblCountryPicker: "Find a country",
       pickerPh: "Indonesia, IDN...",
@@ -4130,6 +4149,10 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     // a drag must not also select the country it ended on
     svg.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); moved = false; } }, true);
     $("map-zoom-in").addEventListener("click", () => zoomMapBy(1 / 1.6));
+    $("atlas-filter-toggle").addEventListener("click", (e) => {
+      const folded = $("atlas-controls").classList.toggle("is-folded");
+      e.currentTarget.setAttribute("aria-expanded", String(!folded));
+    });
     $("map-zoom-out").addEventListener("click", () => zoomMapBy(1.6));
     $("map-zoom-reset").addEventListener("click", () => updateMapColorsAndZoom());
   })();

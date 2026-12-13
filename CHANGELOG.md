@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Remove unused colour variables from the landing page](#2026-12-13-remove-unused-colour-variables-from-the-landing-page)
+- [2026-12-13: Fold the map filters behind an arrow](#2026-12-13-fold-the-map-filters-behind-an-arrow)
+- [`1153666` (2026-12-13): Remove unused colour variables from the landing page](#1153666-2026-12-13-remove-unused-colour-variables-from-the-landing-page)
 - [`ec2dfa8` (2026-12-13): SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#ec2dfa8-2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
 - [`a5bef86` (2026-12-13): Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#a5bef86-2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
 - [`5e12fe2` (2026-12-13): Show SDG icons and align dashboard tabs with the language switch](#5e12fe2-2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
@@ -58,7 +59,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-13: Remove unused colour variables from the landing page
+## 2026-12-13: Fold the map filters behind an arrow
+
+The control bar above the Regime Map can now be folded so the map gets more room. An arrow sits at the left of the bar; folded, the bar shrinks to one **Country filters** button with the arrow pointing right, and open it looks as before.
+
+### What changed
+
+- **Fold button (`dashboard/index.html`):** a double-chevron button at the start of the Regime Map control bar toggles the `is-folded` class and `aria-expanded`; folded, the four fields are hidden, the bar shrinks to the button and the label "Country filters" / "Filter negara" shows; open, the label is read out but not shown and the arrow turns to point left. The bar starts open, the turn respects reduced motion, and on phones the button takes its own row.
+- **Guides (`README.md`, `README.id.md`):** the Regime Map row explains the fold button.
+
+### Changed files (5)
+
+- `M` `CHANGELOG.id.md` — Recorded this change and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this change and the previous commit hash.
+- `M` `README.id.md` — Described the fold button in the Peta Rezim row.
+- `M` `README.md` — Described the fold button in the Regime Map row.
+- `M` `dashboard/index.html` — Added the fold button, its styles, its ID/EN label and its click handler.
+
+## `1153666` (2026-12-13): Remove unused colour variables from the landing page
 
 An audit for unused code found three colour variables on the landing page that no rule reads. The page looks the same.
 

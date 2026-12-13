@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Menghapus variabel warna yang tidak terpakai dari halaman muka](#2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
+- [2026-12-13: Melipat filter peta di balik tombol panah](#2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
+- [`1153666` (2026-12-13): Menghapus variabel warna yang tidak terpakai dari halaman muka](#1153666-2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
 - [`ec2dfa8` (2026-12-13): Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#ec2dfa8-2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
 - [`a5bef86` (2026-12-13): Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#a5bef86-2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
 - [`5e12fe2` (2026-12-13): Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#5e12fe2-2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
@@ -58,7 +59,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-13: Menghapus variabel warna yang tidak terpakai dari halaman muka
+## 2026-12-13: Melipat filter peta di balik tombol panah
+
+Bar kontrol di atas Peta Rezim kini bisa dilipat agar peta lebih lega. Tombol panah ada di kiri bar; saat terlipat, bar menyusut menjadi satu tombol **Filter negara** dengan panah ke kanan, dan saat terbuka tampilannya sama seperti sebelumnya.
+
+### Ringkasan perubahan
+
+- **Tombol lipat (`dashboard/index.html`):** tombol panah ganda di awal bar kontrol Peta Rezim mengganti kelas `is-folded` dan `aria-expanded`; saat terlipat, keempat kolom disembunyikan, bar menyusut seukuran tombol, dan label "Filter negara" / "Country filters" tampil; saat terbuka, label hanya dibacakan pembaca layar dan panah berputar ke kiri. Bar mulai dalam keadaan terbuka, putaran panah mengikuti pengaturan kurangi gerak, dan di ponsel tombol menempati barisnya sendiri.
+- **Panduan (`README.md`, `README.id.md`):** baris Peta Rezim menjelaskan tombol lipat.
+
+### Berkas berubah (5)
+
+- `M` `CHANGELOG.id.md` — Mencatat perubahan ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat perubahan ini dan hash commit sebelumnya (bahasa Inggris).
+- `M` `README.id.md` — Menjelaskan tombol lipat di baris Peta Rezim.
+- `M` `README.md` — Menjelaskan tombol lipat di baris Regime Map (bahasa Inggris).
+- `M` `dashboard/index.html` — Menambah tombol lipat, gayanya, label ID/EN, dan penangan kliknya.
+
+## `1153666` (2026-12-13): Menghapus variabel warna yang tidak terpakai dari halaman muka
 
 Audit kode tidak terpakai menemukan tiga variabel warna di halaman muka yang tidak dibaca aturan mana pun. Tampilan halaman tidak berubah.
 
