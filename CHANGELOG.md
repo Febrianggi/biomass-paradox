@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
+- [2026-12-13: SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
+- [`a5bef86` (2026-12-13): Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#a5bef86-2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
 - [`5e12fe2` (2026-12-13): Show SDG icons and align dashboard tabs with the language switch](#5e12fe2-2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
 - [`b195e12` (2026-12-12): Keep the forest photo behind every view and move the tabs into the top bar](#b195e12-2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
 - [`b93f578` (2026-12-12): Show transition errors against the fixed regime map](#b93f578-2026-12-12-show-transition-errors-against-the-fixed-regime-map)
@@ -56,7 +57,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-13: Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs
+## 2026-12-13: SDG goal cards, an always-open tab rail with animated icons, and dark mode by default
+
+The SDG icons now open a card about each goal, the tab rail stays open with icons drawn for this project that move when chosen, and both pages start in dark mode.
+
+### What changed
+
+- **SDG goal cards (`dashboard/index.html`):** the SDG 7 and SDG 13 icons are buttons. Each opens a card in front of the page with the goal's aim, the indicators this dashboard takes from it (five for SDG 7, CO2 per capita for SDG 13), one sentence on what they show here with medians read from `dashboard_data.json`, and a button to the **Biomass Paradox** tab. The card closes with **×**, `Esc` or a click outside, keeps keyboard focus inside while open and returns it to the icon.
+- **Always-open rail (`dashboard/index.html`):** the **Tab / Tabs** toggle and the fit check are gone. The rail is always on the right from 641 px and the page leaves room for it; on phones it becomes a bar along the bottom and the language pill, theme button and CSV stay in the top bar (the project name is read out but not shown). The rail moved out of the top bar, whose backdrop blur would otherwise position it.
+- **New tab icons and their moves (`dashboard/index.html`):** a sprout, a pin, a cooking flame, linked cluster nodes, an hourglass, a data drum and a flag, each with its own short animation when its tab is chosen (grow, drop, flicker, orbit, flip, squash, wave); reduced motion turns them off.
+- **Dark by default (`dashboard/index.html`, `index.html`):** the colour-scheme meta starts as `dark`; the theme button stores the explicit choice and no longer follows the system setting.
+- **READMEs (`README.md`, `README.id.md`):** describe the goal cards, the rail and its icons, and the default theme.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Added this entry and the hash of the previous commit.
+- `M` `CHANGELOG.md` — Added this entry and the hash of the previous commit.
+- `M` `README.id.md` — Updated the Indonesian reading guide.
+- `M` `README.md` — Updated the reading guide.
+- `M` `dashboard/index.html` — SDG cards, always-open rail, new icons and animations, dark default.
+- `M` `index.html` — Dark default theme.
+
+## `a5bef86` (2026-12-13): Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs
 
 Both pages now show one whole forest photo fixed behind every section (no gradients; a light dim in dark mode, a thin white wash in light mode) with translucent neumorphic panels that blur only what is behind them, the top bar follows the theme, the landing page keeps its only dashboard link at the bottom, and the dashboard gains an **Overview** tab, a **Conclusion** tab, a tab sidebar and map panning.
 

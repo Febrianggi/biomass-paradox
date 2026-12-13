@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
+- [2026-12-13: Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
+- [`a5bef86` (2026-12-13): Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#a5bef86-2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
 - [`5e12fe2` (2026-12-13): Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#5e12fe2-2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
 - [`b195e12` (2026-12-12): Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#b195e12-2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
 - [`b93f578` (2026-12-12): Menampilkan galat perpindahan pada peta rezim tetap](#b93f578-2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
@@ -56,7 +57,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-13: Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan
+## 2026-12-13: Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan
+
+Ikon SDG kini membuka kartu tentang tiap tujuan, rel tab selalu terbuka dengan ikon yang digambar khusus untuk proyek ini dan bergerak saat dipilih, dan kedua halaman dibuka dalam mode gelap.
+
+### Ringkasan perubahan
+
+- **Kartu tujuan SDG (`dashboard/index.html`):** ikon SDG 7 dan SDG 13 kini berupa tombol. Masing-masing membuka kartu di depan halaman berisi tujuan SDG itu, indikator yang diambil dashboard ini darinya (lima untuk SDG 7, CO2 per kapita untuk SDG 13), satu kalimat tentang apa yang ditunjukkannya di sini dengan median yang dibaca dari `dashboard_data.json`, dan tombol ke tab **Paradoks Biomassa**. Kartu ditutup dengan **×**, `Esc`, atau klik di luar kartu, menjaga fokus keyboard tetap di dalamnya selama terbuka, lalu mengembalikannya ke ikon.
+- **Rel yang selalu terbuka (`dashboard/index.html`):** tombol **Tab** dan pemeriksaan muat-tidaknya tab dihapus. Rel selalu ada di kanan mulai 641 px dan halaman memberi ruang untuknya; di ponsel rel menjadi bilah di bagian bawah, sedangkan kapsul bahasa, tombol tema, dan CSV tetap di bilah atas (nama proyek tetap dibacakan pembaca layar tetapi tidak ditampilkan). Rel dipindah keluar dari bilah atas, karena blur latar bilah itu akan ikut menentukan posisinya.
+- **Ikon tab baru dan gerakannya (`dashboard/index.html`):** tunas, penanda lokasi, api tungku, simpul klaster yang terhubung, jam pasir, tabung data, dan bendera, masing-masing dengan animasi pendeknya sendiri saat tabnya dipilih (tumbuh, jatuh, berkedip, berputar, terbalik, memantul, berkibar); preferensi kurangi gerakan mematikannya.
+- **Gelap sebagai bawaan (`dashboard/index.html`, `index.html`):** meta color-scheme dimulai dengan `dark`; tombol tema menyimpan pilihan yang dibuat dan tidak lagi mengikuti pengaturan sistem.
+- **README (`README.md`, `README.id.md`):** menjelaskan kartu tujuan, rel dan ikonnya, serta tema bawaan.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `README.id.md` — Memperbarui panduan membaca.
+- `M` `README.md` — Memperbarui panduan membaca dalam bahasa Inggris.
+- `M` `dashboard/index.html` — Kartu SDG, rel yang selalu terbuka, ikon dan animasi baru, mode gelap bawaan.
+- `M` `index.html` — Tema gelap sebagai bawaan.
+
+## `a5bef86` (2026-12-13): Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan
 
 Kedua halaman kini menampilkan satu foto hutan utuh yang diam di belakang setiap bagian (tanpa gradasi; sedikit diredupkan di mode gelap, lapisan putih tipis di mode terang) dengan panel neumorfik tembus pandang yang hanya memburamkan bagian di belakangnya, bilah atas ikut berganti warna sesuai tema, satu-satunya tautan ke dashboard di halaman pembuka ada di bawah, dan dashboard mendapat tab **Ringkasan**, tab **Kesimpulan**, sidebar tab, serta fitur geser peta.
 

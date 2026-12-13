@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <script>
 try {
   const s = localStorage.getItem("color-scheme");
@@ -543,24 +543,19 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
     });
   }
 
-  /* Theme toggle: the same stored key as the dashboard, so the choice carries across */
+  /* Theme toggle: dark by default, the same stored key as the dashboard, so the choice carries across */
   const themeBtn = document.getElementById("theme-toggle");
   const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-  const darkMq = matchMedia("(prefers-color-scheme: dark)");
   function syncThemeState() {
-    const isDark = schemeMeta.content === "dark" || (schemeMeta.content !== "light" && darkMq.matches);
+    const isDark = schemeMeta.content !== "light";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
     themeBtn.setAttribute("aria-pressed", String(isDark));
   }
   syncThemeState();
-  darkMq.addEventListener("change", syncThemeState);
   themeBtn.addEventListener("click", () => {
-    const osDark = darkMq.matches;
-    const currentDark = schemeMeta.content === "dark" || (schemeMeta.content !== "light" && osDark);
-    const target = currentDark ? "light" : "dark";
-    const matchesOs = (target === "dark") === osDark;
-    try { matchesOs ? localStorage.removeItem("color-scheme") : localStorage.setItem("color-scheme", target); } catch (_) {}
-    schemeMeta.content = matchesOs ? "light dark" : target;
+    const target = schemeMeta.content === "light" ? "dark" : "light";
+    try { localStorage.setItem("color-scheme", target); } catch (_) {}
+    schemeMeta.content = target;
     themeBtn.classList.remove("is-animating");
     void themeBtn.offsetWidth;
     themeBtn.classList.add("is-animating");

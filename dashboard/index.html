@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <script>
+// Dark is the default theme; a saved choice from the theme button wins.
 try {
   const savedScheme = localStorage.getItem("color-scheme");
   if (savedScheme === "light" || savedScheme === "dark") {
@@ -342,97 +343,79 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 }
 .tip.is-open .tip-body { display: block; }
 
-/* the top bar uses the full width, so on wide screens all seven tabs fit beside the brand and the actions */
 .utility-dock > .wrap { max-width: none; }
 @media (max-width: 1239px) {
   .utility-dock > .wrap { padding-inline: var(--s3); }
 }
-/* Tabs sit in the top bar when all seven fit on its one row. When they do not (a script measures this),
-   html gets .tabs-side and the same tablist becomes a sidebar on the right with an open/close toggle:
-   docked beside the content from 1024 px (open by default), a drawer over the content below that (closed by default). */
-.side-nav { display: contents; }
-.side-extras { display: none; }
-.tablist {
-  display: flex; flex: 1 1 0; min-width: 0; justify-content: center; overflow: hidden; --tab-pad: var(--s2);
-}
-[role="tab"] {
-  flex: none; position: relative; z-index: 0; min-height: 52px; padding: 0 calc(var(--tab-pad) + 4px);
-  border: 0; background: transparent; color: var(--muted); font: 500 14px/1 var(--sans);
-  cursor: var(--cur-pointer); white-space: nowrap;
-}
-[role="tab"]:hover { color: var(--text); }
-/* The chosen tab is pressed into the top bar; the green line under the text marks it without the shadow. */
-[role="tab"][aria-selected="true"] { color: var(--text); font-weight: 700; }
-[role="tab"][aria-selected="true"]::before {
-  content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 12px; background: var(--surface); box-shadow: var(--sink);
-}
-[role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto calc(var(--tab-pad) + 4px) 12px; border-block-end: 2px solid var(--link); border-radius: 2px; }
-[role="tab"]:focus-visible { outline-offset: -3px; }
-.tab-toggle { display: none; }
-.tab-toggle svg { width: 18px; height: 18px; flex: none; }
-.tab-toggle[aria-expanded="true"] { box-shadow: var(--sink-sm); }
-
-/* Sidebar (Febri's reference): a floating glass rail on the right; each tab is an icon over a short label,
-   the chosen one is tinted leaf green with a rim and pressed in. */
-.tab-icon, .tab-short { display: none; }
-.tabs-side { --side-w: 124px; --rail-w: 100px; }
-.tabs-side .tab-toggle { display: inline-flex; }
-.tabs-side .side-nav {
-  display: flex; flex-direction: column; gap: var(--s3); position: fixed; z-index: 29; right: 12px;
+/* Tabs live in a rail that is always open (Febri, 2026-12-13): a floating glass rail on the right from 641 px,
+   a bar along the bottom of the screen on phones. Each tab is an icon over a short label; the chosen one is tinted
+   leaf green with a rim and pressed in. The icons are drawn for this project (a sprout, a pin, a cooking flame,
+   linked cluster nodes, an hourglass, a data drum, a finish flag), and each one plays its own short move when chosen. */
+:root { --side-w: 124px; --rail-w: 100px; }
+.side-nav {
+  display: flex; flex-direction: column; position: fixed; z-index: 29; right: 12px;
   top: calc(var(--nav-height, 64px) + 12px); width: var(--rail-w); max-height: calc(100dvh - var(--nav-height, 64px) - 24px);
   padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 22px;
   background: var(--panel); border: 1px solid var(--rim); box-shadow: 0 14px 32px -12px var(--lo);
   -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
-  transition: transform 260ms var(--ease), opacity 260ms var(--ease), visibility 0s linear 0s;
 }
-.tabs-side .tablist { flex: none; flex-direction: column; justify-content: flex-start; gap: 4px; overflow: visible; }
-.tabs-side [role="tab"] {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+.tablist { display: flex; flex-direction: column; gap: 4px; }
+[role="tab"] {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   min-height: 68px; padding: 10px 4px; border: 1px solid transparent; border-radius: 16px; background: transparent;
-  color: var(--muted); font: 600 12px/1.2 var(--sans); white-space: normal; text-align: center;
+  color: var(--muted); font: 600 12px/1.2 var(--sans); text-align: center; cursor: var(--cur-pointer);
   transition: background-color 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out;
 }
-.tabs-side .tab-icon { display: block; width: 22px; height: 22px; flex: none; }
-.tabs-side .tab-short { display: block; }
-.tabs-side .tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.tabs-side [role="tab"]:hover { color: var(--text); background: var(--ink-soft); }
-.tabs-side [role="tab"][aria-selected="true"] {
+.tab-icon { display: block; width: 24px; height: 24px; flex: none; overflow: visible; }
+.tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[role="tab"]:hover { color: var(--text); background: var(--ink-soft); }
+[role="tab"][aria-selected="true"] {
   color: var(--link); font-weight: 700; box-shadow: var(--sink-sm);
   background: color-mix(in srgb, var(--lime) 22%, transparent); border-color: color-mix(in srgb, var(--link) 60%, transparent);
 }
-.tabs-side [role="tab"][aria-selected="true"]::before, .tabs-side [role="tab"][aria-selected="true"]::after { display: none; }
-.tabs-side:not(.tabs-open) .side-nav { transform: translateX(10px) scale(0.96); transform-origin: top right; opacity: 0; visibility: hidden; transition: transform 260ms var(--ease), opacity 260ms var(--ease), visibility 0s linear 260ms; }
-/* docked: the page makes room for the open sidebar; the top bar keeps the full width */
-@media (min-width: 1024px) {
-  .tabs-side.tabs-open body { padding-right: var(--side-w); }
-  .tabs-side.tabs-open .utility-dock { margin-right: calc(-1 * var(--side-w)); }
+[role="tab"]:focus-visible { outline-offset: -3px; }
+/* the page leaves room for the rail; the top bar keeps the full width */
+@media (min-width: 641px) {
+  body { padding-right: var(--side-w); }
+  .utility-dock { margin-right: calc(-1 * var(--side-w)); }
+  .bp-bot-launch, .bp-nudge, .bp-bot { right: calc(var(--side-w) + 16px) !important; }
 }
-@media (max-width: 1023px) {
-  /* over the content the rail needs a denser fill, or the text behind it shows through the labels */
-  .tabs-side .side-nav { box-shadow: 0 16px 40px -8px var(--lo); background: var(--surface); }
-  /* the open drawer sits above BiOT (z-index 45-46), which would otherwise cover its last tabs */
-  .tabs-side.tabs-open .utility-dock { z-index: 47; }
+/* phones: the same rail as a bar along the bottom */
+@media (max-width: 640px) {
+  .side-nav { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; max-height: none; padding: 4px; border-radius: 20px; background: var(--surface); }
+  .tablist { flex-direction: row; gap: 2px; }
+  [role="tab"] { flex: 1 1 0; min-width: 0; min-height: 58px; padding: 6px 2px; gap: 4px; font-size: 10.5px; border-radius: 14px; }
+  .tab-icon { width: 21px; height: 21px; }
+  .tab-short { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body { padding-bottom: 84px; }
+  .bp-bot-launch { bottom: 84px !important; }
+  .bp-nudge { bottom: 140px !important; }
 }
-/* very narrow phones: the toggle keeps its name for screen readers but shows only the icon */
-@media (max-width: 400px) {
-  .tab-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .brand { font-size: 15px; gap: 8px; }
-}
-/* BiOT moves left of the docked sidebar instead of sitting on top of it */
-@media (min-width: 1024px) {
-  .tabs-side.tabs-open .bp-bot-launch, .tabs-side.tabs-open .bp-nudge, .tabs-side.tabs-open .bp-bot { right: calc(var(--side-w) + 16px); }
-}
-/* The opening: each tab pops up out of the rail one after another (a short raised moment), closing plays it backwards. */
+/* The opening when the dashboard loads: each tab pops up out of the rail one after another. */
 @keyframes tab-rise {
   0% { opacity: 0; transform: translateX(14px) scale(0.8); box-shadow: 0 0 0 transparent, 0 0 0 transparent; }
   60% { opacity: 1; transform: scale(1.06); box-shadow: var(--raise-sm); }
   100% { opacity: 1; transform: none; }
 }
-.tabs-side .side-nav.is-opening [role="tab"] { animation: tab-rise 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
-.tabs-side .side-nav.is-closing [role="tab"] { animation: tab-rise 300ms var(--ease) reverse both; animation-delay: calc((var(--n) - 1 - var(--i)) * 50ms); }
+.side-nav.is-opening [role="tab"] { animation: tab-rise 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+/* Each icon's own move when its tab is chosen */
+.tab-icon.is-playing { animation: 620ms var(--ease) both; transform-box: fill-box; }
+.tab-icon.is-playing[data-anim="grow"] { animation-name: icon-grow; transform-origin: 50% 100%; }
+.tab-icon.is-playing[data-anim="drop"] { animation-name: icon-drop; }
+.tab-icon.is-playing[data-anim="flicker"] { animation-name: icon-flicker; transform-origin: 50% 100%; }
+.tab-icon.is-playing[data-anim="orbit"] { animation-name: icon-orbit; transform-origin: 50% 60%; }
+.tab-icon.is-playing[data-anim="flip"] { animation-name: icon-flip; transform-origin: 50% 50%; }
+.tab-icon.is-playing[data-anim="stack"] { animation-name: icon-stack; transform-origin: 50% 100%; }
+.tab-icon.is-playing[data-anim="wave"] { animation-name: icon-wave; transform-origin: 25% 50%; }
+@keyframes icon-grow { 0% { transform: scaleY(0.3); } 55% { transform: scaleY(1.15); } 100% { transform: none; } }
+@keyframes icon-drop { 0% { transform: translateY(-9px); opacity: 0.3; } 45% { transform: translateY(0); opacity: 1; } 65% { transform: translateY(-3px); } 100% { transform: none; } }
+@keyframes icon-flicker { 0%, 100% { transform: none; } 20% { transform: scale(1.12, 0.9) rotate(-5deg); } 45% { transform: scale(0.94, 1.12) rotate(4deg); } 70% { transform: scale(1.06, 0.96) rotate(-2deg); } }
+@keyframes icon-orbit { 0% { transform: rotate(0); } 100% { transform: rotate(360deg); } }
+@keyframes icon-flip { 0% { transform: rotate(0); } 70% { transform: rotate(190deg); } 100% { transform: rotate(180deg); } }
+@keyframes icon-stack { 0%, 100% { transform: none; } 30% { transform: scaleY(0.75) scaleX(1.1); } 60% { transform: scaleY(1.1); } }
+@keyframes icon-wave { 0%, 100% { transform: none; } 25% { transform: skewY(-10deg); } 50% { transform: skewY(8deg); } 75% { transform: skewY(-4deg); } }
 @media (prefers-reduced-motion: reduce) {
-  .tabs-side .side-nav, .tabs-side:not(.tabs-open) .side-nav { transition: none; }
-  .tabs-side .side-nav.is-opening [role="tab"], .tabs-side .side-nav.is-closing [role="tab"] { animation: none; }
+  .side-nav.is-opening [role="tab"], .tab-icon.is-playing { animation: none; }
 }
 
 [role="tabpanel"] { min-width: 0; }
@@ -779,6 +762,32 @@ table.compact-table tbody tr.cv-pick-row:focus-visible { outline: 2px solid var(
 }
 .modal-close:hover { box-shadow: var(--raise); }
 .modal-close:active { box-shadow: var(--sink-sm); }
+/* SDG goal card: the goal icon opens a card in front of the page about how this dashboard uses that goal.
+   The goal colour (UN palette) runs along the top edge; the card scales up from the icon's side. */
+.sdg-btn { display: block; padding: 0; border: 0; background: none; border-radius: 6px; cursor: var(--cur-pointer); transition: transform 180ms var(--ease); }
+.sdg-btn img { display: block; border-radius: 4px; }
+.sdg-btn:hover { transform: translateY(-2px); }
+.sdg-btn:active { transform: scale(0.96); }
+.sdg-card { position: relative; width: min(560px, 100%); box-shadow: inset 0 6px 0 var(--goal, var(--line)), 0 24px 60px rgba(0, 0, 0, 0.35); }
+.sdg-card[data-sdg="7"] { --goal: #FCC30B; }
+.sdg-card[data-sdg="13"] { --goal: #3F7E44; }
+.sdg-close { position: absolute; top: 14px; right: 14px; z-index: 1; }
+.sdg-card-body { padding: var(--s5); overflow-y: auto; display: grid; gap: var(--s3); font-size: 14px; line-height: 1.6; }
+.sdg-head { display: flex; align-items: center; gap: var(--s4); padding-right: 44px; }
+.sdg-head img { width: 72px; height: 72px; border-radius: 8px; flex: none; }
+.sdg-head h3 { font: 700 19px/1.25 var(--display); }
+.sdg-head p { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.sdg-ind { margin: 0; display: grid; gap: 6px; }
+.sdg-ind div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s3); padding: 8px 12px; border-radius: 12px; box-shadow: var(--sink-sm); font-size: 13.5px; }
+.sdg-ind dt { font: 600 13px/1.5 var(--mono); color: var(--link); }
+.sdg-ind dd { margin: 0; }
+.sdg-note { font-size: 13.5px; color: var(--muted); }
+.sdg-actions { display: flex; justify-content: flex-end; }
+.sdg-backdrop:not([hidden]) .sdg-card { animation: sdg-in 320ms var(--ease) both; }
+@keyframes sdg-in { from { opacity: 0; transform: translateY(14px) scale(0.94); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sdg-backdrop:not([hidden]) .sdg-card { animation: none; } }
+@media (max-width: 640px) { .sdg-head img { width: 56px; height: 56px; } .sdg-ind div { grid-template-columns: 1fr; gap: 2px; } }
+@media (max-width: 400px) { .sdg-head { flex-direction: column; align-items: flex-start; gap: var(--s3); } }
 .modal-body { padding: var(--s4); overflow-y: auto; }
 .modal-body .chip-row { margin-top: 0; }
 .modal-note { font-size: 12.5px; color: var(--muted); margin-bottom: var(--s3); }
@@ -852,13 +861,13 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
 @media (max-width: 640px), (max-height: 600px) {
   .control-bar { max-height: 30dvh; overflow-y: auto; }
 }
-/* Phones: one short sticky row (brand and the tab toggle); the language pill, theme button and CSV move into the drawer. */
+/* Phones: one sticky row; the project name is read out but not shown, so the goal icons, ID/EN, theme and CSV fit. */
 @media (max-width: 640px) {
-  .topbar { justify-content: space-between; }
-  .sdg-logos img { width: 34px; height: 34px; }
-  .tab-toggle { padding-inline: var(--s3); }
-  .tabs-side { --rail-w: 176px; }
-  .tabs-side .side-extras { display: flex; flex-direction: column; align-items: center; gap: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
+  .topbar { justify-content: space-between; flex-wrap: wrap; gap: var(--s2); }
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .sdg-logos img { width: 32px; height: 32px; }
+  .control-pill .seg button { min-width: 40px; padding: 0 8px; }
+  .control-pill .theme-btn { width: 40px; height: 40px; }
   .control-bar { gap: var(--s2) var(--s3); padding: var(--s3); }
   .control-bar .field { gap: 3px; }
   /* Atlas controls in three rows: layer, then scope beside search, then regime pills */
@@ -912,8 +921,8 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
           <span>Biomass Paradox</span>
         </a>
         <span class="sdg-logos">
-          <img src="img/sdg-7.svg" width="44" height="44" alt="SDG 7">
-          <img src="img/sdg-13.svg" width="44" height="44" alt="SDG 13">
+          <button type="button" class="sdg-btn" data-sdg="7" aria-haspopup="dialog" aria-controls="sdg-modal"><img src="img/sdg-7.svg" width="44" height="44" alt="SDG 7"></button>
+          <button type="button" class="sdg-btn" data-sdg="13" aria-haspopup="dialog" aria-controls="sdg-modal"><img src="img/sdg-13.svg" width="44" height="44" alt="SDG 13"></button>
         </span>
       </div>
       <div class="top-actions">
@@ -939,27 +948,23 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
           <span class="csv-full" data-i18n="dlCsv">Unduh CSV (189 Negara)</span>
           <span class="csv-short" aria-hidden="true"><span class="csv-action" data-i18n="dlAction">Unduh</span> CSV</span>
         </button>
-        <button type="button" class="btn tab-toggle" id="tab-toggle" aria-expanded="false" aria-controls="side-nav">
-          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 3.5v13" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span data-i18n="tabToggle">Tab</span>
-        </button>
       </div>
-      <nav class="side-nav" id="side-nav" aria-label="Bagian dashboard">
-      <div class="tablist" role="tablist" id="main-tablist" aria-label="Bagian analisis dashboard">
-        <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span class="tab-name">Ringkasan</span><span class="tab-short" aria-hidden="true">Ringkasan</span></button>
-        <button type="button" role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.4 5.9 12 3.5Z"/></svg><span class="tab-name">Peta Rezim</span><span class="tab-short" aria-hidden="true">Peta Rezim</span></button>
-        <button type="button" role="tab" id="tab-eda" aria-controls="panel-eda" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"/><path d="M5 19l7-7"/></svg><span class="tab-name">Paradoks Biomassa</span><span class="tab-short" aria-hidden="true">Paradoks Biomassa</span></button>
-        <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span class="tab-name">Evaluasi Model</span><span class="tab-short" aria-hidden="true">Evaluasi Model</span></button>
-        <button type="button" role="tab" id="tab-asean" aria-controls="panel-asean" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg><span class="tab-name">2019-2027 &amp; ASEAN</span><span class="tab-short" aria-hidden="true">2019-2027 &amp; ASEAN</span></button>
-        <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span class="tab-name">Data &amp; Metodologi</span><span class="tab-short" aria-hidden="true">Data &amp; Metodologi</span></button>
-        <button type="button" role="tab" id="tab-conclusion" aria-controls="panel-conclusion" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg><span class="tab-name">Kesimpulan</span><span class="tab-short" aria-hidden="true">Kesimpulan</span></button>
-      </div>
-      <div class="side-extras" id="side-extras"></div>
-      </nav>
     </div>
 
   </div>
 </div>
+<!-- Outside the top bar on purpose: the bar blurs its backdrop, which would make it the box a fixed rail is placed in. -->
+  <nav class="side-nav" id="side-nav" aria-label="Bagian dashboard">
+  <div class="tablist" role="tablist" id="main-tablist" aria-label="Bagian analisis dashboard" aria-orientation="vertical">
+    <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true"><svg class="tab-icon" data-anim="grow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-8.5"/><path d="M12 13C12 9 9.2 6.8 4.5 6.8c0 4.1 2.8 6.2 7.5 6.2Z"/><path d="M12 11c0-3.6 2.6-5.8 7-5.8 0 3.7-2.6 5.8-7 5.8Z"/><path d="M8 21h8"/></svg><span class="tab-name">Ringkasan</span><span class="tab-short" aria-hidden="true">Ringkasan</span></button>
+    <button type="button" role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="drop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4"/></svg><span class="tab-name">Peta Rezim</span><span class="tab-short" aria-hidden="true">Peta Rezim</span></button>
+    <button type="button" role="tab" id="tab-eda" aria-controls="panel-eda" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="flicker" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21c-3.6 0-6-2.4-6-5.6 0-3.4 2.6-5 3.4-8.4 1.9 1.4 2.7 3 2.6 4.6 1-.8 1.7-2 1.9-3.4 2.3 1.8 4.1 4.2 4.1 7.2 0 3.2-2.4 5.6-6 5.6Z"/><path d="M12 21c-1.4 0-2.4-1-2.4-2.4 0-1.5 1.2-2.3 2.4-3.6 1.2 1.3 2.4 2.1 2.4 3.6 0 1.4-1 2.4-2.4 2.4Z"/></svg><span class="tab-name">Paradoks Biomassa</span><span class="tab-short" aria-hidden="true">Paradoks Biomassa</span></button>
+    <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="orbit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><circle cx="12" cy="6" r="2.5"/><path d="M7.3 14.8 10.7 8.2M13.3 8.2l3.4 6.6M8.5 17h7"/></svg><span class="tab-name">Evaluasi Model</span><span class="tab-short" aria-hidden="true">Evaluasi Model</span></button>
+    <button type="button" role="tab" id="tab-asean" aria-controls="panel-asean" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="flip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h11M6.5 20.5h11"/><path d="M8 3.5c0 4.3 8 4.6 8 8.5s-8 4.2-8 8.5M16 3.5c0 4.3-8 4.6-8 8.5s8 4.2 8 8.5"/><path d="M10 18.2h4"/></svg><span class="tab-name">2019-2027 &amp; ASEAN</span><span class="tab-short" aria-hidden="true">2019-2027 &amp; ASEAN</span></button>
+    <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="stack" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg><span class="tab-name">Data &amp; Metodologi</span><span class="tab-short" aria-hidden="true">Data &amp; Metodologi</span></button>
+    <button type="button" role="tab" id="tab-conclusion" aria-controls="panel-conclusion" aria-selected="false" tabindex="-1"><svg class="tab-icon" data-anim="wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V3.5"/><path d="M6 4.5c3-1.6 5.6 1.6 8.5 0 1.3-.7 2.4-.8 3.5-.5v8c-1.1-.3-2.2-.2-3.5.5-2.9 1.6-5.5-1.6-8.5 0"/></svg><span class="tab-name">Kesimpulan</span><span class="tab-short" aria-hidden="true">Kesimpulan</span></button>
+  </div>
+  </nav>
 <header class="masthead">
   <div class="wrap">
     <div class="hero">
@@ -1332,6 +1337,13 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
 
 <div class="tooltip" id="tooltip" hidden></div>
 
+<div class="modal-backdrop sdg-backdrop" id="sdg-modal" hidden>
+  <div class="modal-dialog sdg-card" role="dialog" aria-modal="true" aria-labelledby="sdg-modal-title">
+    <button type="button" class="modal-close sdg-close" id="sdg-modal-close" aria-label="Tutup">&times;</button>
+    <div class="sdg-card-body" id="sdg-modal-body"></div>
+  </div>
+</div>
+
 <div class="modal-backdrop" id="roster-modal" hidden>
   <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="roster-modal-title">
     <div class="modal-head">
@@ -1364,6 +1376,26 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       langLabel: "Bahasa",
       mapAria: "Peta dunia rezim transisi energi bersih dan iklim",
       goals: ["SDG 7, Energi Bersih dan Terjangkau", "SDG 13, Penanganan Perubahan Iklim"],
+      sdgOpen: (g) => `${g}: cara dashboard ini memakainya`,
+      sdgClose: "Tutup",
+      sdg: {
+        7: {
+          title: "SDG 7: Energi Bersih dan Terjangkau",
+          aim: "Menjamin akses energi yang terjangkau, andal, berkelanjutan, dan modern untuk semua.",
+          used: "Dashboard ini memakai lima indikator SDG 7 untuk mengelompokkan setiap negara:",
+          ind: [["SDG 7.1.1", "Akses listrik (% penduduk)"], ["SDG 7.1.2", "Akses memasak bersih (% penduduk)"], ["SDG 7.2.1", "Pangsa energi terbarukan dalam konsumsi energi final (%)"], ["SDG 7.b.1", "Kapasitas listrik energi terbarukan (W per kapita)"], ["SDG 7.3.1", "Intensitas energi primer (MJ per USD PPP 2021)"]],
+          why: (v) => `Paradoks biomassa ada di dalam tujuan ini: SDG 7.2.1 ikut menghitung kayu bakar dan arang di tungku rumah. Karena itu R1 punya median pangsa energi terbarukan tertinggi (${v.share}%), padahal median akses memasak bersihnya hanya ${v.cook}%.`,
+          go: "Lihat di tab Paradoks Biomassa"
+        },
+        13: {
+          title: "SDG 13: Penanganan Perubahan Iklim",
+          aim: "Mengambil tindakan segera untuk menangani perubahan iklim dan dampaknya.",
+          used: "Dashboard ini memakai satu ukuran untuk sisi iklim, sebagai indikator keenam dalam pengelompokan:",
+          ind: [["CO2/kapita", "Emisi CO2 per kapita (ton), dari World Bank (EDGAR) dan UNSD (IEA)"]],
+          why: (v) => `Ukuran ini yang memisahkan R4 dari R3: keduanya hampir semua penduduknya sudah punya listrik dan memasak bersih, tetapi median emisi R4 ${v.co2r4} ton per kapita, sedangkan R3 ${v.co2r3} ton.`,
+          go: "Lihat di tab Paradoks Biomassa"
+        }
+      },
       dlAction: "Unduh",
       homeTitle: "Kembali ke beranda",
       themeLabel: "Ganti tema terang atau gelap",
@@ -1431,7 +1463,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       tabsShort: ["Ringkasan", "Peta", "Paradoks", "Model", "2019-2027", "Data", "Kesimpulan"],
       audience: "Untuk peneliti, mahasiswa, jurnalis, dan publik yang ingin melihat posisi negaranya dalam transisi energi bersih dan aksi iklim.",
       tablistLabel: "Bagian analisis dashboard",
-      tabToggle: "Tab", sideNavLabel: "Bagian dashboard",
+      sideNavLabel: "Bagian dashboard",
       kpis: [
         ["189", "negara, 8,02 miliar jiwa", "Enam indikator resmi UN SDG 7 dan 13 lengkap untuk 2019 dan 2023. Data PDB dan urbanisasi tidak dipakai untuk membentuk klaster."],
         ["k = 4", "K-Means, Jaccard 0,953", "Model empat rezim yang dipilih: rata-rata Jaccard bootstrap 0,953 (B = 500), semua klaster di atas 0,91. Alternatif biner k = 2 mencapai 0,976. ARI 0,795 terhadap Ward's D2."],
@@ -1680,6 +1712,26 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       langLabel: "Language",
       mapAria: "World map of clean energy and climate transition regimes",
       goals: ["SDG 7, Affordable and Clean Energy", "SDG 13, Climate Action"],
+      sdgOpen: (g) => `${g}: how this dashboard uses it`,
+      sdgClose: "Close",
+      sdg: {
+        7: {
+          title: "SDG 7: Affordable and Clean Energy",
+          aim: "Ensure access to affordable, reliable, sustainable and modern energy for all.",
+          used: "This dashboard uses five SDG 7 indicators to group every country:",
+          ind: [["SDG 7.1.1", "Access to electricity (% of population)"], ["SDG 7.1.2", "Access to clean cooking (% of population)"], ["SDG 7.2.1", "Renewable share of total final energy consumption (%)"], ["SDG 7.b.1", "Renewable electricity capacity (W per capita)"], ["SDG 7.3.1", "Primary energy intensity (MJ per 2021 PPP USD)"]],
+          why: (v) => `The biomass paradox sits inside this goal: SDG 7.2.1 counts firewood and charcoal burned in home stoves. That is why R1 has the highest median renewable share (${v.share}%) while its median clean cooking access is only ${v.cook}%.`,
+          go: "See it in the Biomass Paradox tab"
+        },
+        13: {
+          title: "SDG 13: Climate Action",
+          aim: "Take urgent action to combat climate change and its impacts.",
+          used: "This dashboard uses one measure for the climate side, as the sixth indicator in the grouping:",
+          ind: [["CO2/capita", "CO2 emissions per capita (tonnes), from the World Bank (EDGAR) and UNSD (IEA)"]],
+          why: (v) => `This measure is what separates R4 from R3: almost everyone in both has electricity and clean cooking, yet the R4 median is ${v.co2r4} tonnes per person against ${v.co2r3} tonnes in R3.`,
+          go: "See it in the Biomass Paradox tab"
+        }
+      },
       dlAction: "Download",
       homeTitle: "Back to home",
       themeLabel: "Switch light or dark theme",
@@ -1747,7 +1799,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       tabsShort: ["Overview", "Map", "Paradox", "Models", "2019-2027", "Data", "Conclusion"],
       audience: "For researchers, students, journalists, and the public who want to see where a country stands in the clean energy and climate transition.",
       tablistLabel: "Dashboard analysis sections",
-      tabToggle: "Tabs", sideNavLabel: "Dashboard sections",
+      sideNavLabel: "Dashboard sections",
       kpis: [
         ["189", "countries, 8.02 billion people", "Six official UN SDG 7 and 13 indicators complete for 2019 and 2023. GDP and urbanisation are kept out of cluster formation."],
         ["k = 4", "K-Means, Jaccard 0.953", "The chosen four-regime model: mean bootstrap Jaccard 0.953 (B = 500), every cluster above 0.91. The binary k = 2 alternative reaches 0.976. ARI 0.795 with Ward's D2."],
@@ -2098,31 +2150,19 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     return n >= 1 && n <= 4 ? `var(--r${n})` : "var(--map-na)";
   };
 
-  /* Theme toggle */
+  /* Theme toggle: dark by default (the meta tag says so), the button stores the explicit choice */
   const themeBtn = $("theme-toggle");
   const schemeMeta = document.querySelector('meta[name="color-scheme"]');
-  const darkMq = window.matchMedia("(prefers-color-scheme: dark)");
   function syncThemeState() {
-    let stored = null;
-    try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
-    const isDark = stored ? stored === "dark" : darkMq.matches;
+    const isDark = schemeMeta.content !== "light";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
     themeBtn.setAttribute("aria-pressed", String(isDark));
   }
   syncThemeState();
-  darkMq.addEventListener("change", syncThemeState);
   themeBtn.addEventListener("click", () => {
-    const osDark = darkMq.matches;
-    let stored = null;
-    try { stored = localStorage.getItem("color-scheme"); } catch (_) {}
-    const currentDark = stored ? stored === "dark" : osDark;
-    const target = currentDark ? "light" : "dark";
-    const targetMatchesOs = (target === "dark") === osDark;
-    try {
-      if (targetMatchesOs) localStorage.removeItem("color-scheme");
-      else localStorage.setItem("color-scheme", target);
-    } catch (_) {}
-    schemeMeta.content = targetMatchesOs ? "light dark" : target;
+    const target = schemeMeta.content === "light" ? "dark" : "light";
+    try { localStorage.setItem("color-scheme", target); } catch (_) {}
+    schemeMeta.content = target;
     themeBtn.classList.remove("is-animating");
     void themeBtn.offsetWidth;
     themeBtn.classList.add("is-animating");
@@ -2170,79 +2210,32 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" });
 
   }
-  /* Tabs in the top bar when they fit; otherwise a sidebar on the right with an open/close toggle.
-     Opening lets the tabs rise one by one, closing plays it backwards (CSS .is-opening / .is-closing). */
-  const html = document.documentElement;
+  /* The rail is always open. It plays the one-by-one opening once when the dashboard loads,
+     and the chosen tab's icon plays its own short move (CSS .is-playing, see data-anim). */
   const sideNav = $("side-nav");
-  const tabToggle = $("tab-toggle");
   const phoneMq = matchMedia("(max-width: 640px)");
-  const dockedMq = matchMedia("(min-width: 1024px)");
   const calmMq = matchMedia("(prefers-reduced-motion: reduce)");
   tabs.forEach((tab, i) => tab.style.setProperty("--i", i));
-  sideNav.style.setProperty("--n", tabs.length);
-  let sideTimers = [];
-  const isSide = () => html.classList.contains("tabs-side");
-  const isOpen = () => html.classList.contains("tabs-open");
-  function setSideOpen(open, animate = true) {
-    sideTimers.forEach(clearTimeout);
-    sideTimers = [];
-    sideNav.classList.remove("is-opening", "is-closing");
-    tabToggle.setAttribute("aria-expanded", String(open));
-    const motion = animate && !calmMq.matches;
-    if (open) {
-      html.classList.add("tabs-open");
-      if (motion) {
-        void sideNav.offsetWidth;
-        sideNav.classList.add("is-opening");
-        sideTimers.push(setTimeout(() => { sideNav.classList.remove("is-opening"); if (layoutPending) layoutTabs(); }, 120 + tabs.length * 70 + 440));
-      }
-    } else {
-      if (sideNav.contains(document.activeElement)) tabToggle.focus();
-      if (motion && isOpen()) {
-        sideNav.classList.add("is-closing");
-        const fold = (tabs.length - 1) * 50 + 300;
-        sideTimers.push(setTimeout(() => { html.classList.remove("tabs-open"); updateStickyOffsets(); }, fold));
-        sideTimers.push(setTimeout(() => { sideNav.classList.remove("is-closing"); if (layoutPending) layoutTabs(); }, fold + 280));
-      } else {
-        html.classList.remove("tabs-open");
-      }
-    }
-    updateStickyOffsets();
+  const syncRailOrientation = () => tablist.setAttribute("aria-orientation", phoneMq.matches ? "horizontal" : "vertical");
+  syncRailOrientation();
+  phoneMq.addEventListener("change", () => { syncRailOrientation(); updateStickyOffsets(); });
+  if (!calmMq.matches) {
+    sideNav.classList.add("is-opening");
+    setTimeout(() => sideNav.classList.remove("is-opening"), 120 + tabs.length * 70 + 440);
   }
-  let layoutPending = false;
-  function layoutTabs() {
-    // measuring toggles the layout classes, which would restart a running open or close animation: wait for it
-    if (sideNav.classList.contains("is-opening") || sideNav.classList.contains("is-closing")) { layoutPending = true; return; }
-    layoutPending = false;
-    // phones: the language pill, theme button and CSV live in the drawer, so the sticky bar is one short row
-    const extras = $("side-extras");
-    const actions = document.querySelector(".top-actions");
-    const pill = document.querySelector(".control-pill");
-    const csv = $("download-csv-btn");
-    if (phoneMq.matches && pill.parentElement !== extras) extras.append(pill, csv);
-    if (!phoneMq.matches && pill.parentElement === extras) actions.insertBefore(pill, tabToggle), actions.insertBefore(csv, tabToggle);
-    const wasSide = isSide();
-    html.classList.remove("tabs-side");
-    const fits = !phoneMq.matches && tablist.scrollWidth <= tablist.clientWidth + 1;
-    html.classList.toggle("tabs-side", !fits);
-    tablist.setAttribute("aria-orientation", fits ? "horizontal" : "vertical");
-    if (!fits && !wasSide) setSideOpen(dockedMq.matches, true); // open by default where the sidebar docks
-    if (fits) setSideOpen(false, false);
-    updateStickyOffsets();
+  function playTabIcon(tab) {
+    const icon = tab.querySelector(".tab-icon");
+    if (!icon || calmMq.matches) return;
+    icon.classList.remove("is-playing");
+    void icon.getBoundingClientRect();
+    icon.classList.add("is-playing");
   }
-  tabToggle.addEventListener("click", () => setSideOpen(!isOpen()));
-  let dockWidth = 0;
-  new ResizeObserver(() => {
-    if (dock.clientWidth === dockWidth) return;
-    dockWidth = dock.clientWidth;
-    layoutTabs();
-  }).observe(dock);
-  dockedMq.addEventListener("change", () => { if (isSide()) setSideOpen(dockedMq.matches, false); });
-  document.fonts?.ready.then(layoutTabs);
+  tabs.forEach((tab) => tab.querySelector(".tab-icon")?.addEventListener("animationend", (e) => e.currentTarget.classList.remove("is-playing")));
 
   function switchTab(tab, moveFocus = false) {
     const changed = tab.getAttribute("aria-selected") !== "true";
     activateTab(tab, moveFocus);
+    playTabIcon(tab);
     if (changed) {
       const panel = $(tab.getAttribute("aria-controls"));
       const stickyHeight = parseFloat(getComputedStyle(stickyEl()).top) + stickyEl().offsetHeight;
@@ -2250,10 +2243,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     }
   }
   tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => {
-      switchTab(tab);
-      if (isSide() && !dockedMq.matches) setSideOpen(false); // the drawer covers the content, so it closes after a pick
-    });
+    tab.addEventListener("click", () => switchTab(tab));
     tab.addEventListener("keydown", (e) => {
       let nextIdx = null;
       if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % tabs.length;
@@ -3463,6 +3453,49 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     return `<button type="button" class="chip" data-pick-iso="${c.iso3}" title="${cName(c)}">${cName(c)} <span class="muted">${c.iso3}${extraMeta}</span></button>`;
   }
 
+  /* SDG goal card */
+  let sdgOpener = null;
+  function renderSdgCard(goal) {
+    const t = T();
+    const g = t.sdg[goal];
+    const reg = (code) => DATA && DATA.regimes.find((r) => r.kode_rezim === code);
+    const v = DATA ? { share: fmt(reg("R1").renew_share_median, 2), cook: fmt(reg("R1").cooking_median, 0), co2r4: fmt(reg("R4").co2_pc_median, 2), co2r3: fmt(reg("R3").co2_pc_median, 2) } : null;
+    $("sdg-modal").dataset.sdg = goal;
+    document.querySelector(".sdg-card").dataset.sdg = goal;
+    $("sdg-modal-body").innerHTML = `
+      <div class="sdg-head"><img src="img/sdg-${goal}.svg" alt=""><div><h3 id="sdg-modal-title">${g.title}</h3><p>${g.aim}</p></div></div>
+      <p>${g.used}</p>
+      <dl class="sdg-ind">${g.ind.map(([code, lbl]) => `<div><dt>${code}</dt><dd>${lbl}</dd></div>`).join("")}</dl>
+      ${v ? `<p class="sdg-note">${g.why(v)}</p>` : ""}
+      ${DATA ? `<div class="sdg-actions"><button type="button" class="btn small-btn" data-goto="tab-eda">${g.go}</button></div>` : ""}`;
+  }
+  function openSdgCard(btn) {
+    sdgOpener = btn;
+    renderSdgCard(btn.dataset.sdg);
+    $("sdg-modal").hidden = false;
+    $("sdg-modal-close").focus();
+  }
+  function closeSdgCard() {
+    if ($("sdg-modal").hidden) return false;
+    $("sdg-modal").hidden = true;
+    sdgOpener?.focus();
+    return true;
+  }
+  document.querySelectorAll(".sdg-btn").forEach((b) => b.addEventListener("click", () => openSdgCard(b)));
+  $("sdg-modal-close").addEventListener("click", closeSdgCard);
+  $("sdg-modal").addEventListener("click", (e) => {
+    if (e.target === $("sdg-modal")) { closeSdgCard(); return; }
+    const go = e.target.closest("[data-goto]");
+    if (go) { closeSdgCard(); switchTab($(go.dataset.goto), true); }
+  });
+  // keep keyboard focus inside the open card
+  $("sdg-modal").addEventListener("keydown", (e) => {
+    if (e.key !== "Tab") return;
+    const f = [...$("sdg-modal").querySelectorAll("button")];
+    if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+
   function closeRosterModal() {
     const modal = $("roster-modal");
     if (!modal || modal.hidden) return;
@@ -4263,7 +4296,10 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       if (typeof v === "string") el.textContent = v;
     });
     $("theme-toggle").setAttribute("aria-label", t.themeLabel);
-    document.querySelectorAll(".sdg-logos img").forEach((img, i) => { img.alt = img.title = t.goals[i]; });
+    document.querySelectorAll(".sdg-logos img").forEach((img, i) => { img.alt = t.goals[i]; });
+    document.querySelectorAll(".sdg-btn").forEach((b, i) => { b.title = t.sdgOpen(t.goals[i]); });
+    $("sdg-modal-close").setAttribute("aria-label", t.sdgClose);
+    if (!$("sdg-modal").hidden) renderSdgCard($("sdg-modal").dataset.sdg);
     $("download-csv-btn").setAttribute("aria-label", t.dlCsv);
     $("download-csv-btn").title = t.dlCsv;
     $("brand-home-link").setAttribute("title", t.homeTitle);
@@ -4274,7 +4310,6 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
       tab.querySelector(".tab-short").textContent = t.tabsShort[i];
     });
     $("side-nav").setAttribute("aria-label", t.sideNavLabel);
-    layoutTabs(); // the labels changed width, so check again whether the tabs fit in the top bar
   }
 
   function applyLanguage() {
@@ -4400,8 +4435,8 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   $("roster-modal").addEventListener("click", (e) => { if (e.target === $("roster-modal")) closeRosterModal(); });
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
+    if (closeSdgCard()) return;
     if ($("roster-modal") && !$("roster-modal").hidden) { closeRosterModal(); return; }
-    if (isSide() && isOpen() && !dockedMq.matches) { setSideOpen(false); return; }
     closeSpot();
   });
   let spotResize = 0;
