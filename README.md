@@ -87,7 +87,9 @@ On purely global internal indices, K-Means at `k = 2` scores higher (Silhouette 
 
 The landing page opens with a silent forest film on the first visit in a browser tab; coming back from the dashboard skips it. Use **Skip animation** to reveal the page or **Replay animation** to watch it again. With reduced motion enabled, the page opens directly on the canopy.
 
-The landing page introduces the biomass paradox and links directly to the dashboard (`/dashboard/`). Inside the dashboard, the top bar stays consistent across all views and holds the five view tabs beside the language switch (on screens narrower than 1340 px the tabs take a second row; on phones only the tab row stays pinned while you scroll), while the forest photo stays visible behind every view: **ID / EN** switches both interface copy and ISO 3166-1 country names, the theme button toggles light and dark mode, and **Download CSV (189 Countries)** exports the complete multi-year country dataset (`2019`, `2023`, and `2027*`). Clicking any country on the map, scatter plots, migration lists, or table selects it globally and updates the inspector panel.
+The landing page introduces the biomass paradox and links to the dashboard (`/dashboard/`). The SDG 7 and 13 icons sit beside the project name. At widths of 1024 pixels and above, all five tabs share a row with **ID / EN**. On narrower screens the tabs have their own row. On phones only that row stays pinned as you scroll.
+
+**ID / EN** switches the interface language and ISO 3166-1 country names. The theme button toggles light and dark mode. The forest photo stays visible behind every view. **Download CSV (189 Countries)** exports the 2019 and 2023 data and the 2027 projections. The button reads **Download CSV** or **CSV** when space is limited. Select a country on the map, in a scatter plot, in a regime migration list or in the table to update the selection across all tabs and the country panel.
 
 | Tab | What it shows | How to use it |
 |---|---|---|

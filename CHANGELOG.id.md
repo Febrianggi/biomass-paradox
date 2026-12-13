@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
+- [2026-12-13: Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
+- [`b195e12` (2026-12-12): Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#b195e12-2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
 - [`b93f578` (2026-12-12): Menampilkan galat perpindahan pada peta rezim tetap](#b93f578-2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
 - [`68b575b` · 2026-12-09 — Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara](#68b575b-2026-12-09-menambahkan-189-foto-landmark-wikimedia-commons-dan-kredit-untuk-sorotan-negara)
 - [`b4d7d0b` · 2026-12-09 — Sorotan negara dengan landmark dan zoom, baris pengguna, label rerata dan median](#b4d7d0b-2026-12-09-sorotan-negara-dengan-landmark-dan-zoom-baris-pengguna-label-rerata-dan-median)
@@ -54,7 +55,26 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-12: Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas
+## 2026-12-13: Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa
+
+Dashboard kini menampilkan ikon SDG 7 dan 13 di samping nama proyek. Kelima tab sejajar dengan tombol bahasa mulai lebar 1024 piksel agar peta dan grafik mendapat lebih banyak ruang.
+
+### Ringkasan perubahan
+
+- **Navigasi (`dashboard/index.html`)** menyesuaikan jarak tab dan memendekkan label unduhan CSV sesuai lebar layar. Nama lengkap tombol tetap tersedia bagi pembaca layar.
+- **Ikon SDG (`dashboard/img/`)** menggunakan dua berkas SVG dari PBB Indonesia dengan teks alternatif dan keterangan sesuai bahasa antarmuka.
+
+### Berkas berubah (7)
+
+- `M` `CHANGELOG.id.md` — Mencatat perubahan navigasi dan melengkapi hash sebelumnya.
+- `M` `CHANGELOG.md` — Menyelaraskan riwayat dalam bahasa Inggris.
+- `M` `README.id.md` — Menjelaskan letak tab dan label tombol unduhan.
+- `M` `README.md` — Memperbarui petunjuk navigasi dalam bahasa Inggris.
+- `A` `dashboard/img/sdg-13.svg` — Menambahkan ikon Penanganan Perubahan Iklim.
+- `A` `dashboard/img/sdg-7.svg` — Menambahkan ikon Energi Bersih dan Terjangkau.
+- `M` `dashboard/index.html` — Mengatur tata letak navbar dan keterangan ikon dalam dua bahasa.
+
+## `b195e12` (2026-12-12): Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas
 
 Foto kanopi hutan kini menempel di belakang seluruh dashboard dengan lapisan tipis terang atau gelap, tidak lagi hanya di pita header, dan lima tombol tab kini berada di bilah atas di samping tombol bahasa dan tema, sehingga dashboard hanya punya satu header yang menempel.
 

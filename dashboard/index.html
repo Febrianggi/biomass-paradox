@@ -183,16 +183,9 @@ header.masthead {
 @media (prefers-reduced-motion: reduce) { .mist-track { animation: none; } }
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font: 700 17px/1 var(--display); letter-spacing: -0.01em; }
 .brand-logo { width: 28px; height: 28px; flex: none; display: block; }
-.brand-group { display: flex; align-items: center; gap: var(--s2); flex-wrap: wrap; }
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  flex-wrap: wrap; gap: var(--s2) var(--s4); padding: var(--s2) 0;
-}
-.brand-tag {
-  font: 600 11.5px/1 var(--mono); padding: 5px 9px; border-radius: var(--pill);
-  background: var(--surface-2); color: var(--muted);
-}
-.top-actions { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); }
+.brand-group, .top-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
+.sdg-logos { display: flex; gap: var(--s1); }
+.topbar { display: flex; align-items: center; gap: var(--s3); padding: 6px 0; }
 /* Match ind-flood-vuln frosted control pill + animated moon/sun toggle */
 .control-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
@@ -210,7 +203,7 @@ header.masthead {
   display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: var(--pill); background: transparent;
 }
 .control-pill .seg button {
-  font: 700 13px/1 var(--mono); min-height: 40px; min-width: 44px; padding: 0 13px; border: 0; border-radius: var(--pill);
+  font: 700 13px/1 var(--mono); min-height: 44px; min-width: 44px; padding: 0 13px; border: 0; border-radius: var(--pill);
   background: transparent; color: #36414C; cursor: var(--cur-pointer); touch-action: manipulation;
   transition: background-color 220ms ease, color 220ms ease;
 }
@@ -220,7 +213,7 @@ header.masthead {
 [data-theme="dark"] .control-pill .seg button:hover { background: rgba(243, 240, 228, 0.1); color: #F3F0E4; }
 [data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #F3F0E4; color: #0B1711; }
 .theme-btn {
-  position: relative; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0;
+  position: relative; width: 44px; height: 44px; padding: 0;
   border-radius: 50%;
   border: 1px solid rgba(11, 23, 17, 0.16);
   background: rgba(11, 23, 17, 0.055);
@@ -271,7 +264,16 @@ header.masthead {
 .btn:active { background: var(--ink-soft); }
 /* The one filled chromatic control: leaf green with forest ink in both themes (about 11:1). */
 .btn.primary { background: var(--lime); border-color: var(--lime); color: var(--on-lime); font-weight: 700; border-radius: 12px; }
-#download-csv-btn { min-width: 264px; white-space: nowrap; }
+#download-csv-btn { white-space: nowrap; }
+.csv-short { display: none; }
+@media (max-width: 1359px) {
+  .csv-full { display: none; }
+  .csv-short { display: inline; }
+}
+@media (max-width: 1239px) {
+  .csv-action { display: none; }
+  #download-csv-btn { padding-inline: var(--s3); }
+}
 .btn.primary:hover { background: var(--lime-hover); border-color: var(--lime-hover); }
 .btn.primary:active { box-shadow: inset 0 0 0 1px var(--on-lime); }
 .btn-icon { width: 16px; height: 16px; flex: none; }
@@ -350,22 +352,38 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 }
 .tip.is-open .tip-body { display: block; }
 
-/* Tabs: in the header row beside the language pill on wide screens, on their own row below it otherwise */
-.topbar .tablist { order: 1; flex: 0 1 auto; min-width: 0; margin-inline-start: auto; }
-.topbar .top-actions { order: 2; }
-@media (min-width: 1340px) { .topbar { flex-wrap: nowrap; } .brand-tag { display: none; } }
-@media (max-width: 1339px) { .topbar .tablist { order: 3; flex-basis: 100%; margin-inline-start: 0; } }
-.tablist { display: flex; overflow-x: auto; scroll-snap-type: inline proximity; scrollbar-width: none; gap: var(--s1); }
+@media (min-width: 1024px) { .top-actions { order: 1; } }
+.utility-dock > .wrap { max-width: 1380px; }
+@media (max-width: 1239px) {
+  .utility-dock > .wrap { padding-inline: var(--s3); }
+}
+/* Keep all five tabs beside ID/EN on laptops. Use the full width for tabs on smaller screens. */
+.tablist {
+  display: flex; min-width: 0; margin-inline-start: auto; overflow-x: auto;
+  scroll-snap-type: inline proximity; scrollbar-width: none; --tab-pad: var(--s2);
+}
 .tablist::-webkit-scrollbar { display: none; }
 [role="tab"] {
-  flex: none; scroll-snap-align: start; position: relative; min-height: 48px; padding: 0 var(--s3);
+  flex: none; scroll-snap-align: start; position: relative; min-height: 48px; padding: 0 var(--tab-pad);
   border: 0; background: transparent; color: var(--muted); font: 500 14px/1 var(--sans);
   cursor: var(--cur-pointer); white-space: nowrap;
 }
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .tablist { --tab-pad: 6px; }
+  [role="tab"] { font-size: 13px; }
+}
+@media (min-width: 1024px) and (max-width: 1119px) {
+  .topbar { gap: var(--s2); }
+  .brand span { max-width: 4.25em; line-height: 1.1; }
+}
+@media (max-width: 1023px) {
+  .topbar { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
+  .tablist { flex-basis: 100%; margin: 0; }
+}
 [role="tab"]:hover { color: var(--text); }
-[role="tab"]:hover::after { content: ""; position: absolute; inset: auto var(--s3) 0; border-block-end: 3px solid var(--line); }
+[role="tab"]:hover::after { content: ""; position: absolute; inset: auto var(--tab-pad) 0; border-block-end: 3px solid var(--line); }
 [role="tab"][aria-selected="true"] { color: var(--text); font-weight: 600; }
-[role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto var(--s3) 0; border-block-end: 3px solid var(--text); border-radius: 3px 3px 0 0; }
+[role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto var(--tab-pad) 0; border-block-end: 3px solid var(--text); border-radius: 3px 3px 0 0; }
 [role="tab"]:focus-visible { outline-offset: -3px; }
 
 [role="tabpanel"] { min-width: 0; }
@@ -724,16 +742,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 @media (max-width: 640px) {
   .utility-dock, .utility-dock > .wrap, .topbar { display: contents; }
   .topbar .brand-group, .topbar .top-actions { position: relative; z-index: 1; padding: var(--s2) var(--s4) 0; background: var(--bg); }
-  .topbar .top-actions { padding-bottom: var(--s2); }
+  .topbar .top-actions { justify-content: space-between; }
   .topbar .tablist { position: sticky; top: 0; z-index: 30; padding: 0 var(--s4); scroll-padding-inline: var(--s4); background: var(--bg); border-bottom: 1px solid var(--line); }
-  .brand-tag { display: none; }
   .control-bar { gap: var(--s2) var(--s3); padding: var(--s3); }
   .control-bar .field { gap: 3px; }
   /* Atlas controls in three rows: layer, then scope beside search, then regime pills */
   #panel-atlas .control-bar { display: grid; grid-template-columns: auto minmax(0, 1fr); }
   #panel-atlas .control-bar > .field:has(#map-layer-select), #panel-atlas .control-bar > .field:has(.pills) { grid-column: 1 / -1; }
   #panel-atlas .control-bar > .field:has(.pills) { order: 1; }
-  #download-csv-btn { min-width: 0; }
   .control-bar .field-lbl, .control-bar .field label { font-size: 12px; }
   .control-bar input[type="search"] { min-width: 0; width: 100%; padding: 0 10px; }
   .control-bar .seg { flex-wrap: nowrap; }
@@ -782,7 +798,10 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
           <svg class="brand-logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="8" fill="#0B1711" stroke="#2A3F33" stroke-width="1.5"/><path d="M7.5 24.5l4-4" stroke="#A9D85A" stroke-width="2" stroke-linecap="round"/><path d="M24.5 7.5C15.5 7.5 9.2 12.2 8.2 21.8c-.1 1 .7 1.8 1.7 1.7 9.6-1 14.6-7.2 14.6-16Z" fill="#A9D85A"/><path d="M16.5 11.2c2.5 2.7 3.8 5 3.8 7.1a4.3 4.3 0 0 1-8.6 0c0-2.1 1.3-4.4 4.8-7.1Z" fill="#0B1711"/><path d="M16.2 13.1c1.7 2 2.7 3.7 2.7 5.2a2.9 2.9 0 0 1-5.8 0c0-1.5 1-3.2 3.1-5.2Z" fill="#F59E0B"/></svg>
           <span>Biomass Paradox</span>
         </a>
-        <span class="brand-tag" data-i18n="brand">SDG 7 · 13</span>
+        <span class="sdg-logos">
+          <img src="img/sdg-7.svg" width="44" height="44" alt="SDG 7">
+          <img src="img/sdg-13.svg" width="44" height="44" alt="SDG 13">
+        </span>
       </div>
       <div class="top-actions">
         <div class="control-pill">
@@ -804,7 +823,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
         </div>
         <button type="button" class="btn primary" id="download-csv-btn">
           <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v8m0 0L4.75 6.75M8 10l3.25-3.25M2.75 11.5v1.75h10.5V11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span data-i18n="dlCsv">Unduh CSV (189 Negara)</span>
+          <span class="csv-full" data-i18n="dlCsv">Unduh CSV (189 Negara)</span>
+          <span class="csv-short" aria-hidden="true"><span class="csv-action" data-i18n="dlAction">Unduh</span> CSV</span>
         </button>
       </div>
       <div class="tablist" role="tablist" id="main-tablist" aria-label="Bagian analisis dashboard">
@@ -1206,7 +1226,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pageTitle: "Dashboard Transisi Energi Bersih & Iklim Global (SDG 7 & 13)",
       langLabel: "Bahasa",
       mapAria: "Peta dunia rezim transisi energi bersih dan iklim",
-      brand: "SDG 7 · 13",
+      goals: ["SDG 7, Energi Bersih dan Terjangkau", "SDG 13, Penanganan Perubahan Iklim"],
+      dlAction: "Unduh",
       homeTitle: "Kembali ke beranda",
       themeLabel: "Ganti tema terang atau gelap",
       dlCsv: "Unduh CSV (189 Negara)",
@@ -1461,7 +1482,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pageTitle: "Clean Energy & Climate Transition Dashboard (SDG 7 & 13)",
       langLabel: "Language",
       mapAria: "World map of clean energy and climate transition regimes",
-      brand: "SDG 7 · 13",
+      goals: ["SDG 7, Affordable and Clean Energy", "SDG 13, Climate Action"],
+      dlAction: "Download",
       homeTitle: "Back to home",
       themeLabel: "Switch light or dark theme",
       dlCsv: "Download CSV (189 Countries)",
@@ -3748,6 +3770,9 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       if (typeof v === "string") el.textContent = v;
     });
     $("theme-toggle").setAttribute("aria-label", t.themeLabel);
+    document.querySelectorAll(".sdg-logos img").forEach((img, i) => { img.alt = img.title = t.goals[i]; });
+    $("download-csv-btn").setAttribute("aria-label", t.dlCsv);
+    $("download-csv-btn").title = t.dlCsv;
     $("brand-home-link").setAttribute("title", t.homeTitle);
     $("t-footer").innerHTML = t.footer;
     tablist.setAttribute("aria-label", t.tablistLabel);

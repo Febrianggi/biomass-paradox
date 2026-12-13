@@ -87,7 +87,9 @@ Secara matematis murni pada indeks validitas internal global, K-Means `k = 2` me
 
 Halaman dibuka dengan video hutan tanpa suara pada kunjungan pertama di satu tab browser; saat kembali dari dashboard video tidak diputar lagi. Pilih **Lewati animasi** untuk langsung melihat isinya atau **Putar ulang animasi** untuk menonton kembali. Jika preferensi kurangi gerakan aktif, halaman langsung menampilkan kanopi.
 
-Halaman pembuka memperkenalkan paradoks biomassa dan menautkan langsung ke dashboard (`/dashboard/`). Di dalam dashboard, bilah atas selalu tersedia di semua tab dan memuat lima tombol tab di samping tombol bahasa (pada layar yang lebih sempit dari 1340 px tab turun ke baris kedua; di ponsel hanya baris tab yang tetap menempel saat digulir), sementara foto hutan tetap terlihat di belakang setiap tampilan: tombol **ID / EN** mengganti bahasa antarmuka sekaligus nama negara standar ISO 3166-1, tombol tema mengganti mode terang/gelap, dan **Unduh CSV (189 Negara)** mengunduh tabel lengkap multi-tahun (`2019`, `2023`, dan `2027*`). Mengklik negara mana pun di peta, scatter plot, daftar migrasi, atau tabel akan menyinkronkan pilihan di seluruh tab dan panel inspektor.
+Halaman pembuka memperkenalkan paradoks biomassa dan menautkan langsung ke dashboard (`/dashboard/`). Di samping nama proyek ada ikon SDG 7 dan SDG 13. Mulai lebar 1024 piksel, kelima tab sejajar dengan **ID / EN**. Di layar yang lebih sempit, tab menempati baris sendiri. Saat halaman digulir di ponsel, hanya baris tab yang tetap di atas.
+
+**ID / EN** mengganti bahasa antarmuka dan nama negara sesuai ISO 3166-1. Tombol tema beralih antara mode terang dan gelap. Foto hutan tetap terlihat di belakang setiap tampilan. **Unduh CSV (189 Negara)** mengekspor data tahun 2019, 2023, dan proyeksi 2027. Jika ruang terbatas, label tombol menjadi **Unduh CSV** atau **CSV**. Pilih negara di peta, diagram pencar, daftar perpindahan rezim, atau tabel untuk memperbarui pilihan di semua tab dan panel negara.
 
 | Tab | Isi utama | Cara memakai |
 |---|---|---|

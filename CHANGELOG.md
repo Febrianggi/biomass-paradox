@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Keep the forest photo behind every view and move the tabs into the top bar](#2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
+- [2026-12-13: Show SDG icons and align dashboard tabs with the language switch](#2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
+- [`b195e12` (2026-12-12): Keep the forest photo behind every view and move the tabs into the top bar](#b195e12-2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
 - [`b93f578` (2026-12-12): Show transition errors against the fixed regime map](#b93f578-2026-12-12-show-transition-errors-against-the-fixed-regime-map)
 - [`68b575b` · 2026-12-09 — Add 189 Wikimedia Commons landmark photos and credits for country spotlight](#68b575b-2026-12-09-add-189-wikimedia-commons-landmark-photos-and-credits-for-country-spotlight)
 - [`b4d7d0b` · 2026-12-09 — Country spotlight with landmark and zoom, audience line, mean and median labels](#b4d7d0b-2026-12-09-country-spotlight-with-landmark-and-zoom-audience-line-mean-and-median-labels)
@@ -54,7 +55,26 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-12: Keep the forest photo behind every view and move the tabs into the top bar
+## 2026-12-13: Show SDG icons and align dashboard tabs with the language switch
+
+The dashboard shows the SDG 7 and 13 icons next to the project name. The five tabs now fit beside the language switch from 1024 pixels up, leaving more room for the map and charts.
+
+### What changed
+
+- **Navigation (`dashboard/index.html`)** adjusts tab spacing and shortens the CSV label as space narrows. Screen readers retain the full download label.
+- **Goal icons (`dashboard/img/`)** use local SVG files from UN Indonesia with alternative text and tooltips in the selected language.
+
+### Changed files (7)
+
+- `M` `CHANGELOG.id.md` — Updated the Indonesian navigation history.
+- `M` `CHANGELOG.md` — Recorded the new layout and added the previous commit hash.
+- `M` `README.id.md` — Updated the Indonesian navigation instructions.
+- `M` `README.md` — Described the tab positions and shorter download labels.
+- `A` `dashboard/img/sdg-13.svg` — Added the Climate Action icon.
+- `A` `dashboard/img/sdg-7.svg` — Added the Affordable and Clean Energy icon.
+- `M` `dashboard/index.html` — Aligned the tabs and localized the icon descriptions.
+
+## `b195e12` (2026-12-12): Keep the forest photo behind every view and move the tabs into the top bar
 
 The forest canopy photo now stays fixed behind the whole dashboard under a light or dark veil, instead of showing only in the header band, and the five view tabs sit in the top bar beside the language and theme switch, so the dashboard has one sticky header instead of two.
 
