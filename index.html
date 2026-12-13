@@ -40,21 +40,37 @@ if (!filmSeen && window.HTMLDialogElement && 'showModal' in HTMLDialogElement.pr
   Dials: ENERGY 2, RHYTHM 2, MOTION 1 (mist drift, one-time reveals).
   Leaf green is the only interface accent and fills only the primary action.
   The four regime colours stay as in the dashboard and never appear on controls.
+  Surface style: neumorphism (Febri, 2026-12-13). Below the hero, panels are raised from one sage (light) or moss (dark)
+  material with a light top-left and a dark bottom-right shadow; small labels are pressed in. The navigation follows
+  the theme too. The only link to the dashboard sits in the closing panel, so the story is read first.
+  Background (Febri, 2026-12-13, after a friend's dashboard): one whole forest photo fixed behind the page with no
+  gradients. Dark theme shows it lightly dimmed; light theme lays a thin white wash over it. Only the panels that sit on
+  the photo blur it (backdrop-filter); the sections themselves are transparent.
 */
 :root {
   --forest: #0B1711; --forest-2: #12211A;
   --cream: #F3F0E4; --cream-muted: #C3C9BC;
   --leaf: #A9D85A; --leaf-hover: #BCE477; --on-leaf: #0B1711;
-  --page: light-dark(#F5F3EA, #0B1711);
-  --card: light-dark(#FFFFFF, #12211A);
-  --card-2: light-dark(#ECE9DD, #1A2D23);
+  --page: light-dark(#E4E9E1, #16251E);
+  /* one flat tint over the whole photo: a thin white wash in light, a light dim in dark */
+  --wash: light-dark(rgba(242, 245, 239, 0.7), rgba(6, 14, 10, 0.55));
+  /* panels: translucent page material that blurs the photo behind it */
+  --card: light-dark(rgba(236, 241, 233, 0.6), rgba(20, 34, 27, 0.58));
+  --rim: light-dark(rgba(255, 255, 255, 0.6), rgba(255, 255, 255, 0.09));
+  --blur: blur(18px) saturate(140%);
+  --ink-2: light-dark(#26332B, #DCE3D6);
+  --card-2: light-dark(#DAE0D6, #1C2E25);
   --ink: light-dark(#15231B, #F3F0E4);
-  --muted: light-dark(#4D5A50, #B9C2B5);
-  --line: light-dark(#D9D5C6, #2A3F33);
+  --muted: light-dark(#4C574F, #B9C2B5);
+  --line: light-dark(#CBD3C6, #2C4034);
+  --hi: light-dark(rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.05));
+  --lo: light-dark(rgba(90, 106, 86, 0.22), rgba(0, 0, 0, 0.42));
+  --raise: -6px -6px 16px var(--hi), 8px 8px 22px var(--lo);
+  --sink-sm: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi);
   --link: light-dark(#3F6212, #A9D85A);
   --focus: light-dark(#3F6212, #A9D85A);
-  --r1: light-dark(#B45309, #F59E0B); --r2: light-dark(#0369A1, #38BDF8);
-  --r3: light-dark(#047857, #10B981); --r4: light-dark(#BE123C, #FB7185);
+  --r1: light-dark(#9A4508, #F59E0B); --r2: light-dark(#0369A1, #38BDF8);
+  --r3: light-dark(#036B4D, #10B981); --r4: light-dark(#BE123C, #FB7185);
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
@@ -66,7 +82,7 @@ html { cursor: var(--cur); }
 a[href], button:not(:disabled), select, summary, label[for], [role="button"], [role="tab"], [role="switch"], [role="option"], input[type="checkbox"], input[type="radio"], input[type="range"] { cursor: var(--cur-pointer); }
 input:not([type="checkbox"],[type="radio"],[type="range"],[type="file"],[type="button"],[type="submit"],[type="color"]), textarea, [contenteditable="true"] { cursor: text; }
 html { background: var(--page); -webkit-text-size-adjust: 100%; scroll-padding-top: 96px; }
-body { margin: 0; background: var(--page); color: var(--ink); font: 500 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; background: transparent; color: var(--ink); font: 500 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 h1, h2, h3, p, figure { margin: 0; }
 a { color: var(--link); text-underline-offset: 3px; }
 img { display: block; max-width: 100%; }
@@ -87,58 +103,42 @@ img { display: block; max-width: 100%; }
 .caption-3 { font: 400 13px/1.5 var(--mono); }
 .caption-4 { font: 400 12px/1.5 var(--mono); }
 
-/* Floating translucent navigation, dark in both themes (it sits over the photo first) */
+/* Floating navigation: a translucent slab of the page material that blurs the photo under it */
 .nav {
   position: fixed; z-index: 40; top: 12px; left: 50%; transform: translateX(-50%);
-  width: min(1176px, calc(100% - 24px)); color-scheme: dark;
+  width: min(1176px, calc(100% - 24px));
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 4px 4px 4px 16px; border-radius: 16px;
-  background: rgba(11, 23, 17, 0.72); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(243, 240, 228, 0.12); color: var(--cream);
+  background: var(--card); color: var(--ink); border: 1px solid var(--rim);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  box-shadow: 6px 8px 22px var(--lo);
 }
-.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--cream); text-decoration: none; font: 700 17px/1 var(--sans); letter-spacing: -0.01em; }
+.brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--ink); text-decoration: none; font: 700 17px/1 var(--sans); letter-spacing: -0.01em; }
 .brand-logo { width: 28px; height: 28px; flex: none; display: block; }
 .nav-actions { display: flex; align-items: center; gap: 6px; }
+/* The pill is cut from the same material as the nav it sits on. */
 .control-pill {
   display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
-  border-radius: 999px;
-  background: rgba(235, 236, 233, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 16px rgba(6, 14, 24, 0.28);
-  transition: background-color 280ms ease, border-color 280ms ease;
-}
-[data-theme="dark"] .control-pill {
-  background: rgba(18, 33, 26, 0.92);
-  border-color: rgba(243, 240, 228, 0.22);
+  border-radius: 999px; background: transparent;
+  box-shadow: -3px -3px 7px var(--hi), 3px 3px 8px var(--lo);
 }
 .control-pill .seg { display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: 999px; background: transparent; }
 .control-pill .seg button {
   font: 700 13px/1 var(--mono); min-height: 40px; min-width: 44px; padding: 0 13px; border: 0; border-radius: 999px;
-  background: transparent; color: #36414C; cursor: var(--cur-pointer); touch-action: manipulation;
-  transition: background-color 220ms ease, color 220ms ease;
+  background: transparent; color: var(--muted); cursor: var(--cur-pointer); touch-action: manipulation;
+  transition: box-shadow 220ms ease, color 220ms ease;
 }
-.control-pill .seg button:hover { background: rgba(11, 23, 17, 0.08); color: #0B1711; }
-.control-pill .seg button[aria-pressed="true"] { background: #0B1711; color: #F3F0E4; font-weight: 800; }
-[data-theme="dark"] .control-pill .seg button { color: #C3C9BC; }
-[data-theme="dark"] .control-pill .seg button:hover { background: rgba(243, 240, 228, 0.1); color: #F3F0E4; }
-[data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #F3F0E4; color: #0B1711; }
+.control-pill .seg button:hover { color: var(--ink); }
+.control-pill .seg button[aria-pressed="true"] { color: var(--link); font-weight: 800; box-shadow: var(--sink-sm); }
 .theme-btn {
   position: relative; width: 40px; height: 40px; min-width: 40px; min-height: 40px; padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(11, 23, 17, 0.16);
-  background: rgba(11, 23, 17, 0.055);
-  color: #15231B;
+  border-radius: 50%; border: 0; background: transparent; color: var(--ink);
+  box-shadow: -3px -3px 6px var(--hi), 3px 3px 7px var(--lo);
   display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer); touch-action: manipulation;
-  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: box-shadow 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.theme-btn:hover { background: rgba(11, 23, 17, 0.11); transform: scale(1.06); }
-.theme-btn:active { transform: scale(0.94); }
-[data-theme="dark"] .theme-btn {
-  border-color: rgba(243, 240, 228, 0.24);
-  background: rgba(243, 240, 228, 0.08);
-  color: #F3F0E4;
-}
-[data-theme="dark"] .theme-btn:hover { background: rgba(243, 240, 228, 0.15); }
+.theme-btn:hover { transform: scale(1.06); }
+.theme-btn:active { transform: scale(0.94); box-shadow: var(--sink-sm); }
 .theme-btn::after {
   content: ""; position: absolute; inset: -3px; border-radius: 50%;
   border: 2px solid currentColor; opacity: 0; pointer-events: none;
@@ -161,28 +161,25 @@ img { display: block; max-width: 100%; }
 /* Primary action: the one filled control */
 .cta {
   display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 20px;
-  border-radius: 12px; background: var(--leaf); color: var(--on-leaf); text-decoration: none;
+  border-radius: 14px; background: var(--leaf); color: var(--on-leaf); text-decoration: none;
   font: 700 16px/1 var(--sans); touch-action: manipulation;
-  transition: background-color 300ms var(--ease), transform 300ms var(--ease);
+  box-shadow: 4px 5px 14px var(--lo);
+  transition: background-color 300ms var(--ease), box-shadow 200ms var(--ease);
 }
 .cta:hover { background: var(--leaf-hover); }
-.cta:active { transform: translateY(1px); }
+.cta:active { box-shadow: inset 2px 2px 5px rgba(11, 23, 17, 0.45), inset -2px -2px 4px rgba(255, 255, 255, 0.35); }
 .cta svg { width: 18px; height: 18px; transition: transform 300ms var(--ease); }
 .cta:hover svg { transform: translateX(3px); }
 
-/* Hero: still photo, scrim, drifting mist, then the words */
+/* Hero: the words straight on the washed photo, with the drifting mist behind them */
 .hero {
-  position: relative; isolation: isolate; overflow: hidden; color-scheme: dark;
+  position: relative; isolation: isolate; overflow: hidden;
   min-height: min(100svh, 920px); display: flex; align-items: center;
-  background: var(--forest); color: var(--cream);
+  color: var(--ink);
 }
-.hero-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; z-index: -3; }
-/* The scrim is the one gradient on the page: it keeps the left text column at AA contrast over a busy photo. */
-.hero-scrim {
-  position: absolute; inset: 0; z-index: -2;
-  background: linear-gradient(90deg, rgba(11, 23, 17, 0.9) 0%, rgba(11, 23, 17, 0.74) 42%, rgba(11, 23, 17, 0.28) 78%, rgba(11, 23, 17, 0.18) 100%),
-              linear-gradient(0deg, rgb(11, 23, 17) 0%, rgba(11, 23, 17, 0) 32%);
-}
+/* One whole photo fixed to the screen behind every section, and one flat wash over it. */
+.page-photo { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; background: var(--forest); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: var(--wash); pointer-events: none; }
 .mist { position: absolute; inset: 14% 0 auto 0; height: 62%; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0.55; }
 .mist-track {
   position: absolute; inset: 0 auto 0 0; width: 200%;
@@ -193,17 +190,16 @@ img { display: block; max-width: 100%; }
 @keyframes drift { to { transform: translateX(-50%); } }
 @media (max-width: 640px) { .mist { opacity: 0.32; } }
 .hero-inner { position: relative; width: 100%; padding-top: 128px; padding-bottom: 128px; }
-.eyebrow { color: var(--cream-muted); margin-bottom: 24px; }
+.eyebrow { color: var(--ink-2); margin-bottom: 24px; }
 .hero h1 { max-width: 760px; }
 .hero h1 .line { display: block; }
-.hero-sub { max-width: 600px; margin-top: 24px; color: var(--cream); opacity: 0.92; }
+.hero-sub { max-width: 600px; margin-top: 24px; color: var(--ink); }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-.proof { color: var(--cream-muted); max-width: 400px; }
-.hero-credit { position: absolute; left: 32px; bottom: 16px; color: var(--cream-muted); }
+.proof { color: var(--ink-2); max-width: 400px; }
+.hero-credit { position: absolute; left: 32px; bottom: 16px; color: var(--ink-2); }
 @media (max-width: 640px) {
   .hero { min-height: 0; }
-  .hero-photo { object-position: 100% 50%; }
-  .hero-scrim { background: linear-gradient(0deg, rgb(11, 23, 17) 0%, rgba(11, 23, 17, 0.72) 28%), rgba(11, 23, 17, 0.72); }
+  .page-photo { object-position: 100% 50%; }
   .hero-inner { padding-top: 104px; padding-bottom: 80px; }
   .hero-credit { left: 16px; right: 16px; bottom: 12px; }
 }
@@ -211,30 +207,21 @@ img { display: block; max-width: 100%; }
 /* Sections */
 section { padding: 96px 0; }
 @media (max-width: 640px) { section { padding: 64px 0; } }
-/* Febri's request: the forest fades into the page instead of ending on a hard edge.
-   The fade lives on the first section (not inside the hero), so --page resolves to the
-   current theme; the heading starts below the fade, so text never sits on the mid tones. */
-/* A straight dark-to-cream blend passes through a flat grey band (the old fade looked dirty).
-   The stops keep the green hue: forest floor, moss, sage, pale lichen, page. In dark mode every stop
-   resolves to the forest colour, so the band disappears instead of flashing light green. */
-.after-hero {
-  --f1: light-dark(#16291e, #0B1711); --f2: light-dark(#3b5a45, #0B1711); --f3: light-dark(#9fb39c, #0B1711); --f4: light-dark(#dfe3d2, #0B1711);
-  background: linear-gradient(180deg, var(--forest) 0, var(--f1) 18%, var(--f2) 40%, var(--f3) 68%, var(--f4) 86%, var(--page) 100%) 0 0 / 100% 320px no-repeat, var(--page);
-  padding-top: 336px;
-}
-@media (max-width: 640px) { .after-hero { background-size: 100% 220px, auto; padding-top: 236px; } }
 .section-head { max-width: 680px; margin-bottom: 48px; }
-.section-head p { margin-top: 16px; color: var(--muted); }
+.section-head p { margin-top: 16px; color: var(--ink-2); }
 
 /* Two faces of biomass: one large photo surrounded by small panels */
 .exhibit { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
 @media (max-width: 960px) { .exhibit { grid-template-columns: 1fr; } }
-.panel { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.panel {
+  background: var(--card); border: 1px solid var(--rim); border-radius: 22px; padding: 24px; box-shadow: var(--raise);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
 .panel h3 { margin-bottom: 8px; }
 .panel p { color: var(--muted); }
 .panel p + p { margin-top: 12px; }
 .photo-panel { padding: 8px; display: flex; flex-direction: column; }
-.photo-panel img { width: 100%; height: auto; aspect-ratio: 1240 / 823; object-fit: cover; border-radius: 8px; background: var(--card-2); }
+.photo-panel img { width: 100%; height: auto; aspect-ratio: 1240 / 823; object-fit: cover; border-radius: 16px; background: var(--card-2); }
 .photo-panel .panel-body { padding: 16px 16px 12px; }
 .tag { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 12px; color: var(--muted); }
 .tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -243,7 +230,7 @@ section { padding: 96px 0; }
 .side { display: grid; gap: 16px; align-content: start; }
 /* The photo stretches to the height of the text beside it, so no empty space is left under it. */
 .chips-fig { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 16px; align-items: stretch; }
-.chips-fig img { width: 132px; height: 100%; min-height: 69px; object-fit: cover; border-radius: 8px; }
+.chips-fig img { width: 132px; height: 100%; min-height: 69px; object-fit: cover; border-radius: 12px; }
 @media (max-width: 420px) { .chips-fig { grid-template-columns: 1fr; } .chips-fig img { width: 100%; height: auto; aspect-ratio: 300 / 156; } }
 .credit { margin-top: 8px; color: var(--muted); }
 .credit a { color: var(--link); }
@@ -260,15 +247,15 @@ section { padding: 96px 0; }
 @media (max-width: 960px) { .facts { grid-template-columns: 1fr; } }
 .facts .num { font-family: var(--mono); font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); }
 .regime-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-.regime-row span { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 999px; font: 400 13px/1.5 var(--mono); color: var(--ink); }
+.regime-row span { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font: 400 13px/1.5 var(--mono); color: var(--ink); box-shadow: var(--sink-sm); }
 .regime-row i { width: 10px; height: 10px; border-radius: 50%; }
 
-/* Closing call to action: same words and target as the hero */
-.closing { color-scheme: dark; background: var(--forest-2); color: var(--cream); position: relative; overflow: hidden; isolation: isolate; }
-.closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; }
-.closing p { color: var(--cream-muted); margin-top: 16px; max-width: 560px; }
+/* Closing call to action: one panel on the photo, holding the only link to the dashboard */
+.closing { padding-top: 0; }
+.closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; width: min(1176px, calc(100% - 32px)); padding: 40px clamp(24px, 4vw, 48px); }
+.closing p { color: var(--muted); margin-top: 16px; max-width: 560px; }
 
-footer { padding: 48px 0; border-top: 1px solid var(--line); color: var(--muted); }
+footer { padding: 0 0 48px; color: var(--ink-2); }
 footer .wrap { display: grid; gap: 12px; }
 footer p { max-width: 900px; }
 
@@ -297,10 +284,11 @@ html[data-film="opening"]::before {
   content: ""; position: fixed; inset: 0; z-index: 2147483647;
   background: #0b1711 url("media/forest-intro.webp") center / cover no-repeat;
 }
-html[data-film] body > :not(#forest-film, .hero),
+html[data-film] body > :not(#forest-film, .hero, .page-photo),
 html[data-film] .hero-inner, html[data-film] .hero-credit { visibility: hidden; }
 html[data-film="leaving"] #forest-film { opacity: 0; }
 .film-skip, .film-replay { font: inherit; cursor: var(--cur-pointer); color: #faf9f1; }
+.film-replay { color: var(--ink); }
 .film-skip {
   position: absolute; right: max(20px, env(safe-area-inset-right));
   bottom: max(24px, env(safe-area-inset-bottom)); min-height: 44px; padding: 8px 17px;
@@ -331,6 +319,10 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
   <video muted playsinline preload="none" aria-hidden="true" disablepictureinpicture></video>
   <button class="film-skip" type="button" autofocus data-i18n="filmSkip">Lewati animasi</button>
 </dialog>
+<img class="page-photo" src="dashboard/img/forest-canopy-1280.webp"
+    srcset="dashboard/img/forest-canopy-768.webp 768w, dashboard/img/forest-canopy-1280.webp 1280w, dashboard/img/forest-canopy-1920.webp 1920w"
+    sizes="100vw" width="1920" height="898" fetchpriority="high" decoding="async"
+    alt="Ilustrasi buatan AI: hutan tropis dilihat dari udara, dengan sungai berbatu dan kabut tipis di atas tajuk pohon." data-i18n-alt="heroAlt">
 <a class="skip" href="#main" data-i18n="skip">Lewati ke konten</a>
 
 <nav class="nav" aria-label="Utama" data-i18n-aria="navLabel">
@@ -357,18 +349,12 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
 </nav>
 
 <header class="hero">
-  <img class="hero-photo" src="dashboard/img/forest-canopy-1280.webp"
-    srcset="dashboard/img/forest-canopy-768.webp 768w, dashboard/img/forest-canopy-1280.webp 1280w, dashboard/img/forest-canopy-1920.webp 1920w"
-    sizes="100vw" width="1920" height="898" fetchpriority="high" decoding="async"
-    alt="Ilustrasi buatan AI: hutan tropis dilihat dari udara, dengan sungai berbatu dan kabut tipis di atas tajuk pohon." data-i18n-alt="heroAlt">
-  <div class="hero-scrim"></div>
   <div class="mist" id="hero-mist" aria-hidden="true"><div class="mist-track"></div></div>
   <div class="wrap hero-inner">
     <p class="eyebrow caption-3" data-i18n="eyebrow">SDG 7 dan SDG 13</p>
     <h1 class="heading-1" data-i18n-html="h1"><span class="line">Energi terbarukan tinggi.</span> <span class="line">Akses memasak bersih rendah.</span></h1>
     <p class="hero-sub body-2" data-i18n="sub">Pada 2023, ada 24 negara yang lebih dari separuh energinya tercatat terbarukan. Di negara yang sama, kurang dari 20% penduduk memasak dengan bahan bakar bersih. Sebabnya, kayu bakar dan arang di tungku rumah ikut dihitung sebagai energi terbarukan.</p>
     <div class="hero-actions">
-      <a class="cta" href="dashboard/" data-dash-link><span data-i18n="cta">Buka peta 189 negara</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <p class="proof caption-3" data-i18n="proof">Data resmi UN SDG Indicators Database dan World Bank, tahun 2019 dan 2023, disertai proyeksi 2027.</p>
     </div>
     <button class="film-replay" type="button" hidden>
@@ -453,7 +439,7 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
   </section>
 
   <section class="closing" aria-labelledby="h-close">
-    <div class="wrap">
+    <div class="wrap panel">
       <div>
         <h2 class="heading-3" id="h-close" data-i18n="closeTitle">Cari negara Anda dan lihat di rezim mana ia berada.</h2>
         <p class="body-4" data-i18n="closeSub">Klik negara di peta untuk membandingkan enam indikatornya dengan median rezimnya dan median dunia. Anda juga bisa mengunduh tabel lengkap 189 negara.</p>
@@ -623,6 +609,6 @@ html[data-film="leaving"] #forest-film { opacity: 0; }
 })();
 </script>
 <script src="forest-intro.js"></script>
-<script type="module" src="dashboard/bot.js?v=6"></script>
+<script type="module" src="dashboard/bot.js?v=7"></script>
 </body>
 </html>

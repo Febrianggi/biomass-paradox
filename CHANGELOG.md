@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Show SDG icons and align dashboard tabs with the language switch](#2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
+- [2026-12-13: Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
+- [`5e12fe2` (2026-12-13): Show SDG icons and align dashboard tabs with the language switch](#5e12fe2-2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
 - [`b195e12` (2026-12-12): Keep the forest photo behind every view and move the tabs into the top bar](#b195e12-2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
 - [`b93f578` (2026-12-12): Show transition errors against the fixed regime map](#b93f578-2026-12-12-show-transition-errors-against-the-fixed-regime-map)
 - [`68b575b` · 2026-12-09 — Add 189 Wikimedia Commons landmark photos and credits for country spotlight](#68b575b-2026-12-09-add-189-wikimedia-commons-landmark-photos-and-credits-for-country-spotlight)
@@ -55,7 +56,35 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-13: Show SDG icons and align dashboard tabs with the language switch
+## 2026-12-13: Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs
+
+Both pages now show one whole forest photo fixed behind every section (no gradients; a light dim in dark mode, a thin white wash in light mode) with translucent neumorphic panels that blur only what is behind them, the top bar follows the theme, the landing page keeps its only dashboard link at the bottom, and the dashboard gains an **Overview** tab, a **Conclusion** tab, a tab sidebar and map panning.
+
+### What changed
+
+- **One photo, one wash (`dashboard/index.html`, `index.html`):** following a reference Febri shared, both pages fix one whole forest photo behind every section and lay one flat wash over it: `rgba(242, 245, 239, 0.7)` in light mode, `rgba(6, 14, 10, 0.55)` in dark mode. The hero scrim, the fade under the landing hero, the dashboard masthead band and the section veils are gone. Only panels blur the photo (`backdrop-filter`); sections are transparent.
+- **Neumorphic panels (`dashboard/index.html`, `index.html`):** cards, the control bar, regime cards, tables, KPI readouts and the landing panels are translucent sage (light) or moss (dark) with a thin light rim, raised with a soft light top-left and dark bottom-right shadow (lighter than before in light mode); fields, KPI readouts, the map stage and chosen options are pressed in. Form fields keep a thin rim and chosen pills, chips and legend buttons also get an ink rim and heavier text, so their state does not depend on the shadow. Text that sits straight on the washed photo uses a darker (light) or lighter (dark) secondary colour.
+- **Top bar follows the theme (`dashboard/index.html`, `index.html`):** the dashboard top bar and the landing navigation use the page material in both themes instead of the dark forest band; only the hero stays dark. The language pill and theme button are raised from it and the chosen language is pressed in. This also removes the white smudges on **ID / EN** in light mode, which came from light-theme shadow tokens resolving inside the old dark band.
+- **Tabs in the top bar or a sidebar (`dashboard/index.html`):** a script checks whether the seven tabs fit on the top bar's one row (the bar now uses the full width). If they do, they sit there; if not, `html.tabs-side` turns the same tablist into a floating glass rail on the right with a **Tab / Tabs** toggle; each tab shows an icon over a short label, and the chosen one is tinted leaf green with a rim. From 1024 px the sidebar docks beside the content and is open on load; below that it opens over the content, starts closed and closes after a pick or `Esc`. Opening lets the tabs pop up one by one (`tab-rise`, 70 ms apart, with a short raised moment) and closing plays it backwards; reduced motion skips both. Arrow keys work in both orientations. On phones the language pill, theme button and CSV move into the sidebar, so the sticky bar is one row. BiOT moves left of the docked sidebar.
+- **Map panning (`dashboard/index.html`):** **+**, **−** and **↺** buttons zoom the world map around its centre and return to the chosen extent. While zoomed in, dragging the map moves it (mouse, pen or one finger), the view stays inside the world box, and a drag never selects the country it ends on. Touch keeps scrolling the page until the map is zoomed.
+- **Landing page layout (`index.html`):** the canopy photo moved out of the hero into the fixed page photo, the hero text follows the theme, and the closing band became a translucent panel.
+- **Landing page link at the bottom (`index.html`):** the hero no longer has the **Buka peta 189 negara** button; the only link to the dashboard is the one in the closing section.
+- **Readable regime text (`dashboard/index.html`, `index.html`):** the light-mode R1 and R3 text tones darkened (`#9A4508`, `#036B4D`) to keep at least 4.5:1 on the sage surface.
+- **Overview and Conclusion tabs (`dashboard/index.html`):** **Ringkasan / Overview** opens first and covers the question, the six indicators, the analysis in four steps, the four regimes with their medians, and a guide with a button for every other tab. **Kesimpulan / Conclusion** comes last with five findings, the policy priority per regime (the same text as the regime cards) and four limits from the README. Every number in both tabs is computed from `dashboard_data.json` when the page renders.
+- **BiOT (`dashboard/bot.js`):** the greeting, chat panel, messages, chips and input use the same neumorphic material. The cache marker moved to `bot.js?v=7`.
+- **READMEs (`README.md`, `README.id.md`):** describe the bottom-only dashboard link, the surface style, the top bar and sidebar, map panning and the two new tabs.
+
+### Changed files (7)
+
+- `M` `CHANGELOG.id.md` — Added this entry and the hash of the previous commit.
+- `M` `CHANGELOG.md` — Added this entry and the hash of the previous commit.
+- `M` `README.id.md` — Updated the Indonesian reading guide and tab table.
+- `M` `README.md` — Updated the reading guide and tab table.
+- `M` `dashboard/bot.js` — Restyled the assistant with the neumorphic material.
+- `M` `dashboard/index.html` — Fixed photo and wash, translucent neumorphic panels, theme-following top bar, tab rail, map panning, Overview and Conclusion tabs.
+- `M` `index.html` — Fixed photo and wash without gradients, translucent neumorphic panels and navigation, dashboard button removed from the hero.
+
+## `5e12fe2` (2026-12-13): Show SDG icons and align dashboard tabs with the language switch
 
 The dashboard shows the SDG 7 and 13 icons next to the project name. The five tabs now fit beside the language switch from 1024 pixels up, leaving more room for the map and charts.
 

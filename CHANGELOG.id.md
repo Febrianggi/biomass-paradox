@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
+- [2026-12-13: Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
+- [`5e12fe2` (2026-12-13): Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#5e12fe2-2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
 - [`b195e12` (2026-12-12): Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#b195e12-2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
 - [`b93f578` (2026-12-12): Menampilkan galat perpindahan pada peta rezim tetap](#b93f578-2026-12-12-menampilkan-galat-perpindahan-pada-peta-rezim-tetap)
 - [`68b575b` · 2026-12-09 — Menambahkan 189 foto landmark Wikimedia Commons dan kredit untuk sorotan negara](#68b575b-2026-12-09-menambahkan-189-foto-landmark-wikimedia-commons-dan-kredit-untuk-sorotan-negara)
@@ -55,7 +56,35 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-13: Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa
+## 2026-12-13: Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan
+
+Kedua halaman kini menampilkan satu foto hutan utuh yang diam di belakang setiap bagian (tanpa gradasi; sedikit diredupkan di mode gelap, lapisan putih tipis di mode terang) dengan panel neumorfik tembus pandang yang hanya memburamkan bagian di belakangnya, bilah atas ikut berganti warna sesuai tema, satu-satunya tautan ke dashboard di halaman pembuka ada di bawah, dan dashboard mendapat tab **Ringkasan**, tab **Kesimpulan**, sidebar tab, serta fitur geser peta.
+
+### Ringkasan perubahan
+
+- **Satu foto, satu lapisan (`dashboard/index.html`, `index.html`):** mengikuti referensi yang dibagikan Febri, kedua halaman memasang satu foto hutan utuh yang diam di belakang setiap bagian dan satu lapisan rata di atasnya: `rgba(242, 245, 239, 0.7)` di mode terang, `rgba(6, 14, 10, 0.55)` di mode gelap. Scrim hero, gradasi di bawah hero halaman pembuka, pita masthead dashboard, dan selubung tiap bagian dihapus. Hanya panel yang memburamkan foto (`backdrop-filter`); bagian halaman tetap transparan.
+- **Panel neumorfik (`dashboard/index.html`, `index.html`):** kartu, bilah kontrol, kartu rezim, tabel, angka KPI, dan panel halaman pembuka berwarna sage (terang) atau lumut (gelap) yang tembus pandang dengan tepi terang tipis, timbul dengan bayangan lembut terang di kiri atas dan gelap di kanan bawah (lebih tipis dari sebelumnya di mode terang); isian, angka KPI, bidang peta, dan pilihan aktif tampak tertekan. Isian tetap punya garis tepi tipis, dan pil, chip, serta tombol legenda yang aktif juga diberi garis tinta dan huruf lebih tebal, sehingga statusnya tidak bergantung pada bayangan. Teks yang langsung berada di atas foto memakai warna sekunder yang lebih gelap (terang) atau lebih terang (gelap).
+- **Bilah atas mengikuti tema (`dashboard/index.html`, `index.html`):** bilah atas dashboard dan navigasi halaman pembuka memakai bahan halaman di kedua tema, tidak lagi pita hutan gelap; hanya hero yang tetap gelap. Kapsul bahasa dan tombol tema timbul dari bilah itu, dan bahasa yang dipilih tampak tertekan. Ini juga menghilangkan bercak putih di **ID / EN** pada mode terang, yang muncul karena token bayangan tema terang terbaca di dalam pita gelap lama.
+- **Tab di bilah atas atau sidebar (`dashboard/index.html`):** skrip memeriksa apakah ketujuh tab muat dalam satu baris bilah atas (bilah kini memakai lebar penuh). Jika muat, tab ada di sana; jika tidak, `html.tabs-side` mengubah daftar tab yang sama menjadi rel kaca melayang di kanan dengan tombol **Tab**; tiap tab berisi ikon di atas label singkat, dan tab aktif diberi warna hijau daun dengan garis tepi. Mulai 1024 px sidebar menempel di samping konten dan terbuka saat halaman dimuat; di bawah itu sidebar terbuka di atas konten, awalnya tertutup, dan menutup setelah tab dipilih atau `Esc` ditekan. Saat dibuka, tab muncul satu per satu dengan efek timbul sesaat (`tab-rise`, jeda 70 ms) dan saat ditutup animasinya berjalan terbalik; preferensi kurangi gerakan melewati keduanya. Tombol panah bekerja di kedua arah. Di ponsel, kapsul bahasa, tombol tema, dan CSV pindah ke dalam sidebar, sehingga bilah yang menempel hanya satu baris. BiOT bergeser ke kiri sidebar yang menempel.
+- **Geser peta (`dashboard/index.html`):** tombol **+**, **−**, dan **↺** memperbesar atau memperkecil peta dunia dari tengahnya dan mengembalikannya ke cakupan yang dipilih. Saat diperbesar, peta bisa diseret (mouse, pena, atau satu jari), tampilan tetap di dalam batas dunia, dan seretan tidak pernah memilih negara tempat seretan berakhir. Sentuhan tetap menggulir halaman sampai peta diperbesar.
+- **Tata letak halaman pembuka (`index.html`):** foto kanopi dipindah dari hero menjadi foto halaman yang diam, teks hero mengikuti tema, dan pita penutup menjadi panel tembus pandang.
+- **Tautan halaman pembuka di bawah (`index.html`):** hero tidak lagi punya tombol **Buka peta 189 negara**; satu-satunya tautan ke dashboard ada di bagian penutup.
+- **Teks rezim tetap terbaca (`dashboard/index.html`, `index.html`):** warna teks R1 dan R3 di mode terang digelapkan (`#9A4508`, `#036B4D`) agar kontrasnya tetap minimal 4,5:1 di permukaan sage.
+- **Tab Ringkasan dan Kesimpulan (`dashboard/index.html`):** **Ringkasan** terbuka pertama dan memuat pertanyaan, enam indikator, analisis dalam empat langkah, empat rezim beserta mediannya, dan panduan dengan tombol ke setiap tab lain. **Kesimpulan** ada di paling akhir dengan lima temuan, prioritas kebijakan per rezim (teks yang sama dengan kartu rezim), dan empat batas kesimpulan dari README. Semua angka di kedua tab dihitung dari `dashboard_data.json` saat halaman dirender.
+- **BiOT (`dashboard/bot.js`):** sapaan, panel obrolan, pesan, chip, dan kolom isian memakai bahan neumorfik yang sama. Penanda cache naik ke `bot.js?v=7`.
+- **README (`README.md`, `README.id.md`):** menjelaskan tautan dashboard yang hanya ada di bawah, gaya permukaan, bilah atas dan sidebar, geser peta, serta kedua tab baru.
+
+### Berkas berubah (7)
+
+- `M` `CHANGELOG.id.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Menambahkan entri ini dan hash commit sebelumnya.
+- `M` `README.id.md` — Memperbarui panduan membaca dan tabel tab.
+- `M` `README.md` — Memperbarui panduan membaca dan tabel tab dalam bahasa Inggris.
+- `M` `dashboard/bot.js` — Menata ulang asisten dengan bahan neumorfik.
+- `M` `dashboard/index.html` — Foto dan lapisan yang diam, panel neumorfik tembus pandang, bilah atas mengikuti tema, rel tab, geser peta, tab Ringkasan dan Kesimpulan.
+- `M` `index.html` — Foto dan lapisan tanpa gradasi, panel dan navigasi neumorfik tembus pandang, tombol dashboard dihapus dari hero.
+
+## `5e12fe2` (2026-12-13): Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa
 
 Dashboard kini menampilkan ikon SDG 7 dan 13 di samping nama proyek. Kelima tab sejajar dengan tombol bahasa mulai lebar 1024 piksel agar peta dan grafik mendapat lebih banyak ruang.
 

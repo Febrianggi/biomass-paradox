@@ -21,23 +21,36 @@ try {
 /*
   Direction: the Biomass Paradox identity from the landing page (forest base, mist, leaf green),
   carried into the header band and dark theme; the analytical surfaces stay quiet and dense.
+  Surface style: neumorphism, as Febri asked (2026-12-13). Below the hero, every surface is cut from one
+  soft sage material (light) or one moss material (dark): panels are raised by a light shadow on the top left
+  and a dark shadow on the bottom right, wells and pressed controls are sunk with the same pair inset.
+  Raised = something to read or press; sunk = a field to fill, a readout, or the option already chosen.
+  Form fields keep a thin rim and chosen options also change weight, so state never depends on shadow alone.
   Manrope carries headings, Inter the interface, JetBrains Mono every ISO3 code and measured number.
   Leaf green is the one interface accent and fills only the primary action (CSV download);
   it never appears inside charts or maps, so it cannot be read as regime R3.
   Colour inside the data stays semantic: the four regimes keep their palette in both themes.
-  Regime text uses darker "ink" tones in light mode, because #D97706 and #059669 fall below 4.5:1 on white.
+  Regime text uses darker "ink" tones in light mode, because #D97706 and #059669 fall below 4.5:1 on the sage surface.
   State language: hover = violet outline (map) or neutral tint; selected = solid ink outline or leaf tint;
   keyboard focus = 3px offset ring (map paths: dashed ink), so the three never look alike.
 */
 :root {
-  --bg-l: #F8F8F6;          --bg-d: #0B1711;
-  --veil-l: rgba(248, 248, 246, 0.88); --veil-d: rgba(11, 23, 17, 0.84);
-  --surface-l: #FFFFFF;     --surface-d: #12211A;
-  --surface2-l: #F0F0EB;    --surface2-d: #1A2D23;
-  --line-l: #E3E3DD;        --line-d: #2A3F33;
-  --line-strong-l: #8C8C85; --line-strong-d: #6F8A79;
-  --text-l: #22302A;        --text-d: #F3F0E4;
-  --muted-l: #5E5E59;       --muted-d: #B9C2B5;
+  --forest: #0B1711;
+  --bg-l: #E4E9E1;          --bg-d: #16251E;
+  /* one flat wash over the whole fixed photo (thin white in light, a light dim in dark), and translucent panels */
+  --veil-l: rgba(242, 245, 239, 0.7); --veil-d: rgba(6, 14, 10, 0.55);
+  --panel-l: rgba(236, 241, 233, 0.62); --panel-d: rgba(20, 34, 27, 0.6);
+  --rim-l: rgba(255, 255, 255, 0.6); --rim-d: rgba(255, 255, 255, 0.09);
+  --ink2-l: #26332B; --ink2-d: #DCE3D6;
+  --surface-l: #E4E9E1;     --surface-d: #16251E;
+  --surface2-l: #DAE0D6;    --surface2-d: #1C2E25;
+  --line-l: #CBD3C6;        --line-d: #2C4034;
+  --line-strong-l: #747D71; --line-strong-d: #6F8A79;
+  --text-l: #1F2B24;        --text-d: #F3F0E4;
+  --muted-l: #4C574F;       --muted-d: #B9C2B5;
+  /* neumorphic light and shade, one pair per theme */
+  --hi-l: rgba(255, 255, 255, 0.65); --hi-d: rgba(255, 255, 255, 0.05);
+  --lo-l: rgba(90, 106, 86, 0.24);   --lo-d: rgba(0, 0, 0, 0.42);
   --link-l: #3F6212;        --link-d: #A9D85A;
   --focus-l: #4D7C0F;       --focus-d: #A9D85A;
   --ink-soft-l: rgba(51, 51, 51, 0.07);
@@ -45,20 +58,25 @@ try {
   --sel-l: #EAF3D6;         --sel-d: #243A1E;
   --bar-shadow-l: 0 4px 12px rgba(0, 0, 0, 0.06);
   --bar-shadow-d: 0 6px 16px rgba(0, 0, 0, 0.28);
+  --raise: -6px -6px 16px var(--hi), 8px 8px 22px var(--lo);
+  --blur: blur(18px) saturate(140%);
+  --raise-sm: -3px -3px 7px var(--hi), 3px 3px 8px var(--lo);
+  --sink: inset 3px 3px 7px var(--lo), inset -3px -3px 7px var(--hi);
+  --sink-sm: inset 2px 2px 4px var(--lo), inset -2px -2px 4px var(--hi);
   --lime: #A9D85A; --lime-hover: #BCE477; --on-lime: #0B1711;
 
   --r1-l: #D97706; --r1-d: #F59E0B;
   --r2-l: #0284C7; --r2-d: #38BDF8;
   --r3-l: #059669; --r3-d: #10B981;
   --r4-l: #BE123C; --r4-d: #FB7185;
-  --r1t-l: #B45309; --r2t-l: #0369A1; --r3t-l: #047857; --r4t-l: #BE123C;
+  --r1t-l: #9A4508; --r2t-l: #0369A1; --r3t-l: #036B4D; --r4t-l: #BE123C;
   --map-na-l: #D2D2CA; --map-na-d: #2F4237;
-  --map-stroke-l: #FFFFFF; --map-stroke-d: #0B1711;
+  --map-stroke-l: #F4F7F2; --map-stroke-d: #16251E;
 
-  --bg: var(--bg-l); --veil: var(--veil-l); --surface: var(--surface-l); --surface-2: var(--surface2-l);
+  --bg: var(--bg-l); --veil: var(--veil-l); --panel: var(--panel-l); --rim: var(--rim-l); --ink2: var(--ink2-l); --surface: var(--surface-l); --surface-2: var(--surface2-l);
   --line: var(--line-l); --line-strong: var(--line-strong-l);
   --text: var(--text-l); --muted: var(--muted-l); --link: var(--link-l); --ink-soft: var(--ink-soft-l);
-  --focus: var(--focus-l); --sel: var(--sel-l); --bar-shadow: var(--bar-shadow-l);
+  --focus: var(--focus-l); --sel: var(--sel-l); --bar-shadow: var(--bar-shadow-l); --hi: var(--hi-l); --lo: var(--lo-l);
   --r1: var(--r1-l); --r2: var(--r2-l); --r3: var(--r3-l); --r4: var(--r4-l);
   --r1t: var(--r1t-l); --r2t: var(--r2t-l); --r3t: var(--r3t-l); --r4t: var(--r4t-l);
   --map-na: var(--map-na-l); --map-hover: #5B21B6; --map-stroke: var(--map-stroke-l);
@@ -68,7 +86,7 @@ try {
   --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s7: 48px;
-  --radius-card: 12px; --pill: 999px;
+  --radius-card: 18px; --pill: 999px;
 
   color-scheme: light dark;
   accent-color: var(--text);
@@ -76,10 +94,10 @@ try {
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: var(--bg-d); --veil: var(--veil-d); --surface: var(--surface-d); --surface-2: var(--surface2-d);
+    --bg: var(--bg-d); --veil: var(--veil-d); --panel: var(--panel-d); --rim: var(--rim-d); --ink2: var(--ink2-d); --surface: var(--surface-d); --surface-2: var(--surface2-d);
     --line: var(--line-d); --line-strong: var(--line-strong-d);
     --text: var(--text-d); --muted: var(--muted-d); --link: var(--link-d); --ink-soft: var(--ink-soft-d);
-    --focus: var(--focus-d); --sel: var(--sel-d); --bar-shadow: var(--bar-shadow-d);
+    --focus: var(--focus-d); --sel: var(--sel-d); --bar-shadow: var(--bar-shadow-d); --hi: var(--hi-d); --lo: var(--lo-d);
     --r1: var(--r1-d); --r2: var(--r2-d); --r3: var(--r3-d); --r4: var(--r4-d);
     --r1t: var(--r1-d); --r2t: var(--r2-d); --r3t: var(--r3-d); --r4t: var(--r4-d);
     --map-na: var(--map-na-d); --map-hover: #D8B4FE; --map-stroke: var(--map-stroke-d);
@@ -87,20 +105,20 @@ try {
 }
 :root:has(> head > meta[name="color-scheme"][content="dark"]) {
   color-scheme: dark;
-  --bg: var(--bg-d); --veil: var(--veil-d); --surface: var(--surface-d); --surface-2: var(--surface2-d);
+  --bg: var(--bg-d); --veil: var(--veil-d); --panel: var(--panel-d); --rim: var(--rim-d); --ink2: var(--ink2-d); --surface: var(--surface-d); --surface-2: var(--surface2-d);
   --line: var(--line-d); --line-strong: var(--line-strong-d);
   --text: var(--text-d); --muted: var(--muted-d); --link: var(--link-d); --ink-soft: var(--ink-soft-d);
-  --focus: var(--focus-d); --sel: var(--sel-d); --bar-shadow: var(--bar-shadow-d);
+  --focus: var(--focus-d); --sel: var(--sel-d); --bar-shadow: var(--bar-shadow-d); --hi: var(--hi-d); --lo: var(--lo-d);
   --r1: var(--r1-d); --r2: var(--r2-d); --r3: var(--r3-d); --r4: var(--r4-d);
   --r1t: var(--r1-d); --r2t: var(--r2-d); --r3t: var(--r3-d); --r4t: var(--r4-d);
   --map-na: var(--map-na-d); --map-hover: #D8B4FE; --map-stroke: var(--map-stroke-d);
 }
 :root:has(> head > meta[name="color-scheme"][content="light"]) {
   color-scheme: light;
-  --bg: var(--bg-l); --veil: var(--veil-l); --surface: var(--surface-l); --surface-2: var(--surface2-l);
+  --bg: var(--bg-l); --veil: var(--veil-l); --panel: var(--panel-l); --rim: var(--rim-l); --ink2: var(--ink2-l); --surface: var(--surface-l); --surface-2: var(--surface2-l);
   --line: var(--line-l); --line-strong: var(--line-strong-l);
   --text: var(--text-l); --muted: var(--muted-l); --link: var(--link-l); --ink-soft: var(--ink-soft-l);
-  --focus: var(--focus-l); --sel: var(--sel-l); --bar-shadow: var(--bar-shadow-l);
+  --focus: var(--focus-l); --sel: var(--sel-l); --bar-shadow: var(--bar-shadow-l); --hi: var(--hi-l); --lo: var(--lo-l);
   --r1: var(--r1-l); --r2: var(--r2-l); --r3: var(--r3-l); --r4: var(--r4-l);
   --r1t: var(--r1t-l); --r2t: var(--r2t-l); --r3t: var(--r3t-l); --r4t: var(--r4t-l);
   --map-na: var(--map-na-l); --map-hover: #5B21B6; --map-stroke: var(--map-stroke-l);
@@ -125,12 +143,12 @@ body {
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
-/* One forest photo stays fixed behind every tab, under a dark veil in the hero and a light or dark page veil below it,
-   so the page never shows a second copy of the photo. The fixed mist sits above both veils and below the content. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("img/forest-canopy-1280.webp") 50% 40% / cover no-repeat; }
-/* full-bleed veil without clipping the fixed tooltip or modal: the border image paints outside main's box */
-main { border-image: conic-gradient(var(--veil) 0 0) fill 0 // 0 100vw; }
-/* content layers above the mist (z-index 0); the veils on main and the hero stay below it */
+/* Febri's request (after a friend's dashboard): one whole forest photo fixed behind every tab, no gradients.
+   body::after lays one flat wash over it (thin white in light, a light dim in dark); only the panels on top blur it.
+   The fixed mist sits above the wash and below the content. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: url("img/forest-canopy-1280.webp") 50% 40% / cover no-repeat; }
+body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--veil); }
+/* content layers above the mist (z-index 0) */
 main > *, footer.site-foot, header.masthead .wrap { position: relative; z-index: 1; }
 @media (min-width: 1281px) { body::before { background-image: url("img/forest-canopy-1920.webp"); } }
 h1, h2, h3, p { margin: 0; }
@@ -150,22 +168,8 @@ code, .mono { font-family: var(--mono); font-size: 0.92em; }
 }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
-/* Header band: dark forest in both themes (the landing page identity): a dark veil over the fixed photo,
-   with the fixed mist drifting across it. The band re-scopes the tokens,
-   so every control inside it keeps its contrast without separate rules. */
-.utility-dock, header.masthead {
-  color-scheme: dark; color: var(--text);
-  --bg: var(--bg-d); --surface: var(--surface-d); --surface-2: var(--surface2-d);
-  --line: var(--line-d); --line-strong: var(--line-strong-d);
-  --text: var(--text-d); --muted: var(--muted-d); --link: var(--link-d); --ink-soft: var(--ink-soft-d); --focus: var(--focus-d);
-}
-/* not positioned, so its veil paints below the fixed mist; the first 28px blend the opaque dock into the veil */
-header.masthead {
-  --fade: 76px;
-  background: linear-gradient(180deg, var(--bg-d) 0, rgba(11, 23, 17, 0.78) 28px, rgba(11, 23, 17, 0.78) calc(100% - var(--fade)), var(--veil) 100%);
-  background: linear-gradient(in oklab 180deg, var(--bg-d) 0, rgba(11, 23, 17, 0.78) 28px, rgba(11, 23, 17, 0.78) calc(100% - var(--fade)), var(--veil) 100%);
-}
-@media (max-width: 640px) { header.masthead { --fade: 56px; } }
+/* The title sits straight on the washed photo and follows the theme, like the rest of the page. */
+header.masthead { color: var(--text); }
 /* The mist stays put while the page scrolls, fades toward the bottom of the screen and passes behind the cards.
    Speed and opacity match the landing page hero (54s, 0.55; 0.32 on phones). */
 .mist {
@@ -184,51 +188,33 @@ header.masthead {
 .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; color: var(--text); text-decoration: none; font: 700 17px/1 var(--display); letter-spacing: -0.01em; }
 .brand-logo { width: 28px; height: 28px; flex: none; display: block; }
 .brand-group, .top-actions { display: flex; align-items: center; gap: var(--s2); flex: none; }
+.top-actions { order: 1; margin-inline-start: auto; }
 .sdg-logos { display: flex; gap: var(--s1); }
 .topbar { display: flex; align-items: center; gap: var(--s3); padding: 6px 0; }
-/* Match ind-flood-vuln frosted control pill + animated moon/sun toggle */
+/* The top bar follows the theme, so the pill is cut from the same sage or moss material as the page. */
 .control-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 4px 5px;
-  border-radius: var(--pill);
-  background: rgba(235, 236, 233, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 4px 16px rgba(6, 14, 24, 0.28);
-  transition: background-color 280ms ease, border-color 280ms ease;
-}
-[data-theme="dark"] .control-pill {
-  background: rgba(18, 33, 26, 0.92);
-  border-color: rgba(243, 240, 228, 0.22);
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px;
+  border-radius: var(--pill); background: var(--surface); box-shadow: var(--raise-sm);
 }
 .control-pill .seg {
-  display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: var(--pill); background: transparent;
+  display: inline-flex; padding: 0; gap: 2px; border: 0; border-radius: var(--pill); background: transparent; box-shadow: none;
 }
 .control-pill .seg button {
   font: 700 13px/1 var(--mono); min-height: 44px; min-width: 44px; padding: 0 13px; border: 0; border-radius: var(--pill);
-  background: transparent; color: #36414C; cursor: var(--cur-pointer); touch-action: manipulation;
-  transition: background-color 220ms ease, color 220ms ease;
+  background: transparent; color: var(--muted); cursor: var(--cur-pointer); touch-action: manipulation;
+  transition: box-shadow 220ms ease, color 220ms ease;
 }
-.control-pill .seg button:hover { background: rgba(11, 23, 17, 0.08); color: #0B1711; }
-.control-pill .seg button[aria-pressed="true"] { background: #0B1711; color: #F3F0E4; font-weight: 800; box-shadow: none; }
-[data-theme="dark"] .control-pill .seg button { color: #C3C9BC; }
-[data-theme="dark"] .control-pill .seg button:hover { background: rgba(243, 240, 228, 0.1); color: #F3F0E4; }
-[data-theme="dark"] .control-pill .seg button[aria-pressed="true"] { background: #F3F0E4; color: #0B1711; }
+.control-pill .seg button:hover { color: var(--text); }
+.control-pill .seg button[aria-pressed="true"] { color: var(--link); font-weight: 800; box-shadow: var(--sink-sm); }
 .theme-btn {
   position: relative; width: 44px; height: 44px; padding: 0;
-  border-radius: 50%;
-  border: 1px solid rgba(11, 23, 17, 0.16);
-  background: rgba(11, 23, 17, 0.055);
-  color: #15231B;
+  border-radius: 50%; border: 0; background: var(--surface); color: var(--text);
+  box-shadow: var(--raise-sm);
   display: inline-flex; align-items: center; justify-content: center; cursor: var(--cur-pointer); touch-action: manipulation;
-  transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: box-shadow 240ms ease, transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
-.theme-btn:hover { background: rgba(11, 23, 17, 0.11); transform: scale(1.06); }
-.theme-btn:active { transform: scale(0.94); }
-[data-theme="dark"] .theme-btn {
-  border-color: rgba(243, 240, 228, 0.24);
-  background: rgba(243, 240, 228, 0.08);
-  color: #F3F0E4;
-}
-[data-theme="dark"] .theme-btn:hover { background: rgba(243, 240, 228, 0.15); }
+.theme-btn:hover { transform: scale(1.06); }
+.theme-btn:active { transform: scale(0.94); box-shadow: var(--sink-sm); }
 .theme-btn::after {
   content: ""; position: absolute; inset: -3px; border-radius: 50%;
   border: 2px solid currentColor; opacity: 0; pointer-events: none;
@@ -251,19 +237,21 @@ header.masthead {
 
 .btn, select, input[type="search"] {
   font: inherit; font-size: 13.5px; min-height: 44px; max-width: 100%;
-  border-radius: var(--pill); border: 1px solid var(--line-strong);
+  border-radius: var(--pill); border: 1px solid transparent;
   background: var(--surface); color: var(--text);
-  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  transition: box-shadow 160ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
 }
+/* Fields are sunk into the surface and keep a thin rim (3:1) so they read as fields without the shadow. */
+select, input[type="search"] { border-color: var(--line-strong); box-shadow: var(--sink-sm); }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-  padding: 0 var(--s4); font-weight: 500; cursor: var(--cur-pointer); text-decoration: none;
-  touch-action: manipulation;
+  padding: 0 var(--s4); font-weight: 600; cursor: var(--cur-pointer); text-decoration: none;
+  touch-action: manipulation; box-shadow: var(--raise-sm);
 }
-.btn:hover { background: var(--surface-2); border-color: var(--text); }
-.btn:active { background: var(--ink-soft); }
+.btn:hover { box-shadow: var(--raise); }
+.btn:active { box-shadow: var(--sink-sm); }
 /* The one filled chromatic control: leaf green with forest ink in both themes (about 11:1). */
-.btn.primary { background: var(--lime); border-color: var(--lime); color: var(--on-lime); font-weight: 700; border-radius: 12px; }
+.btn.primary { background: var(--lime); border-color: var(--lime); color: var(--on-lime); font-weight: 700; border-radius: 12px; box-shadow: var(--raise-sm); }
 #download-csv-btn { white-space: nowrap; }
 .csv-short { display: none; }
 @media (max-width: 1359px) {
@@ -275,47 +263,49 @@ header.masthead {
   #download-csv-btn { padding-inline: var(--s3); }
 }
 .btn.primary:hover { background: var(--lime-hover); border-color: var(--lime-hover); }
-.btn.primary:active { box-shadow: inset 0 0 0 1px var(--on-lime); }
+.btn.primary:active { box-shadow: inset 2px 2px 5px rgba(11, 23, 17, 0.45), inset -2px -2px 4px rgba(255, 255, 255, 0.35); }
 .btn-icon { width: 16px; height: 16px; flex: none; }
 .btn.small-btn { min-height: 36px; padding: 0 12px; font-size: 12.5px; }
 select { padding: 0 36px 0 var(--s4); cursor: var(--cur-pointer); }
 select:hover, input[type="search"]:hover { border-color: var(--text); }
+select option { background: var(--surface); color: var(--text); }
 input[type="search"] { padding: 0 var(--s4); min-width: 220px; }
 input[aria-invalid="true"] { border-color: var(--r4t); }
 
+/* A sunk track; the chosen option rises out of it. */
 .seg {
-  display: inline-flex; background: var(--surface-2); border: 1px solid var(--line);
-  border-radius: var(--pill); padding: 2px; gap: 2px; flex-wrap: wrap;
+  display: inline-flex; background: var(--surface); border: 0;
+  border-radius: var(--pill); padding: 4px; gap: 4px; flex-wrap: wrap; box-shadow: var(--sink);
 }
 .seg button {
   font: inherit; font-size: 13px; font-weight: 500; min-height: 40px; min-width: 44px;
   padding: 0 14px; border: 0; border-radius: var(--pill); background: transparent; color: var(--muted); cursor: var(--cur-pointer);
-  touch-action: manipulation;
+  touch-action: manipulation; transition: box-shadow 160ms ease-out, color 160ms ease-out;
 }
-.seg button:hover { color: var(--text); background: var(--ink-soft); }
+.seg button:hover { color: var(--text); }
 .seg button[aria-pressed="true"] {
-  background: var(--surface); color: var(--text); font-weight: 600;
-  box-shadow: 0 0 0 1px var(--text);
+  background: var(--surface); color: var(--text); font-weight: 700;
+  box-shadow: var(--raise-sm);
 }
 
 /* Regime pills */
 .pills { display: flex; flex-wrap: wrap; gap: 6px; }
 .pill {
   font: 500 13px/1 var(--sans); min-height: 40px; min-width: 44px; padding: 0 12px;
-  border-radius: var(--pill); border: 1px solid var(--line-strong); background: var(--surface);
+  border-radius: var(--pill); border: 1px solid transparent; background: var(--surface);
   color: var(--text); cursor: var(--cur-pointer); display: inline-flex; align-items: center; gap: 7px;
-  touch-action: manipulation; transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  touch-action: manipulation; box-shadow: var(--raise-sm); transition: box-shadow 160ms ease-out, border-color 160ms ease-out;
 }
-.pill:hover { border-color: var(--text); background: var(--surface-2); }
+.pill:hover { box-shadow: var(--raise); }
 .pill .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
-.pill[aria-pressed="true"] .dot { box-shadow: 0 0 0 1.5px var(--surface); }
-.pill[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 600; }
+/* Pressed in, with an ink rim and heavier text, so the chosen pill reads without the shadow too. */
+.pill[aria-pressed="true"] { border-color: var(--text); font-weight: 700; box-shadow: var(--sink-sm); }
 
 /* Hero: title and thesis sit above the bottom fade, so text stays on dark forest while the photo melts into the page */
 .hero { padding: var(--s3) 0 84px; }
 @media (max-width: 640px) { .hero { padding: var(--s3) 0 64px; } }
-.thesis { margin-top: var(--s2); color: var(--muted); max-width: 86ch; font-size: 14.5px; }
-.audience { margin-top: 6px; color: var(--muted); max-width: 86ch; font-size: 13px; }
+.thesis { margin-top: var(--s2); color: var(--ink2); max-width: 86ch; font-size: 14.5px; }
+.audience { margin-top: 6px; color: var(--ink2); max-width: 86ch; font-size: 13px; }
 
 /* Key figures: a warm band below the map (the reference's stats row, flat instead of a photo overlay) */
 .kpi-strip {
@@ -325,7 +315,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 @media (max-width: 900px) { .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .kpi {
   position: relative; padding: var(--s3) var(--s3) var(--s3) var(--s4); display: flex; align-items: center; gap: 6px 10px;
-  background: var(--surface-2); border-radius: var(--radius-card);
+  background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--sink);
 }
 @media (max-width: 900px) { .kpi { flex-wrap: wrap; align-items: baseline; } }
 .kpi-val { font: 600 21px/1.2 var(--mono); font-variant-numeric: tabular-nums; flex: none; }
@@ -336,7 +326,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .tip { position: relative; display: inline-flex; flex: none; }
 .tip-btn {
   width: 28px; height: 28px; min-width: 28px; border-radius: 50%;
-  border: 1px solid var(--line-strong); background: transparent; color: var(--muted);
+  border: 0; background: var(--surface); color: var(--muted); box-shadow: var(--raise-sm);
   font: 600 12px/1 var(--display); font-style: italic; cursor: help; padding: 0;
   position: relative;
 }
@@ -352,39 +342,98 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 }
 .tip.is-open .tip-body { display: block; }
 
-@media (min-width: 1024px) { .top-actions { order: 1; } }
-.utility-dock > .wrap { max-width: 1380px; }
+/* the top bar uses the full width, so on wide screens all seven tabs fit beside the brand and the actions */
+.utility-dock > .wrap { max-width: none; }
 @media (max-width: 1239px) {
   .utility-dock > .wrap { padding-inline: var(--s3); }
 }
-/* Keep all five tabs beside ID/EN on laptops. Use the full width for tabs on smaller screens. */
+/* Tabs sit in the top bar when all seven fit on its one row. When they do not (a script measures this),
+   html gets .tabs-side and the same tablist becomes a sidebar on the right with an open/close toggle:
+   docked beside the content from 1024 px (open by default), a drawer over the content below that (closed by default). */
+.side-nav { display: contents; }
+.side-extras { display: none; }
 .tablist {
-  display: flex; min-width: 0; margin-inline-start: auto; overflow-x: auto;
-  scroll-snap-type: inline proximity; scrollbar-width: none; --tab-pad: var(--s2);
+  display: flex; flex: 1 1 0; min-width: 0; justify-content: center; overflow: hidden; --tab-pad: var(--s2);
 }
-.tablist::-webkit-scrollbar { display: none; }
 [role="tab"] {
-  flex: none; scroll-snap-align: start; position: relative; min-height: 48px; padding: 0 var(--tab-pad);
+  flex: none; position: relative; z-index: 0; min-height: 52px; padding: 0 calc(var(--tab-pad) + 4px);
   border: 0; background: transparent; color: var(--muted); font: 500 14px/1 var(--sans);
   cursor: var(--cur-pointer); white-space: nowrap;
 }
-@media (min-width: 1024px) and (max-width: 1239px) {
-  .tablist { --tab-pad: 6px; }
-  [role="tab"] { font-size: 13px; }
+[role="tab"]:hover { color: var(--text); }
+/* The chosen tab is pressed into the top bar; the green line under the text marks it without the shadow. */
+[role="tab"][aria-selected="true"] { color: var(--text); font-weight: 700; }
+[role="tab"][aria-selected="true"]::before {
+  content: ""; position: absolute; inset: 6px 0; z-index: -1; border-radius: 12px; background: var(--surface); box-shadow: var(--sink);
 }
-@media (min-width: 1024px) and (max-width: 1119px) {
-  .topbar { gap: var(--s2); }
-  .brand span { max-width: 4.25em; line-height: 1.1; }
+[role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto calc(var(--tab-pad) + 4px) 12px; border-block-end: 2px solid var(--link); border-radius: 2px; }
+[role="tab"]:focus-visible { outline-offset: -3px; }
+.tab-toggle { display: none; }
+.tab-toggle svg { width: 18px; height: 18px; flex: none; }
+.tab-toggle[aria-expanded="true"] { box-shadow: var(--sink-sm); }
+
+/* Sidebar (Febri's reference): a floating glass rail on the right; each tab is an icon over a short label,
+   the chosen one is tinted leaf green with a rim and pressed in. */
+.tab-icon, .tab-short { display: none; }
+.tabs-side { --side-w: 124px; --rail-w: 100px; }
+.tabs-side .tab-toggle { display: inline-flex; }
+.tabs-side .side-nav {
+  display: flex; flex-direction: column; gap: var(--s3); position: fixed; z-index: 29; right: 12px;
+  top: calc(var(--nav-height, 64px) + 12px); width: var(--rail-w); max-height: calc(100dvh - var(--nav-height, 64px) - 24px);
+  padding: 8px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--rim); box-shadow: 0 14px 32px -12px var(--lo);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+  transition: transform 260ms var(--ease), opacity 260ms var(--ease), visibility 0s linear 0s;
+}
+.tabs-side .tablist { flex: none; flex-direction: column; justify-content: flex-start; gap: 4px; overflow: visible; }
+.tabs-side [role="tab"] {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  min-height: 68px; padding: 10px 4px; border: 1px solid transparent; border-radius: 16px; background: transparent;
+  color: var(--muted); font: 600 12px/1.2 var(--sans); white-space: normal; text-align: center;
+  transition: background-color 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out;
+}
+.tabs-side .tab-icon { display: block; width: 22px; height: 22px; flex: none; }
+.tabs-side .tab-short { display: block; }
+.tabs-side .tab-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.tabs-side [role="tab"]:hover { color: var(--text); background: var(--ink-soft); }
+.tabs-side [role="tab"][aria-selected="true"] {
+  color: var(--link); font-weight: 700; box-shadow: var(--sink-sm);
+  background: color-mix(in srgb, var(--lime) 22%, transparent); border-color: color-mix(in srgb, var(--link) 60%, transparent);
+}
+.tabs-side [role="tab"][aria-selected="true"]::before, .tabs-side [role="tab"][aria-selected="true"]::after { display: none; }
+.tabs-side:not(.tabs-open) .side-nav { transform: translateX(10px) scale(0.96); transform-origin: top right; opacity: 0; visibility: hidden; transition: transform 260ms var(--ease), opacity 260ms var(--ease), visibility 0s linear 260ms; }
+/* docked: the page makes room for the open sidebar; the top bar keeps the full width */
+@media (min-width: 1024px) {
+  .tabs-side.tabs-open body { padding-right: var(--side-w); }
+  .tabs-side.tabs-open .utility-dock { margin-right: calc(-1 * var(--side-w)); }
 }
 @media (max-width: 1023px) {
-  .topbar { flex-wrap: wrap; justify-content: space-between; row-gap: 0; }
-  .tablist { flex-basis: 100%; margin: 0; }
+  /* over the content the rail needs a denser fill, or the text behind it shows through the labels */
+  .tabs-side .side-nav { box-shadow: 0 16px 40px -8px var(--lo); background: var(--surface); }
+  /* the open drawer sits above BiOT (z-index 45-46), which would otherwise cover its last tabs */
+  .tabs-side.tabs-open .utility-dock { z-index: 47; }
 }
-[role="tab"]:hover { color: var(--text); }
-[role="tab"]:hover::after { content: ""; position: absolute; inset: auto var(--tab-pad) 0; border-block-end: 3px solid var(--line); }
-[role="tab"][aria-selected="true"] { color: var(--text); font-weight: 600; }
-[role="tab"][aria-selected="true"]::after { content: ""; position: absolute; inset: auto var(--tab-pad) 0; border-block-end: 3px solid var(--text); border-radius: 3px 3px 0 0; }
-[role="tab"]:focus-visible { outline-offset: -3px; }
+/* very narrow phones: the toggle keeps its name for screen readers but shows only the icon */
+@media (max-width: 400px) {
+  .tab-toggle span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .brand { font-size: 15px; gap: 8px; }
+}
+/* BiOT moves left of the docked sidebar instead of sitting on top of it */
+@media (min-width: 1024px) {
+  .tabs-side.tabs-open .bp-bot-launch, .tabs-side.tabs-open .bp-nudge, .tabs-side.tabs-open .bp-bot { right: calc(var(--side-w) + 16px); }
+}
+/* The opening: each tab pops up out of the rail one after another (a short raised moment), closing plays it backwards. */
+@keyframes tab-rise {
+  0% { opacity: 0; transform: translateX(14px) scale(0.8); box-shadow: 0 0 0 transparent, 0 0 0 transparent; }
+  60% { opacity: 1; transform: scale(1.06); box-shadow: var(--raise-sm); }
+  100% { opacity: 1; transform: none; }
+}
+.tabs-side .side-nav.is-opening [role="tab"] { animation: tab-rise 420ms var(--ease) backwards; animation-delay: calc(var(--i) * 70ms + 120ms); }
+.tabs-side .side-nav.is-closing [role="tab"] { animation: tab-rise 300ms var(--ease) reverse both; animation-delay: calc((var(--n) - 1 - var(--i)) * 50ms); }
+@media (prefers-reduced-motion: reduce) {
+  .tabs-side .side-nav, .tabs-side:not(.tabs-open) .side-nav { transition: none; }
+  .tabs-side .side-nav.is-opening [role="tab"], .tabs-side .side-nav.is-closing [role="tab"] { animation: none; }
+}
 
 [role="tabpanel"] { min-width: 0; }
 [role="tabpanel"][hidden] { pointer-events: none; }
@@ -392,12 +441,12 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 
 .state-box {
   margin: var(--s5) 0; padding: var(--s5); background: var(--surface);
-  border: 1px solid var(--line); border-radius: var(--radius-card); text-align: center;
+  border: 1px solid transparent; border-radius: var(--radius-card); text-align: center; box-shadow: var(--raise);
 }
 .state-box.error { border-color: var(--r4t); }
 
 .card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
+  background: var(--surface); border: 0; border-radius: var(--radius-card); box-shadow: var(--raise);
   padding: var(--s4) var(--s5); min-width: 0; max-width: 100%;
 }
 @media (max-width: 640px) { .card { padding: var(--s4); } }
@@ -412,9 +461,9 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 /* Control bar */
 .control-bar {
   display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s3) var(--s4);
-  padding: var(--s3) var(--s4); margin-bottom: var(--s3);
-  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-card);
-  box-shadow: var(--bar-shadow);
+  padding: var(--s3) var(--s4); margin-bottom: var(--s4);
+  background: var(--surface); border: 0; border-radius: var(--radius-card);
+  box-shadow: var(--raise);
 }
 
 /* Atlas */
@@ -422,15 +471,14 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .atlas-grid > .card, .two-col > .card { display: flex; flex-direction: column; height: 100%; }
 @media (max-width: 1020px) { .atlas-grid { grid-template-columns: 1fr; } }
 #panel-atlas { overflow-anchor: none; }
-.map-stage { background: var(--bg); border-radius: 10px; padding: var(--s2); flex: 1; display: flex; align-items: center; position: relative; }
+.map-stage { background: var(--surface); border-radius: 14px; padding: var(--s2); flex: 1; display: flex; align-items: center; position: relative; box-shadow: var(--sink); }
 
 /* Country spotlight: landmark card docked over the left of the map while the map zooms to the country */
 .spot-overlay {
   position: absolute; top: 10px; left: 10px; bottom: 10px; z-index: 6;
   width: min(300px, 44%); display: flex; flex-direction: column;
-  background: color-mix(in srgb, var(--surface) 94%, transparent); color: var(--text);
-  border: 1px solid var(--line-strong); border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(9, 19, 13, 0.22); backdrop-filter: blur(12px); overflow: hidden;
+  background: var(--surface); color: var(--text);
+  border: 0; border-radius: 14px; box-shadow: var(--raise); overflow: hidden;
 }
 .spot-overlay[hidden] { display: none; }
 .spot-overlay.is-open { animation: spot-in 280ms var(--ease) both; }
@@ -465,12 +513,27 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 .spot-credit a { color: var(--link); }
 @media (max-width: 760px) {
   .map-stage { flex-direction: column; align-items: stretch; gap: var(--s2); }
-  .spot-overlay { position: static; width: auto; }
+  .map-zoom { position: static; flex-direction: row; justify-content: flex-end; order: 1; }
+  .map-stage .spot-overlay { order: 2; }
+  .spot-overlay { position: static; width: auto; box-shadow: var(--raise-sm); }
   .spot-body { overflow: visible; }
   .spot-photo { aspect-ratio: 16 / 7; }
 }
 @media (prefers-reduced-motion: reduce) { .spot-overlay.is-open, .spot-overlay.is-closing { animation: none; } }
 .map-stage svg { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; max-height: 440px; }
+/* Panning: a grab cursor while zoomed in; touch scrolls the page until the map is zoomed */
+#world-svg.is-zoomed { cursor: grab; touch-action: none; }
+#world-svg.is-zoomed .country-path { cursor: grab; }
+#world-svg.is-dragging, #world-svg.is-dragging .country-path { cursor: grabbing; }
+.map-zoom { position: absolute; top: 12px; right: 12px; z-index: 7; display: flex; flex-direction: column; gap: 8px; }
+.map-zoom button {
+  width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--surface); color: var(--text);
+  font: 600 20px/1 var(--sans); cursor: var(--cur-pointer); box-shadow: var(--raise-sm);
+  display: inline-flex; align-items: center; justify-content: center; transition: box-shadow 160ms ease-out;
+}
+.map-zoom button:hover { box-shadow: var(--raise); }
+.map-zoom button:active { box-shadow: var(--sink-sm); }
+.map-zoom button:disabled { color: var(--muted); box-shadow: var(--sink-sm); cursor: default; }
 .country-path {
   fill-rule: evenodd; /* holes (e.g. Lesotho inside South Africa) stay unfilled and unclickable */
   stroke: var(--map-stroke); stroke-width: 0.55px; vector-effect: non-scaling-stroke;
@@ -523,18 +586,64 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 @media (max-width: 1050px) { .regime-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 580px) { .regime-cards { grid-template-columns: 1fr; } }
 .regime-card {
-  background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--line);
-  border-radius: var(--radius-card); padding: var(--s3) var(--s4); display: flex; flex-direction: column; gap: var(--s2);
-  min-height: 320px;
+  --cap: var(--line); background: var(--surface); border: 0;
+  border-radius: var(--radius-card); padding: calc(var(--s3) + 4px) var(--s4) var(--s3); display: flex; flex-direction: column; gap: var(--s2);
+  min-height: 320px; box-shadow: inset 0 5px 0 var(--cap), var(--raise);
 }
-.regime-card[data-r="1"] { border-top-color: var(--r1); }
-.regime-card[data-r="2"] { border-top-color: var(--r2); }
-.regime-card[data-r="3"] { border-top-color: var(--r3); }
-.regime-card[data-r="4"] { border-top-color: var(--r4); }
+.regime-card[data-r="1"] { --cap: var(--r1); }
+.regime-card[data-r="2"] { --cap: var(--r2); }
+.regime-card[data-r="3"] { --cap: var(--r3); }
+.regime-card[data-r="4"] { --cap: var(--r4); }
 .regime-card h3 { font: 600 17px/1.25 var(--display); }
 .regime-dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 8px; font-size: 12.5px; padding-top: var(--s2); border-top: 1px solid var(--line); margin: 0; }
 .regime-dl dt { color: var(--muted); }
 .regime-dl dd { margin: 0; text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+/* Overview and Conclusion: one raised lead panel, then raised cards; regime rows and steps are sunk readouts. */
+.ov-lead { padding: var(--s5) clamp(var(--s4), 3vw, 40px); }
+.ov-lead h2 { font: 700 clamp(22px, 2.6vw, 32px)/1.15 var(--display); letter-spacing: -0.02em; max-width: 30ch; text-wrap: balance; }
+.ov-lead p { margin-top: var(--s3); max-width: 75ch; font-size: 15.5px; line-height: 1.65; }
+.ov-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); align-items: stretch; }
+@media (max-width: 900px) { .ov-grid { grid-template-columns: minmax(0, 1fr); } }
+.ov-block { margin-top: var(--s5); }
+.ov-grid h3, .ov-block h3, .cc-findings h3 { font: 600 17px/1.3 var(--display); margin-bottom: var(--s2); }
+.ov-ind { margin: 0 0 var(--s3); display: grid; gap: 6px; }
+.ov-ind div { display: grid; grid-template-columns: 6.5em minmax(0, 1fr); gap: var(--s3); align-items: baseline; font-size: 13.5px; }
+.ov-ind dt { font-weight: 600; color: var(--muted); }
+.ov-ind dd { margin: 0; }
+.ov-steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--s3); font-size: 13.5px; line-height: 1.55; }
+.ov-steps li { counter-increment: step; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: var(--s3); align-items: start; }
+.ov-steps li::before {
+  content: counter(step); width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center;
+  font: 600 13px/1 var(--mono); background: var(--surface); box-shadow: var(--sink-sm);
+}
+.ov-regimes { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: var(--s3); }
+.ov-regimes li {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--s3); padding: var(--s3) var(--s4);
+  border-radius: 14px; background: var(--surface); box-shadow: var(--sink-sm); border-left: 4px solid var(--line);
+}
+.ov-regimes li[data-r="1"] { border-left-color: var(--r1); }
+.ov-regimes li[data-r="2"] { border-left-color: var(--r2); }
+.ov-regimes li[data-r="3"] { border-left-color: var(--r3); }
+.ov-regimes li[data-r="4"] { border-left-color: var(--r4); }
+.ov-reg-vals { flex-basis: 100%; color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.ov-guide { list-style: none; margin: var(--s3) 0 0; padding: 0; display: grid; gap: 2px; }
+.ov-guide li {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); flex-wrap: wrap;
+  padding: var(--s3) 0; border-bottom: 1px solid var(--line); font-size: 13.5px;
+}
+.ov-guide li:last-child { border-bottom: 0; }
+.ov-guide span { flex: 1 1 32ch; max-width: 75ch; }
+.ov-guide .btn { flex: none; }
+.cc-findings { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s4); margin-top: var(--s5); }
+/* the paradox and its stability lead in two wide cards; movement, projection and Indonesia follow in three */
+.cc-findings > * { grid-column: span 2; }
+.cc-findings > :nth-child(-n+2) { grid-column: span 3; }
+@media (max-width: 1020px) { .cc-findings > *, .cc-findings > :nth-child(-n+2) { grid-column: span 3; } .cc-findings > :last-child { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .cc-findings { grid-template-columns: minmax(0, 1fr); } .cc-findings > *, .cc-findings > :nth-child(-n+2), .cc-findings > :last-child { grid-column: auto; } }
+.cc-findings p { font-size: 13.5px; line-height: 1.6; }
+.cc-limits { margin: var(--s2) 0 0; padding-left: 18px; display: grid; gap: var(--s2); font-size: 13.5px; line-height: 1.55; }
+.cc-next { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); }
 
 .two-col { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s4); align-items: stretch; }
 .two-col > * { min-width: 0; }
@@ -547,28 +656,28 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
 
 /* Story callout */
 .callout {
-  border-left: 3px solid var(--text); background: var(--surface-2); border-radius: 0 10px 10px 0;
+  border-left: 3px solid var(--text); background: var(--surface); border-radius: 4px 14px 14px 4px; box-shadow: var(--sink-sm);
   padding: var(--s3) var(--s4); margin-bottom: var(--s3); font-size: 13.5px;
 }
 .callout[hidden] { display: none; }
 .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s2); }
 .chip {
   font: 500 12px/1 var(--mono); min-height: 32px; padding: 0 11px; border-radius: var(--pill);
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: var(--cur-pointer);
-  position: relative; touch-action: manipulation;
+  border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: var(--cur-pointer);
+  position: relative; touch-action: manipulation; box-shadow: var(--raise-sm); transition: box-shadow 160ms ease-out;
 }
-.chip:hover { border-color: var(--text); background: var(--surface-2); }
+.chip:hover { box-shadow: var(--raise); }
 .chip::after { content: ""; position: absolute; inset: -6px -2px; }
-.chip[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); }
+.chip[aria-pressed="true"] { border-color: var(--text); font-weight: 700; box-shadow: var(--sink-sm); }
 .selected-line { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin-top: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); font-size: 13px; }
 
 /* Details accordions */
-details.acc { border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface); margin-top: var(--s3); }
+details.acc { border: 0; border-radius: var(--radius-card); background: var(--surface); margin-top: var(--s3); box-shadow: var(--raise-sm); }
 details.acc > summary {
   cursor: var(--cur-pointer); min-height: 44px; display: flex; align-items: center; gap: 8px;
   padding: 0 var(--s4); font-weight: 600; font-size: 14px; list-style: none; border-radius: var(--radius-card);
 }
-details.acc > summary:hover { background: var(--surface-2); }
+details.acc > summary:hover { background: var(--ink-soft); }
 details.acc[open] > summary { border-radius: var(--radius-card) var(--radius-card) 0 0; }
 details.acc > summary::-webkit-details-marker { display: none; }
 details.acc > summary::before { content: "+"; font: 600 16px/1 var(--mono); width: 14px; color: var(--muted); }
@@ -584,7 +693,7 @@ details.acc > .acc-body { padding: 0 var(--s4) var(--s4); font-size: 13.5px; }
 @media (max-width: 1020px) { .quad-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .quad-grid { grid-template-columns: minmax(0, 1fr); } }
 .quad-cell {
-  border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2);
+  border: 0; border-radius: 14px; background: var(--surface); box-shadow: var(--sink-sm);
   padding: var(--s3); font-size: 13px; line-height: 1.5;
 }
 .quad-cell strong.q-head { display: block; font-size: 13px; margin-bottom: 4px; color: var(--text); }
@@ -617,26 +726,22 @@ details.acc > .acc-body { padding: 0 var(--s4) var(--s4); font-size: 13.5px; }
 .mig-grid { display: grid; grid-template-columns: auto repeat(4, minmax(46px, 1fr)); gap: 6px; overflow-x: auto; }
 .mig-hdr { font: 600 12px/1.2 var(--mono); color: var(--muted); display: flex; align-items: center; justify-content: center; padding: 6px; text-align: center; }
 .mig-cell {
-  min-height: 56px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2);
+  min-height: 56px; border: 1px solid transparent; border-radius: 12px; background: var(--surface);
   color: var(--text); font: inherit; cursor: var(--cur-pointer); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; padding: 4px; position: relative;
+  align-items: center; justify-content: center; padding: 4px; position: relative; box-shadow: var(--raise-sm);
 }
 .mig-cell strong { font: 600 18px/1.1 var(--mono); }
 .mig-cell span { font: 400 11px/1.2 var(--mono); color: var(--muted); }
-.mig-cell.is-zero { background: transparent; color: var(--muted); }
-.mig-cell.is-diag { background: var(--ink-soft); }
+.mig-cell.is-zero { color: var(--muted); box-shadow: none; border-color: var(--line); }
+.mig-cell.is-diag { background: var(--surface-2); }
 .mig-cell.is-up { border-color: var(--r3); border-width: 2px; }
 .mig-cell.is-down { border-color: var(--r4); border-width: 2px; border-style: dashed; }
 .mig-cell:hover { border-color: var(--text); }
-.mig-cell[aria-pressed="true"] { background: var(--text); color: var(--surface); border-color: var(--text); box-shadow: 0 0 0 3px var(--lime); }
+.mig-cell[aria-pressed="true"] { border: 2px solid var(--text); box-shadow: var(--sink); }
 .mig-cell[aria-pressed="true"]:focus-visible { outline-offset: 5px; }
-.mig-cell[aria-pressed="true"] span { color: var(--surface); }
 .roster { font-size: 13px; min-height: 64px; }
 .roster .chip-row { margin-top: 8px; }
-.chip.chip-more {
-  background: var(--text); color: var(--surface); border-color: var(--text); font-weight: 700;
-}
-.chip.chip-more:hover { background: var(--text); color: var(--surface); opacity: 0.88; }
+.chip.chip-more { border-color: var(--text); font-weight: 700; }
 .proj27-plot-head {
   display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
   gap: 6px; margin-bottom: var(--s2);
@@ -659,20 +764,21 @@ table.compact-table tbody tr.cv-pick-row:focus-visible { outline: 2px solid var(
 .modal-backdrop[hidden] { display: none; }
 .modal-dialog {
   width: min(780px, 100%); max-height: min(82vh, 680px); display: flex; flex-direction: column;
-  background: var(--surface); color: var(--text); border: 1px solid var(--line-strong);
+  background: var(--surface); color: var(--text); border: 0;
   border-radius: var(--radius-card); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35); overflow: hidden;
 }
 .modal-head {
   display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
-  padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); background: var(--surface-2);
+  padding: var(--s3) var(--s4); border-bottom: 1px solid var(--line); background: var(--surface);
 }
 .modal-head h3 { margin: 0; font: 600 16px/1.3 var(--display); }
 .modal-close {
-  width: 36px; height: 36px; min-width: 36px; border-radius: 10px;
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text);
+  width: 40px; height: 40px; min-width: 40px; border-radius: 50%;
+  border: 0; background: var(--surface); color: var(--text); box-shadow: var(--raise-sm);
   font: 600 18px/1 var(--sans); cursor: var(--cur-pointer); display: inline-flex; align-items: center; justify-content: center;
 }
-.modal-close:hover { background: var(--ink-soft); border-color: var(--text); }
+.modal-close:hover { box-shadow: var(--raise); }
+.modal-close:active { box-shadow: var(--sink-sm); }
 .modal-body { padding: var(--s4); overflow-y: auto; }
 .modal-body .chip-row { margin-top: 0; }
 .modal-note { font-size: 12.5px; color: var(--muted); margin-bottom: var(--s3); }
@@ -680,7 +786,7 @@ table.compact-table tbody tr.cv-pick-row:focus-visible { outline: 2px solid var(
 /* Tables */
 .table-wrapper {
   overflow: auto; max-inline-size: 100%; max-block-size: min(600px, 76vh);
-  border: 1px solid var(--line); border-radius: var(--radius-card); background: var(--surface);
+  border: 0; border-radius: var(--radius-card); background: var(--surface); box-shadow: var(--raise);
 }
 table.data-table { width: 100%; min-inline-size: 900px; border-collapse: separate; border-spacing: 0; font-size: 13px; }
 table.data-table caption { text-align: left; padding: var(--s3) var(--s4); font: 600 16px/1.3 var(--display); border-bottom: 1px solid var(--line); }
@@ -726,24 +832,33 @@ table.compact-table tr.is-chosen td:not(:first-child) { box-shadow: none; }
 
 .tooltip {
   position: fixed; z-index: 60; pointer-events: none; background: var(--surface); color: var(--text);
-  border: 1px solid var(--line-strong); border-radius: 10px; padding: 8px 12px; font-size: 12.5px;
-  max-width: 280px; box-shadow: 0 11px 33px rgba(0, 0, 0, 0.2);
+  border: 0; border-radius: 12px; padding: 8px 12px; font-size: 12.5px;
+  max-width: 280px; box-shadow: var(--raise);
 }
 .tooltip[hidden] { display: none; }
 
-footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; color: var(--muted); font-size: 13px; background: var(--surface-2); }
-.utility-dock { position: sticky; top: 0; z-index: 30; background: var(--bg); }
+footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
+/* Panels that sit on the photo are translucent page material and blur what is behind them; nothing else blurs. */
+.card, .control-bar, .state-box, .regime-card, details.acc, .table-wrapper, .kpi {
+  background: var(--panel); border: 1px solid var(--rim);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
+.utility-dock {
+  position: sticky; top: 0; z-index: 30; color: var(--text);
+  background: var(--panel); border-bottom: 1px solid var(--rim); box-shadow: 0 8px 20px -12px var(--lo);
+  -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur);
+}
 .control-bar { position: sticky; top: var(--nav-height, 49px); z-index: 12; }
 @media (max-width: 640px), (max-height: 600px) {
   .control-bar { max-height: 30dvh; overflow-y: auto; }
 }
-/* Phones: the three-row utility dock scrolls away; tabs and the control bar stay sticky,
-   so the sticky stack no longer covers half the screen or the focused control. */
+/* Phones: one short sticky row (brand and the tab toggle); the language pill, theme button and CSV move into the drawer. */
 @media (max-width: 640px) {
-  .utility-dock, .utility-dock > .wrap, .topbar { display: contents; }
-  .topbar .brand-group, .topbar .top-actions { position: relative; z-index: 1; padding: var(--s2) var(--s4) 0; background: var(--bg); }
-  .topbar .top-actions { justify-content: space-between; }
-  .topbar .tablist { position: sticky; top: 0; z-index: 30; padding: 0 var(--s4); scroll-padding-inline: var(--s4); background: var(--bg); border-bottom: 1px solid var(--line); }
+  .topbar { justify-content: space-between; }
+  .sdg-logos img { width: 34px; height: 34px; }
+  .tab-toggle { padding-inline: var(--s3); }
+  .tabs-side { --rail-w: 176px; }
+  .tabs-side .side-extras { display: flex; flex-direction: column; align-items: center; gap: var(--s3); padding-top: var(--s3); border-top: 1px solid var(--line); }
   .control-bar { gap: var(--s2) var(--s3); padding: var(--s3); }
   .control-bar .field { gap: 3px; }
   /* Atlas controls in three rows: layer, then scope beside search, then regime pills */
@@ -763,16 +878,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
 .selection-ring.is-multi { stroke-width: 1.75; }
 .legend-btn {
   font: 500 12.5px/1 var(--sans); min-height: 34px; padding: 0 11px; border-radius: var(--pill);
-  border: 1px solid var(--line-strong); background: var(--surface); color: var(--text); cursor: var(--cur-pointer);
-  display: inline-flex; align-items: center; gap: 6px; touch-action: manipulation;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+  border: 1px solid transparent; background: var(--surface); color: var(--text); cursor: var(--cur-pointer);
+  display: inline-flex; align-items: center; gap: 6px; touch-action: manipulation; box-shadow: var(--raise-sm);
+  transition: box-shadow 160ms ease-out, border-color 150ms ease-out;
 }
-.legend-btn:hover { border-color: var(--text); background: var(--surface-2); }
+.legend-btn:hover { box-shadow: var(--raise); }
 .legend-btn .swatch { width: 10px; height: 10px; border-radius: 50%; flex: none; }
 .legend-btn .legend-n { font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
-.legend-btn[aria-pressed="true"] { background: var(--text); border-color: var(--text); color: var(--surface); font-weight: 600; }
-.legend-btn[aria-pressed="true"] .swatch { box-shadow: 0 0 0 1.5px var(--surface); }
-.legend-btn[aria-pressed="true"] .legend-n { color: var(--surface); opacity: 0.82; }
+.legend-btn[aria-pressed="true"] { border-color: var(--text); font-weight: 700; box-shadow: var(--sink-sm); }
 #eda-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 @media (max-width: 640px) { .legend-btn { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .legend-btn { transition: none; } }
@@ -826,14 +939,23 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
           <span class="csv-full" data-i18n="dlCsv">Unduh CSV (189 Negara)</span>
           <span class="csv-short" aria-hidden="true"><span class="csv-action" data-i18n="dlAction">Unduh</span> CSV</span>
         </button>
+        <button type="button" class="btn tab-toggle" id="tab-toggle" aria-expanded="false" aria-controls="side-nav">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12.5 3.5v13" stroke="currentColor" stroke-width="1.6"/></svg>
+          <span data-i18n="tabToggle">Tab</span>
+        </button>
       </div>
+      <nav class="side-nav" id="side-nav" aria-label="Bagian dashboard">
       <div class="tablist" role="tablist" id="main-tablist" aria-label="Bagian analisis dashboard">
-        <button type="button" role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="true">Peta Rezim</button>
-        <button type="button" role="tab" id="tab-eda" aria-controls="panel-eda" aria-selected="false" tabindex="-1">Paradoks Biomassa</button>
-        <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1">Evaluasi Model</button>
-        <button type="button" role="tab" id="tab-asean" aria-controls="panel-asean" aria-selected="false" tabindex="-1">2019-2027 &amp; ASEAN</button>
-        <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data &amp; Metodologi</button>
+        <button type="button" role="tab" id="tab-overview" aria-controls="panel-overview" aria-selected="true"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/></svg><span class="tab-name">Ringkasan</span><span class="tab-short" aria-hidden="true">Ringkasan</span></button>
+        <button type="button" role="tab" id="tab-atlas" aria-controls="panel-atlas" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5S9.4 5.9 12 3.5Z"/></svg><span class="tab-name">Peta Rezim</span><span class="tab-short" aria-hidden="true">Peta Rezim</span></button>
+        <button type="button" role="tab" id="tab-eda" aria-controls="panel-eda" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-14 14Z"/><path d="M5 19l7-7"/></svg><span class="tab-name">Paradoks Biomassa</span><span class="tab-short" aria-hidden="true">Paradoks Biomassa</span></button>
+        <button type="button" role="tab" id="tab-models" aria-controls="panel-models" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></svg><span class="tab-name">Evaluasi Model</span><span class="tab-short" aria-hidden="true">Evaluasi Model</span></button>
+        <button type="button" role="tab" id="tab-asean" aria-controls="panel-asean" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 12h3M14 12h3"/></svg><span class="tab-name">2019-2027 &amp; ASEAN</span><span class="tab-short" aria-hidden="true">2019-2027 &amp; ASEAN</span></button>
+        <button type="button" role="tab" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M3.5 14.5h17M9.5 9.5v10"/></svg><span class="tab-name">Data &amp; Metodologi</span><span class="tab-short" aria-hidden="true">Data &amp; Metodologi</span></button>
+        <button type="button" role="tab" id="tab-conclusion" aria-controls="panel-conclusion" aria-selected="false" tabindex="-1"><svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M9.5 12h6M9.5 15.5h6"/></svg><span class="tab-name">Kesimpulan</span><span class="tab-short" aria-hidden="true">Kesimpulan</span></button>
       </div>
+      <div class="side-extras" id="side-extras"></div>
+      </nav>
     </div>
 
   </div>
@@ -854,8 +976,13 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   </div>
 
   <div id="panels-root" hidden>
+    <!-- PANEL 0: OVERVIEW (filled by renderOverview from the loaded data) -->
+    <div role="tabpanel" id="panel-overview" aria-labelledby="tab-overview">
+      <div class="panel-inner" id="overview-root"></div>
+    </div>
+
     <!-- PANEL 1: ATLAS & COUNTRY INSPECTOR -->
-    <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas">
+    <div role="tabpanel" id="panel-atlas" aria-labelledby="tab-atlas" hidden="until-found">
       <div class="panel-inner">
         <div class="control-bar">
           <div class="field">
@@ -907,6 +1034,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
             <div class="map-stage">
               <svg id="world-svg" preserveAspectRatio="xMidYMid meet" role="group" aria-label="World map of clean energy transition regimes"></svg>
               <aside class="spot-overlay" id="spot-overlay" hidden aria-live="polite"></aside>
+              <div class="map-zoom" role="group" id="map-zoom">
+                <button type="button" id="map-zoom-in" aria-label="Perbesar peta">+</button>
+                <button type="button" id="map-zoom-out" aria-label="Perkecil peta">&minus;</button>
+                <button type="button" id="map-zoom-reset" aria-label="Kembalikan tampilan peta">&#8634;</button>
+              </div>
             </div>
             <div class="legend-row" id="map-legend"></div>
           </section>
@@ -1190,6 +1322,11 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
         <div id="methodology-notes" style="margin-top:var(--s4)"></div>
       </div>
     </div>
+
+    <!-- PANEL 6: CONCLUSION (filled by renderConclusion from the loaded data) -->
+    <div role="tabpanel" id="panel-conclusion" aria-labelledby="tab-conclusion" hidden="until-found">
+      <div class="panel-inner" id="conclusion-root"></div>
+    </div>
   </div>
 </main>
 
@@ -1233,9 +1370,68 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       dlCsv: "Unduh CSV (189 Negara)",
       title: "Paradoks Biomassa dalam Transisi Energi-Iklim Global",
       thesis: "Pangsa energi terbarukan yang tinggi tidak selalu berarti listrik bersih modern: 189 negara dikelompokkan dengan empat algoritma pada enam indikator SDG 7 dan SDG 13.",
-      tabs: ["Peta Rezim", "Paradoks Biomassa", "Evaluasi Model", "2019-2027", "Data & Metodologi"],
+      ov: {
+        title: "Pangsa energi terbarukan saja tidak cukup untuk menilai transisi energi",
+        lead: (v) => `Indikator SDG 7.2.1 ikut menghitung kayu bakar dan arang di tungku rumah sebagai energi terbarukan. Akibatnya, negara yang sebagian besar penduduknya masih memasak dengan kayu bisa tampak lebih hijau daripada negara yang punya banyak pembangkit surya, angin, atau air. Dashboard ini menilai <strong>${v.n} negara</strong> (${v.pop} miliar jiwa) dari enam indikator SDG 7 dan SDG 13 sekaligus, lalu mengelompokkan negara yang polanya mirip ke dalam rezim energi-iklim.`,
+        dataTitle: "Data yang dipakai",
+        indicators: [
+          ["SDG 7.1.1", "Akses listrik (% penduduk)"],
+          ["SDG 7.1.2", "Akses memasak bersih (% penduduk)"],
+          ["SDG 7.2.1", "Pangsa energi terbarukan dalam konsumsi energi final (%)"],
+          ["SDG 7.b.1", "Kapasitas listrik energi terbarukan (W per kapita)"],
+          ["SDG 7.3.1", "Intensitas energi primer (MJ per USD PPP 2021)"],
+          ["SDG 13", "Emisi CO2 per kapita (ton)"]
+        ],
+        dataNote: (v) => `Tahun 2019 dan 2023 dari UN SDG Indicators Database dan World Bank Open Data, lengkap untuk ${v.n} negara. Nilai 2027* adalah proyeksi model, bukan data resmi.`,
+        methodTitle: "Cara analisisnya",
+        steps: (v) => [
+          "Tiga indikator yang condong ke kanan (kapasitas EBT, intensitas energi, CO2) ditransformasi log(1 + x), lalu keenam indikator distandardisasi.",
+          `Empat metode pengelompokan (K-Means, Ward D2, PAM, GMM) dibandingkan untuk k = 2 sampai 6. K-Means dengan k = 4 dipilih karena paling stabil di antara solusi multi-rezim (Jaccard bootstrap ${v.jac}, B = ${v.boot}).`,
+          "Data 2019 dipetakan ke pusat rezim 2023 untuk melihat negara mana yang berpindah rezim.",
+          "Model Elastic Net diuji pada selang 2019 ke 2023, lalu dipakai untuk memproyeksikan keenam indikator dan rezim 2027*."
+        ],
+        regTitle: "Empat rezim tahun 2023",
+        regNote: "Nilai median per rezim. Rezim bukan peringkat: negara dalam rezim yang sama menghadapi tantangan transisi energi yang serupa.",
+        regRow: (r) => `Listrik ${r.elec}%, memasak bersih ${r.cook}%, pangsa EBT ${r.share}%, kapasitas EBT ${r.cap} W/kap, CO2 ${r.co2} t/kap`,
+        nCountries: (n) => `${n} negara`,
+        guideTitle: "Mulai dari tab mana",
+        guide: [
+          "Pilih negara di peta untuk membandingkan enam indikatornya dengan median rezim dan median dunia.",
+          "Lihat paradoks pada tiga grafik: pangsa EBT melawan kapasitas listrik EBT, PCA biplot, dan intensitas energi melawan CO2.",
+          "Bandingkan empat metode untuk k = 2 sampai 6 dengan Silhouette, Davies-Bouldin, Calinski-Harabasz, Dunn, dan Jaccard bootstrap.",
+          "Telusuri negara yang berpindah rezim dari 2019 ke 2023, proyeksi 2027*, dan posisi Indonesia di antara negara ASEAN.",
+          "Cari, urutkan, dan saring tabel 189 negara, lalu baca catatan metode dan rujukan ilmiahnya.",
+          "Baca jawaban singkat dashboard ini beserta batas-batas kesimpulannya."
+        ],
+        open: (tab) => `Buka ${tab}`
+      },
+      cc: {
+        title: "Negara dengan pangsa energi terbarukan tertinggi justru paling tertinggal aksesnya",
+        lead: "Pengelompokan enam indikator memisahkan dua jenis energi terbarukan yang tercampur di SDG 7.2.1: biomassa tradisional di dapur dan listrik terbarukan modern. Membaca satu indikator saja akan menyesatkan.",
+        findings: (v) => [
+          ["Paradoks biomassa terlihat jelas", `R1 punya median pangsa EBT tertinggi (${v.r1.share}%), tetapi median akses listriknya ${v.r1.elec}%, memasak bersih ${v.r1.cook}%, dan kapasitas listrik EBT hanya ${v.r1.cap} W per kapita. Median R3 mencapai ${v.r3.cap} W per kapita.`],
+          ["Empat rezim itu stabil", `Pada ${v.boot} sampel bootstrap, klaster K-Means k = 4 bertahan dengan Jaccard rata-rata ${v.jac} (terendah ${v.jmin}) dan sejalan dengan Ward D2 (ARI ${v.ari}). Solusi k = 2 lebih kompak, tetapi menggabungkan negara pemimpin listrik bersih (R3) dengan negara intensif fosil (R4).`],
+          ["Perubahan 2019 ke 2023 lambat", `${v.stay} dari ${v.n} negara tetap di rezim yang sama. ${v.moved} negara pindah ke rezim dengan akses atau efisiensi karbon lebih baik (${v.movedList}), dan ${v.down ? v.down + " negara turun" : "tidak ada yang turun"}. Ini perbandingan posisi terhadap peta rezim 2023, bukan ukuran dampak kebijakan.`],
+          ["Proyeksi 2027*", `Jika dinamika 2019 ke 2023 berlanjut, ${v.shift} negara berpotensi pindah rezim (${v.shiftList}) dan ${v.down27 ? v.down27 + " negara turun" : "tidak ada yang turun"}. Margin ${v.thin} sangat tipis, sehingga perpindahannya bisa berbalik.`],
+          ["Indonesia", `Indonesia berada di R3 pada 2019, 2023, dan proyeksi 2027*. Akses listriknya ${v.idn.elec}% dan akses memasak bersih naik dari ${v.idn.c19}% ke ${v.idn.c23}%, tetapi kapasitas listrik EBT baru ${v.idn.cap} W per kapita, jauh di bawah median R3 (${v.r3.cap} W) dan Vietnam (${v.vnm} W).`]
+        ],
+        policyTitle: "Prioritas per rezim",
+        policyNote: "Arah kebijakan yang sama dengan kartu rezim di tab Peta Rezim.",
+        limitsTitle: "Batas kesimpulan ini",
+        limits: [
+          "Keenam indikator diberi bobot sama setelah standardisasi. Set atau bobot indikator lain bisa menggeser batas rezim.",
+          "Akses listrik dan memasak bersih mentok di 100%, sehingga banyak negara menumpuk di batas atas.",
+          "Posisi 2019 dan 2027* diukur terhadap struktur rezim 2023, bukan klaster yang akan terbentuk dari data tahun itu sendiri.",
+          "Proyeksi 2027* mengandaikan dinamika 2019 ke 2023 berlanjut dan tidak bisa menangkap guncangan kebijakan, krisis pasokan, atau gangguan ekonomi."
+        ],
+        next: "Periksa sendiri angka-angka ini di tabel 189 negara.",
+        nextBtn: "Buka tabel 189 negara"
+      },
+      tabs: ["Ringkasan", "Peta Rezim", "Paradoks Biomassa", "Evaluasi Model", "2019-2027", "Data & Metodologi", "Kesimpulan"],
+      tabsShort: ["Ringkasan", "Peta", "Paradoks", "Model", "2019-2027", "Data", "Kesimpulan"],
       audience: "Untuk peneliti, mahasiswa, jurnalis, dan publik yang ingin melihat posisi negaranya dalam transisi energi bersih dan aksi iklim.",
       tablistLabel: "Bagian analisis dashboard",
+      tabToggle: "Tab", sideNavLabel: "Bagian dashboard",
       kpis: [
         ["189", "negara, 8,02 miliar jiwa", "Enam indikator resmi UN SDG 7 dan 13 lengkap untuk 2019 dan 2023. Data PDB dan urbanisasi tidak dipakai untuk membentuk klaster."],
         ["k = 4", "K-Means, Jaccard 0,953", "Model empat rezim yang dipilih: rata-rata Jaccard bootstrap 0,953 (B = 500), semua klaster di atas 0,91. Alternatif biner k = 2 mencapai 0,976. ARI 0,795 terhadap Ward's D2."],
@@ -1270,7 +1466,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pickerPh: "Indonesia, IDN...",
       pickerHint: "Ketik nama negara atau kode ISO3, lalu tekan Enter.",
       mapCardTitle: "Peta rezim transisi energi-iklim",
-      mapHint: "Pilih negara pada peta untuk membandingkan enam indikatornya dengan median rezim dan median global. Peta akan memperbesar negara itu dan menampilkan landmark-nya.",
+      mapHint: "Pilih negara pada peta untuk membandingkan enam indikatornya dengan median rezim dan median global. Peta akan memperbesar negara itu dan menampilkan landmark-nya. Perbesar dengan tombol + lalu seret peta untuk menggesernya.",
+      mapZoomIn: "Perbesar peta", mapZoomOut: "Perkecil peta", mapZoomReset: "Kembalikan tampilan peta", mapZoomGroup: "Kontrol zoom peta",
       spotEyebrow: "Sorotan negara", spotClose: "Tutup sorotan negara dan kembali ke peta penuh", spotLandmark: "Landmark utama",
       spotCredit: (au, lic) => `Foto: ${au} (${lic})`,
       spotPath: "Rezim 2019 → 2023 → 2027*",
@@ -1489,9 +1686,68 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       dlCsv: "Download CSV (189 Countries)",
       title: "The Biomass Paradox in the Global Energy and Climate Transition",
       thesis: "A high renewable share does not always mean modern clean power: 189 countries clustered with four algorithms on six SDG 7 and SDG 13 indicators.",
-      tabs: ["Regime Map", "Biomass Paradox", "Model Evaluation", "2019-2027", "Data & Methods"],
+      ov: {
+        title: "Renewable share alone cannot tell you how far an energy transition has come",
+        lead: (v) => `SDG 7.2.1 counts firewood and charcoal burned in household stoves as renewable energy. A country where most people still cook with wood can therefore look greener than a country with plenty of solar, wind, or hydro power. This dashboard scores <strong>${v.n} countries</strong> (${v.pop} billion people) on six SDG 7 and SDG 13 indicators at once and groups countries with similar patterns into energy-climate regimes.`,
+        dataTitle: "The data",
+        indicators: [
+          ["SDG 7.1.1", "Access to electricity (% of population)"],
+          ["SDG 7.1.2", "Access to clean cooking (% of population)"],
+          ["SDG 7.2.1", "Renewable share of total final energy consumption (%)"],
+          ["SDG 7.b.1", "Renewable electricity capacity (W per capita)"],
+          ["SDG 7.3.1", "Primary energy intensity (MJ per 2021 PPP USD)"],
+          ["SDG 13", "CO2 emissions per capita (tonnes)"]
+        ],
+        dataNote: (v) => `2019 and 2023 values come from the UN SDG Indicators Database and World Bank Open Data, complete for all ${v.n} countries. 2027* values are model projections, not official data.`,
+        methodTitle: "How the analysis works",
+        steps: (v) => [
+          "The three right-skewed indicators (renewable capacity, energy intensity, CO2) are log(1 + x) transformed, then all six are standardised.",
+          `Four clustering methods (K-Means, Ward D2, PAM, GMM) are compared for k = 2 to 6. K-Means with k = 4 is chosen as the most stable multi-regime solution (bootstrap Jaccard ${v.jac}, B = ${v.boot}).`,
+          "2019 data are mapped onto the 2023 regime centres to see which countries changed regime.",
+          "Elastic Net models are validated on the 2019 to 2023 interval, then used to project all six indicators and the 2027* regimes."
+        ],
+        regTitle: "Four regimes in 2023",
+        regNote: "Median values per regime. A regime is not a ranking: countries in the same regime face similar energy transition challenges.",
+        regRow: (r) => `Electricity ${r.elec}%, clean cooking ${r.cook}%, renewable share ${r.share}%, renewable capacity ${r.cap} W/cap, CO2 ${r.co2} t/cap`,
+        nCountries: (n) => `${n} countries`,
+        guideTitle: "Where to start",
+        guide: [
+          "Pick a country on the map to compare its six indicators with its regime median and the world median.",
+          "See the paradox in three charts: renewable share against renewable capacity, the PCA biplot, and energy intensity against CO2.",
+          "Compare four methods for k = 2 to 6 on Silhouette, Davies-Bouldin, Calinski-Harabasz, Dunn, and bootstrap Jaccard.",
+          "Follow the countries that changed regime from 2019 to 2023, the 2027* projection, and Indonesia among its ASEAN neighbours.",
+          "Search, sort, and filter the 189-country table, then read the method notes and the scientific references.",
+          "Read the short answer this dashboard gives, and where that answer stops."
+        ],
+        open: (tab) => `Open ${tab}`
+      },
+      cc: {
+        title: "The countries with the highest renewable share are the furthest behind on access",
+        lead: "Clustering on six indicators separates the two kinds of renewable energy that SDG 7.2.1 mixes together: traditional biomass in the kitchen and modern renewable electricity. Reading that one indicator on its own is misleading.",
+        findings: (v) => [
+          ["The biomass paradox is plain to see", `R1 has the highest median renewable share (${v.r1.share}%), yet its median electricity access is ${v.r1.elec}%, clean cooking ${v.r1.cook}%, and renewable power capacity only ${v.r1.cap} W per capita. The R3 median is ${v.r3.cap} W per capita.`],
+          ["The four regimes are stable", `Across ${v.boot} bootstrap samples, the K-Means k = 4 clusters hold with a mean Jaccard of ${v.jac} (lowest ${v.jmin}) and agree with Ward D2 (ARI ${v.ari}). The k = 2 solution is more compact, but it merges clean-power leaders (R3) with fossil-intensive countries (R4).`],
+          ["Change from 2019 to 2023 was slow", `${v.stay} of ${v.n} countries stayed in the same regime. ${v.moved} moved to a regime with better access or carbon efficiency (${v.movedList}), and ${v.down ? v.down + " moved down" : "none moved down"}. This compares positions on the 2023 regime map; it does not measure policy impact.`],
+          ["The 2027* projection", `If 2019 to 2023 dynamics continue, ${v.shift} countries could change regime (${v.shiftList}) and ${v.down27 ? v.down27 + " would move down" : "none would move down"}. ${v.thin} sit on very thin margins, so their shift could reverse.`],
+          ["Indonesia", `Indonesia sits in R3 in 2019, 2023, and the 2027* projection. Electricity access is ${v.idn.elec}% and clean cooking rose from ${v.idn.c19}% to ${v.idn.c23}%, yet renewable power capacity is only ${v.idn.cap} W per capita, far below the R3 median (${v.r3.cap} W) and Viet Nam (${v.vnm} W).`]
+        ],
+        policyTitle: "Priorities by regime",
+        policyNote: "The same policy directions shown on the regime cards in the Regime Map tab.",
+        limitsTitle: "Where this conclusion stops",
+        limits: [
+          "All six indicators carry equal weight after standardisation. Other indicator sets or weights can shift the regime boundaries.",
+          "Electricity access and clean cooking cap at 100%, so many countries bunch at the ceiling.",
+          "2019 and 2027* positions are measured against the 2023 regime structure, not the clusters those years would form on their own.",
+          "The 2027* projection assumes 2019 to 2023 dynamics continue and cannot anticipate policy shocks, supply crises, or economic disruptions."
+        ],
+        next: "Check these numbers yourself in the 189-country table.",
+        nextBtn: "Open the 189-country table"
+      },
+      tabs: ["Overview", "Regime Map", "Biomass Paradox", "Model Evaluation", "2019-2027", "Data & Methods", "Conclusion"],
+      tabsShort: ["Overview", "Map", "Paradox", "Models", "2019-2027", "Data", "Conclusion"],
       audience: "For researchers, students, journalists, and the public who want to see where a country stands in the clean energy and climate transition.",
       tablistLabel: "Dashboard analysis sections",
+      tabToggle: "Tabs", sideNavLabel: "Dashboard sections",
       kpis: [
         ["189", "countries, 8.02 billion people", "Six official UN SDG 7 and 13 indicators complete for 2019 and 2023. GDP and urbanisation are kept out of cluster formation."],
         ["k = 4", "K-Means, Jaccard 0.953", "The chosen four-regime model: mean bootstrap Jaccard 0.953 (B = 500), every cluster above 0.91. The binary k = 2 alternative reaches 0.976. ARI 0.795 with Ward's D2."],
@@ -1526,7 +1782,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
       pickerPh: "Indonesia, IDN...",
       pickerHint: "Type a country name or ISO3 code, then press Enter.",
       mapCardTitle: "Energy and climate transition regimes",
-      mapHint: "Select a country on the map to compare its six indicators with its regime median and the global median. The map zooms to that country and shows its landmark.",
+      mapHint: "Select a country on the map to compare its six indicators with its regime median and the global median. The map zooms to that country and shows its landmark. Zoom in with + and drag the map to move around.",
+      mapZoomIn: "Zoom in on the map", mapZoomOut: "Zoom out of the map", mapZoomReset: "Reset the map view", mapZoomGroup: "Map zoom controls",
       spotEyebrow: "Country spotlight", spotClose: "Close the country spotlight and zoom back out", spotLandmark: "Signature landmark",
       spotCredit: (au, lic) => `Photo: ${au} (${lic})`,
       spotPath: "Regime 2019 → 2023 → 2027*",
@@ -1913,6 +2170,76 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     selectedTab.scrollIntoView({ block: "nearest", inline: "nearest" });
 
   }
+  /* Tabs in the top bar when they fit; otherwise a sidebar on the right with an open/close toggle.
+     Opening lets the tabs rise one by one, closing plays it backwards (CSS .is-opening / .is-closing). */
+  const html = document.documentElement;
+  const sideNav = $("side-nav");
+  const tabToggle = $("tab-toggle");
+  const phoneMq = matchMedia("(max-width: 640px)");
+  const dockedMq = matchMedia("(min-width: 1024px)");
+  const calmMq = matchMedia("(prefers-reduced-motion: reduce)");
+  tabs.forEach((tab, i) => tab.style.setProperty("--i", i));
+  sideNav.style.setProperty("--n", tabs.length);
+  let sideTimers = [];
+  const isSide = () => html.classList.contains("tabs-side");
+  const isOpen = () => html.classList.contains("tabs-open");
+  function setSideOpen(open, animate = true) {
+    sideTimers.forEach(clearTimeout);
+    sideTimers = [];
+    sideNav.classList.remove("is-opening", "is-closing");
+    tabToggle.setAttribute("aria-expanded", String(open));
+    const motion = animate && !calmMq.matches;
+    if (open) {
+      html.classList.add("tabs-open");
+      if (motion) {
+        void sideNav.offsetWidth;
+        sideNav.classList.add("is-opening");
+        sideTimers.push(setTimeout(() => { sideNav.classList.remove("is-opening"); if (layoutPending) layoutTabs(); }, 120 + tabs.length * 70 + 440));
+      }
+    } else {
+      if (sideNav.contains(document.activeElement)) tabToggle.focus();
+      if (motion && isOpen()) {
+        sideNav.classList.add("is-closing");
+        const fold = (tabs.length - 1) * 50 + 300;
+        sideTimers.push(setTimeout(() => { html.classList.remove("tabs-open"); updateStickyOffsets(); }, fold));
+        sideTimers.push(setTimeout(() => { sideNav.classList.remove("is-closing"); if (layoutPending) layoutTabs(); }, fold + 280));
+      } else {
+        html.classList.remove("tabs-open");
+      }
+    }
+    updateStickyOffsets();
+  }
+  let layoutPending = false;
+  function layoutTabs() {
+    // measuring toggles the layout classes, which would restart a running open or close animation: wait for it
+    if (sideNav.classList.contains("is-opening") || sideNav.classList.contains("is-closing")) { layoutPending = true; return; }
+    layoutPending = false;
+    // phones: the language pill, theme button and CSV live in the drawer, so the sticky bar is one short row
+    const extras = $("side-extras");
+    const actions = document.querySelector(".top-actions");
+    const pill = document.querySelector(".control-pill");
+    const csv = $("download-csv-btn");
+    if (phoneMq.matches && pill.parentElement !== extras) extras.append(pill, csv);
+    if (!phoneMq.matches && pill.parentElement === extras) actions.insertBefore(pill, tabToggle), actions.insertBefore(csv, tabToggle);
+    const wasSide = isSide();
+    html.classList.remove("tabs-side");
+    const fits = !phoneMq.matches && tablist.scrollWidth <= tablist.clientWidth + 1;
+    html.classList.toggle("tabs-side", !fits);
+    tablist.setAttribute("aria-orientation", fits ? "horizontal" : "vertical");
+    if (!fits && !wasSide) setSideOpen(dockedMq.matches, true); // open by default where the sidebar docks
+    if (fits) setSideOpen(false, false);
+    updateStickyOffsets();
+  }
+  tabToggle.addEventListener("click", () => setSideOpen(!isOpen()));
+  let dockWidth = 0;
+  new ResizeObserver(() => {
+    if (dock.clientWidth === dockWidth) return;
+    dockWidth = dock.clientWidth;
+    layoutTabs();
+  }).observe(dock);
+  dockedMq.addEventListener("change", () => { if (isSide()) setSideOpen(dockedMq.matches, false); });
+  document.fonts?.ready.then(layoutTabs);
+
   function switchTab(tab, moveFocus = false) {
     const changed = tab.getAttribute("aria-selected") !== "true";
     activateTab(tab, moveFocus);
@@ -1923,11 +2250,14 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     }
   }
   tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => switchTab(tab));
+    tab.addEventListener("click", () => {
+      switchTab(tab);
+      if (isSide() && !dockedMq.matches) setSideOpen(false); // the drawer covers the content, so it closes after a pick
+    });
     tab.addEventListener("keydown", (e) => {
       let nextIdx = null;
-      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp") nextIdx = (idx - 1 + tabs.length) % tabs.length;
       else if (e.key === "Home") nextIdx = 0;
       else if (e.key === "End") nextIdx = tabs.length - 1;
       if (nextIdx !== null) {
@@ -2283,6 +2613,106 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
           <p style="margin-top:12px">${t.criteriaAlign}</p>
         </div>
       </details>`;
+  }
+
+  /* Overview and Conclusion tabs: fixed wording, every number read from the loaded data */
+  function summaryValues() {
+    const regs = Object.fromEntries(DATA.regimes.map((r) => [r.kode_rezim, {
+      name: state.lang === "id" ? r.nama_id : r.nama_en, n: r.n_negara,
+      elec: fmt(r.elec_median, 1), cook: fmt(r.cooking_median, 0), share: fmt(r.renew_share_median, 2),
+      cap: fmt(r.renew_cap_median, 1), co2: fmt(r.co2_pc_median, 2)
+    }]));
+    const km4 = DATA.eval_grid.find((e) => e.metode === "KMeans" && e.k === 4);
+    const rank = { R1: 1, R2: 2, R3: 3, R4: 3 }; // R4 to R3 counts as a move toward lower carbon
+    const isDown = (from, to) => from !== to && (to === "R4" || rank[to] < rank[from]);
+    const moved = DATA.countries.filter((c) => c.kode_2019 !== c.kode_2023);
+    const shifted = DATA.countries.filter((c) => c.berubah_2027).sort((a, b) => b.margin_centroid_2027 - a.margin_centroid_2027);
+    const thin = shifted.filter((c) => c.margin_centroid_2027 < 0.01);
+    const list = (arr, from, to) => arr.map((c) => `${cName(c)} (${c[from]} &#8594; ${c[to]})`).join("; ");
+    const idn = BY_ISO.get("IDN");
+    const vnm = BY_ISO.get("VNM");
+    return {
+      n: DATA.meta.n_countries, pop: fmt(DATA.meta.world_pop_bn, 2), boot: DATA.meta.boot_replicates,
+      jac: fmt(km4.jaccard_mean, 3), jmin: fmt(km4.jaccard_min, 3),
+      ari: fmt(DATA.ari_matrix.find((r) => r.metode === "KMeans").WardD2, 3),
+      r1: regs.R1, r3: regs.R3, regs,
+      stay: DATA.countries.length - moved.length, moved: moved.length, movedList: list(moved, "kode_2019", "kode_2023"),
+      down: moved.filter((c) => isDown(c.kode_2019, c.kode_2023)).length,
+      shift: shifted.length, shiftList: list(shifted, "kode_2023", "kode_2027"),
+      down27: shifted.filter((c) => isDown(c.kode_2023, c.kode_2027)).length,
+      thin: thin.map((c) => `${cName(c)} (${fmt(c.margin_centroid_2027, 3)})`).join(state.lang === "id" ? " dan " : " and "),
+      idn: { elec: fmt(idn.elec_2023, 1), c19: fmt(idn.cooking_2019, 0), c23: fmt(idn.cooking_2023, 0), cap: fmt(idn.renew_cap_2023, 2) },
+      vnm: fmt(vnm.renew_cap_2023, 2)
+    };
+  }
+  const regimeBadge = (code) => `<span class="badge r${code.slice(1)}">${code}</span>`;
+
+  function renderOverview() {
+    const t = T();
+    const o = t.ov;
+    const v = summaryValues();
+    // the guide lists every other tab in tab order, so the buttons always match the tab bar
+    const guideTabs = tabs.filter((tab) => tab.id !== "tab-overview");
+    $("overview-root").innerHTML = `
+      <section class="card ov-lead" aria-labelledby="h-ov">
+        <h2 id="h-ov">${o.title}</h2>
+        <p>${o.lead(v)}</p>
+      </section>
+      <div class="ov-grid">
+        <section class="card" aria-labelledby="h-ov-data">
+          <h3 id="h-ov-data">${o.dataTitle}</h3>
+          <dl class="ov-ind">${o.indicators.map(([code, lbl]) => `<div><dt class="num">${code}</dt><dd>${lbl}</dd></div>`).join("")}</dl>
+          <p class="muted small">${o.dataNote(v)}</p>
+        </section>
+        <section class="card" aria-labelledby="h-ov-method">
+          <h3 id="h-ov-method">${o.methodTitle}</h3>
+          <ol class="ov-steps">${o.steps(v).map((st) => `<li>${st}</li>`).join("")}</ol>
+        </section>
+      </div>
+      <section class="card ov-block" aria-labelledby="h-ov-reg">
+        <h3 id="h-ov-reg">${o.regTitle}</h3>
+        <p class="muted small">${o.regNote}</p>
+        <ul class="ov-regimes">${["R1", "R2", "R3", "R4"].map((code) => {
+          const r = v.regs[code];
+          return `<li data-r="${code.slice(1)}">${regimeBadge(code)}<strong>${r.name}</strong><span class="muted small">${o.nCountries(r.n)}</span><span class="ov-reg-vals small">${o.regRow(r)}</span></li>`;
+        }).join("")}</ul>
+      </section>
+      <section class="card ov-block" aria-labelledby="h-ov-guide">
+        <h3 id="h-ov-guide">${o.guideTitle}</h3>
+        <ul class="ov-guide">${guideTabs.map((tab, i) => `<li><span>${o.guide[i]}</span><button type="button" class="btn small-btn" data-goto="${tab.id}">${o.open(t.tabs[tabs.indexOf(tab)])}</button></li>`).join("")}</ul>
+      </section>`;
+  }
+
+  function renderConclusion() {
+    const t = T();
+    const c = t.cc;
+    const v = summaryValues();
+    const pol = REGIME_POLICY[state.lang];
+    $("conclusion-root").innerHTML = `
+      <section class="card ov-lead" aria-labelledby="h-cc">
+        <h2 id="h-cc">${c.title}</h2>
+        <p>${c.lead}</p>
+      </section>
+      <div class="cc-findings">${c.findings(v).map(([h, body]) => `<article class="card"><h3>${h}</h3><p>${body}</p></article>`).join("")}</div>
+      <div class="ov-grid">
+        <section class="card" aria-labelledby="h-cc-pol">
+          <h3 id="h-cc-pol">${c.policyTitle}</h3>
+          <p class="muted small">${c.policyNote}</p>
+          <ul class="ov-regimes">${["R1", "R2", "R3", "R4"].map((code) => `<li data-r="${code.slice(1)}">${regimeBadge(code)}<span class="small">${pol[code.slice(1)]}</span></li>`).join("")}</ul>
+        </section>
+        <section class="card" aria-labelledby="h-cc-lim">
+          <h3 id="h-cc-lim">${c.limitsTitle}</h3>
+          <ul class="cc-limits">${c.limits.map((l) => `<li>${l}</li>`).join("")}</ul>
+          <div class="cc-next"><p class="small">${c.next}</p><button type="button" class="btn small-btn" data-goto="tab-data">${c.nextBtn}</button></div>
+        </section>
+      </div>`;
+  }
+  // one listener for both panels: the buttons are re-rendered on every language switch
+  for (const root of ["overview-root", "conclusion-root"]) {
+    $(root).addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-goto]");
+      if (btn) switchTab($(btn.dataset.goto), true);
+    });
   }
 
   function renderRegimeCards() {
@@ -3588,6 +4018,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   function setViewBox(svg, vb) {
     vbNow = vb.slice();
     svg.setAttribute("viewBox", vb.map((v) => Math.round(v * 100) / 100).join(" "));
+    if (svg.id === "world-svg") syncMapZoomState();
   }
   // zoom by interpolating the centre linearly and the size on a log scale, so it feels like a steady zoom
   function animateViewBox(svg, target) {
@@ -3611,6 +4042,64 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     };
     vbFrame = requestAnimationFrame(step);
   }
+  /* Map panning: drag the map (mouse, pen or one finger) to move the view; the buttons zoom around the centre.
+     The view is kept inside the world box, so at the full world view a drag has nothing to move. */
+  function clampViewBox(vb) {
+    const [fx, fy, fw, fh] = DATA.meta.svg_viewbox;
+    const [, , w, h] = vb;
+    const x = w >= fw ? fx + (fw - w) / 2 : Math.min(Math.max(vb[0], fx), fx + fw - w);
+    const y = h >= fh ? fy + (fh - h) / 2 : Math.min(Math.max(vb[1], fy), fy + fh - h);
+    return [x, y, w, h];
+  }
+  function syncMapZoomState() {
+    const svg = $("world-svg");
+    const zoomed = !!vbNow && vbNow[2] < DATA.meta.svg_viewbox[2] - 0.5;
+    // touch-action: none only while zoomed in, so a finger on the world view still scrolls the page
+    svg.classList.toggle("is-zoomed", zoomed);
+    $("map-zoom-out").disabled = !zoomed;
+  }
+  function zoomMapBy(factor) {
+    const svg = $("world-svg");
+    if (!vbNow) return;
+    const fw = DATA.meta.svg_viewbox[2];
+    const w = Math.min(fw, Math.max(40, vbNow[2] * factor));
+    const h = vbNow[3] * (w / vbNow[2]);
+    const cx = vbNow[0] + vbNow[2] / 2, cy = vbNow[1] + vbNow[3] / 2;
+    animateViewBox(svg, clampViewBox([cx - w / 2, cy - h / 2, w, h]));
+  }
+  (() => {
+    const svg = $("world-svg");
+    let drag = null;
+    let moved = false;
+    svg.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0 || !vbNow) return;
+      drag = { x: e.clientX, y: e.clientY, vb: vbNow.slice(), id: e.pointerId };
+      moved = false;
+    });
+    svg.addEventListener("pointermove", (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!moved) {
+        if (Math.hypot(dx, dy) < 5) return;
+        moved = true;
+        cancelAnimationFrame(vbFrame);
+        svg.setPointerCapture(e.pointerId);
+        svg.classList.add("is-dragging");
+        hideTip();
+      }
+      const r = svg.getBoundingClientRect();
+      const scale = Math.max(drag.vb[2] / r.width, drag.vb[3] / r.height);
+      setViewBox(svg, clampViewBox([drag.vb[0] - dx * scale, drag.vb[1] - dy * scale, drag.vb[2], drag.vb[3]]));
+    });
+    const end = () => { drag = null; svg.classList.remove("is-dragging"); };
+    svg.addEventListener("pointerup", end);
+    svg.addEventListener("pointercancel", end);
+    // a drag must not also select the country it ended on
+    svg.addEventListener("click", (e) => { if (moved) { e.stopPropagation(); moved = false; } }, true);
+    $("map-zoom-in").addEventListener("click", () => zoomMapBy(1 / 1.6));
+    $("map-zoom-out").addEventListener("click", () => zoomMapBy(1.6));
+    $("map-zoom-reset").addEventListener("click", () => updateMapColorsAndZoom());
+  })();
   // box around the main landmass: rings far from the largest one (Alaska, overseas islands, pieces across the date line) are left out
   function focusBox(iso3) {
     if (FOCUS_CACHE.has(iso3)) return FOCUS_CACHE.get(iso3);
@@ -3761,6 +4250,10 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     document.title = t.pageTitle;
     $("lang-group").setAttribute("aria-label", t.langLabel);
     $("world-svg").setAttribute("aria-label", t.mapAria);
+    $("map-zoom").setAttribute("aria-label", t.mapZoomGroup);
+    $("map-zoom-in").setAttribute("aria-label", t.mapZoomIn);
+    $("map-zoom-out").setAttribute("aria-label", t.mapZoomOut);
+    $("map-zoom-reset").setAttribute("aria-label", t.mapZoomReset);
     $("lang-id").setAttribute("aria-pressed", String(state.lang === "id"));
     $("lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
     // the landing page reads the same key and query parameter, so the language carries both ways
@@ -3776,7 +4269,12 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     $("brand-home-link").setAttribute("title", t.homeTitle);
     $("t-footer").innerHTML = t.footer;
     tablist.setAttribute("aria-label", t.tablistLabel);
-    tabs.forEach((tab, i) => { tab.textContent = t.tabs[i]; });
+    tabs.forEach((tab, i) => {
+      tab.querySelector(".tab-name").textContent = t.tabs[i];
+      tab.querySelector(".tab-short").textContent = t.tabsShort[i];
+    });
+    $("side-nav").setAttribute("aria-label", t.sideNavLabel);
+    layoutTabs(); // the labels changed width, so check again whether the tabs fit in the top bar
   }
 
   function applyLanguage() {
@@ -3807,6 +4305,8 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
     document.querySelectorAll(".th-lbl").forEach((el) => { el.textContent = t.thLabels[el.dataset.k]; });
 
     renderKpis();
+    renderOverview();
+    renderConclusion();
     renderRegimeExplainer();
     renderRegimePills();
     renderEdaDiagnostics();
@@ -3901,6 +4401,7 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   document.addEventListener("keydown", (e) => {
     if (e.key !== "Escape") return;
     if ($("roster-modal") && !$("roster-modal").hidden) { closeRosterModal(); return; }
+    if (isSide() && isOpen() && !dockedMq.matches) { setSideOpen(false); return; }
     closeSpot();
   });
   let spotResize = 0;
@@ -3943,6 +4444,6 @@ footer.site-foot { border-top: 1px solid var(--line); padding: var(--s5) 0; colo
   });
 })();
 </script>
-<script type="module" src="./bot.js?v=6"></script>
+<script type="module" src="./bot.js?v=7"></script>
 </body>
 </html>
