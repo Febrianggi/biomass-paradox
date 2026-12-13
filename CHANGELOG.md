@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
+- [2026-12-13: Remove unused colour variables from the landing page](#2026-12-13-remove-unused-colour-variables-from-the-landing-page)
+- [`ec2dfa8` (2026-12-13): SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#ec2dfa8-2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
 - [`a5bef86` (2026-12-13): Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#a5bef86-2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
 - [`5e12fe2` (2026-12-13): Show SDG icons and align dashboard tabs with the language switch](#5e12fe2-2026-12-13-show-sdg-icons-and-align-dashboard-tabs-with-the-language-switch)
 - [`b195e12` (2026-12-12): Keep the forest photo behind every view and move the tabs into the top bar](#b195e12-2026-12-12-keep-the-forest-photo-behind-every-view-and-move-the-tabs-into-the-top-bar)
@@ -57,7 +58,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-13: SDG goal cards, an always-open tab rail with animated icons, and dark mode by default
+## 2026-12-13: Remove unused colour variables from the landing page
+
+An audit for unused code found three colour variables on the landing page that no rule reads. The page looks the same.
+
+### What changed
+
+- **Landing page (`index.html`):** removed `--forest-2`, `--cream` and `--cream-muted`; `--forest` stays because the page photo uses it as its fallback colour.
+
+### Changed files (3)
+
+- `M` `CHANGELOG.id.md` — Recorded this cleanup and the previous commit hash in Indonesian.
+- `M` `CHANGELOG.md` — Recorded this cleanup and the previous commit hash.
+- `M` `index.html` — Removed the unused --forest-2, --cream and --cream-muted variables.
+
+## `ec2dfa8` (2026-12-13): SDG goal cards, an always-open tab rail with animated icons, and dark mode by default
 
 The SDG icons now open a card about each goal, the tab rail stays open with icons drawn for this project that move when chosen, and both pages start in dark mode.
 

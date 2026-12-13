@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
+- [2026-12-13: Menghapus variabel warna yang tidak terpakai dari halaman muka](#2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
+- [`ec2dfa8` (2026-12-13): Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#ec2dfa8-2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
 - [`a5bef86` (2026-12-13): Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#a5bef86-2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
 - [`5e12fe2` (2026-12-13): Tampilkan ikon SDG dan sejajarkan tab dengan tombol bahasa](#5e12fe2-2026-12-13-tampilkan-ikon-sdg-dan-sejajarkan-tab-dengan-tombol-bahasa)
 - [`b195e12` (2026-12-12): Foto hutan tetap di belakang semua tampilan dan tab pindah ke bilah atas](#b195e12-2026-12-12-foto-hutan-tetap-di-belakang-semua-tampilan-dan-tab-pindah-ke-bilah-atas)
@@ -57,7 +58,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-13: Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan
+## 2026-12-13: Menghapus variabel warna yang tidak terpakai dari halaman muka
+
+Audit kode tidak terpakai menemukan tiga variabel warna di halaman muka yang tidak dibaca aturan mana pun. Tampilan halaman tidak berubah.
+
+### Ringkasan perubahan
+
+- **Halaman muka (`index.html`):** menghapus `--forest-2`, `--cream`, dan `--cream-muted`; `--forest` tetap karena dipakai sebagai warna cadangan foto halaman.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.id.md` — Mencatat pembersihan ini dan hash commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat pembersihan ini dan hash commit sebelumnya (bahasa Inggris).
+- `M` `index.html` — Menghapus variabel --forest-2, --cream, dan --cream-muted yang tidak dipakai.
+
+## `ec2dfa8` (2026-12-13): Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan
 
 Ikon SDG kini membuka kartu tentang tiap tujuan, rel tab selalu terbuka dengan ikon yang digambar khusus untuk proyek ini dan bergerak saat dipilih, dan kedua halaman dibuka dalam mode gelap.
 
