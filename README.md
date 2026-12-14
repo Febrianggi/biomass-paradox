@@ -213,7 +213,8 @@ All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_ana
 │   └── wrangler.toml
 ├── index.html         bilingual landing page linking to dashboard/
 ├── CHANGELOG.md       commit-by-commit change history (English)
-└── CHANGELOG.id.md    commit-by-commit change history (Bahasa Indonesia)
+├── CHANGELOG.id.md    commit-by-commit change history (Bahasa Indonesia)
+└── LICENSE            MIT License for the code
 ```
 
 See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the full commit history.
@@ -269,3 +270,7 @@ Without a proxy, `dashboard/bot.js` runs in local mode automatically. To enable 
 1. Deploy `worker/worker.js` using Cloudflare Workers (`worker/wrangler.toml`).
 2. Add `GEMINI_API_KEY` and/or `GROQ_API_KEY` as Cloudflare Worker Secrets (never commit API keys to Git).
 3. Point `WORKER_URL` at the top of `dashboard/bot.js` to your Worker URL. If the Worker is offline or hits a rate limit, the assistant switches back to local mode automatically.
+
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). Data, images, and libraries from other sources keep their own licenses and terms.

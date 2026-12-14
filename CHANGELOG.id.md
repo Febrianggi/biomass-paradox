@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-13: Melipat filter peta di balik tombol panah](#2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
+- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [`08afbc8` (2026-12-13): Melipat filter peta di balik tombol panah](#08afbc8-2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
 - [`1153666` (2026-12-13): Menghapus variabel warna yang tidak terpakai dari halaman muka](#1153666-2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
 - [`ec2dfa8` (2026-12-13): Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#ec2dfa8-2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
 - [`a5bef86` (2026-12-13): Permukaan neumorfik, sidebar tab, geser peta, serta tab Ringkasan dan Kesimpulan](#a5bef86-2026-12-13-permukaan-neumorfik-sidebar-tab-geser-peta-serta-tab-ringkasan-dan-kesimpulan)
@@ -59,7 +60,21 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-13: Melipat filter peta di balik tombol panah
+## 2026-12-14: Menambahkan Lisensi MIT
+
+Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
+
+### Berkas berubah (5)
+
+- `A` `LICENSE` — Teks Lisensi MIT beserta pemegang hak cipta
+- `M` `README.md` — Menambahkan bagian License dan mencantumkan `LICENSE` di struktur repositori
+- `M` `README.id.md` — Perubahan yang sama dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Perubahan yang sama dalam bahasa Indonesia
+
+---
+
+## `08afbc8` (2026-12-13): Melipat filter peta di balik tombol panah
 
 Bar kontrol di atas Peta Rezim kini bisa dilipat agar peta lebih lega. Tombol panah ada di kiri bar; saat terlipat, bar menyusut menjadi satu tombol **Filter negara** dengan panah ke kanan, dan saat terbuka tampilannya sama seperti sebelumnya.
 

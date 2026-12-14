@@ -213,7 +213,8 @@ Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transi
 │   └── wrangler.toml
 ├── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
 ├── CHANGELOG.md       riwayat perubahan per commit (English)
-└── CHANGELOG.id.md    riwayat perubahan per commit (Bahasa Indonesia)
+├── CHANGELOG.id.md    riwayat perubahan per commit (Bahasa Indonesia)
+└── LICENSE            Lisensi MIT untuk kode
 ```
 
 Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
@@ -269,3 +270,7 @@ Tanpa proxy, `dashboard/bot.js` berjalan otomatis dalam mode lokal. Untuk mengak
 1. Deploy `worker/worker.js` ke Cloudflare Workers (`worker/wrangler.toml`).
 2. Tambahkan `GEMINI_API_KEY` dan/atau `GROQ_API_KEY` sebagai Cloudflare Worker Secret (jangan pernah memasukkan kunci API ke Git).
 3. Arahkan `WORKER_URL` di bagian atas `dashboard/bot.js` ke URL Worker Anda. Jika Worker tidak terjangkau atau mencapai batas kuota, asisten otomatis beralih kembali ke mode lokal.
+
+## Lisensi
+
+Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

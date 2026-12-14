@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-13: Fold the map filters behind an arrow](#2026-12-13-fold-the-map-filters-behind-an-arrow)
+- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [`08afbc8` (2026-12-13): Fold the map filters behind an arrow](#08afbc8-2026-12-13-fold-the-map-filters-behind-an-arrow)
 - [`1153666` (2026-12-13): Remove unused colour variables from the landing page](#1153666-2026-12-13-remove-unused-colour-variables-from-the-landing-page)
 - [`ec2dfa8` (2026-12-13): SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#ec2dfa8-2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
 - [`a5bef86` (2026-12-13): Neumorphic surfaces, a tab sidebar, map panning, and Overview and Conclusion tabs](#a5bef86-2026-12-13-neumorphic-surfaces-a-tab-sidebar-map-panning-and-overview-and-conclusion-tabs)
@@ -59,7 +60,21 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-13: Fold the map filters behind an arrow
+## 2026-12-14: Add MIT License
+
+Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
+
+### Changed files (5)
+
+- `A` `LICENSE` — MIT License text with the copyright holders
+- `M` `README.md` — Added the License section and listed `LICENSE` in the repository structure
+- `M` `README.id.md` — Same changes in Indonesian
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Same changes in Indonesian
+
+---
+
+## `08afbc8` (2026-12-13): Fold the map filters behind an arrow
 
 The control bar above the Regime Map can now be folded so the map gets more room. An arrow sits at the left of the bar; folded, the bar shrinks to one **Country filters** button with the arrow pointing right, and open it looks as before.
 
