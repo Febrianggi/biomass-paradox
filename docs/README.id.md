@@ -1,12 +1,12 @@
 # Paradoks Biomassa dalam Transisi Energi-Iklim Global
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Analisis multivariat dan dashboard interaktif untuk 189 ekonomi berdaulat (8,02 miliar jiwa) pada enam indikator SDG 7 dan SDG 13 tahun 2019 dan 2023, dilengkapi proyeksi terawasi horizon 4 tahun ke 2027. Proyek ini mengelompokkan negara ke dalam rezim energi bersih dan emisi, menguji kestabilannya pada empat metode *clustering*, melacak posisi rezim serta jalur perubahan 2019-2023, dan memvalidasi model Elastic Net multivariabel pada `2019 -> 2023` untuk memproyeksikan indikator serta potensi perpindahan rezim pada 2027.
 
 - **Halaman pembuka:** https://febrianggi.github.io/biomass-paradox/
 - **Dashboard interaktif (ID/EN):** https://febrianggi.github.io/biomass-paradox/dashboard/
-- **Kamus data:** [`data/DATA_DICTIONARY.id.md`](data/DATA_DICTIONARY.id.md) ([English](data/DATA_DICTIONARY.md))
+- **Kamus data:** [`docs/DATA_DICTIONARY.id.md`](DATA_DICTIONARY.id.md) ([English](DATA_DICTIONARY.md))
 
 ## Mengapa analisis ini dibuat
 
@@ -33,7 +33,7 @@ Pemilihan tema paradoks biomassa, desain enam indikator, penggunaan pengelompoka
 
 ### Empat rezim global tahun 2023 (K-Means, k = 4)
 
-Di antara solusi multi-rezim (`k >= 3`), K-Means pada `k = 4` mencapai puncak stabilitas yang jelas (Jaccard bootstrap rata-rata 0,9533, minimum 0,9114, Silhouette 0,3485; [`table_04`](output/tables/table_04_model_comparison.csv)). Secara global, `k = 2` memang memiliki Silhouette lebih tinggi (0,4451, Jaccard rata-rata 0,9758), tetapi kelompok atasnya (`B2`) menggabungkan seluruh `R3` dan `R4` beserta 8 ekonomi `R2` ([`table_10`](output/tables/table_10_two_regime_alternative_k2.csv)). Kedua solusi tetap dilaporkan dan dapat dipilih di dashboard; `k = 4` dipakai sebagai tampilan utama karena memisahkan paradoks biomassa (`R1` vs `R2`) sekaligus ketergantungan fosil (`R3` vs `R4`).
+Di antara solusi multi-rezim (`k >= 3`), K-Means pada `k = 4` mencapai puncak stabilitas yang jelas (Jaccard bootstrap rata-rata 0,9533, minimum 0,9114, Silhouette 0,3485; [`table_04`](../output/tables/table_04_model_comparison.csv)). Secara global, `k = 2` memang memiliki Silhouette lebih tinggi (0,4451, Jaccard rata-rata 0,9758), tetapi kelompok atasnya (`B2`) menggabungkan seluruh `R3` dan `R4` beserta 8 ekonomi `R2` ([`table_10`](../output/tables/table_10_two_regime_alternative_k2.csv)). Kedua solusi tetap dilaporkan dan dapat dipilih di dashboard; `k = 4` dipakai sebagai tampilan utama karena memisahkan paradoks biomassa (`R1` vs `R2`) sekaligus ketergantungan fosil (`R3` vs `R4`).
 
 | Rezim | Negara | Median akses listrik (%) | Median memasak bersih (%) | Median pangsa EBT (%) | Median kapasitas EBT (W/kap) | Median CO2 (t/kap) | Jaccard |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@ Di antara solusi multi-rezim (`k >= 3`), K-Means pada `k = 4` mencapai puncak st
 | R3 Elektrifikasi efisien dan EBT modern | 95 | 100,0 | 98 | 17,14 | 552,2 | 3,67 | 0,974 |
 | R4 Intensif fosil dan emisi tinggi | 26 | 100,0 | 100 | 1,31 | 114,7 | 11,99 | 0,911 |
 
-Sumber: [`table_06`](output/tables/table_06_global_regime_profiles_2023.csv).
+Sumber: [`table_06`](../output/tables/table_06_global_regime_profiles_2023.csv).
 
 `R1` memperlihatkan paradoks biomassa secara langsung: median pangsa energi terbarukannya paling tinggi (78,98%), padahal median akses listriknya hanya 40,5%, median memasak bersih 5%, dan kapasitas pembangkit listrik terbarukannya baru 11,6 W per kapita.
 
@@ -57,11 +57,11 @@ Tidak ada aturan ambang potong manual per negara. Keempat algoritma berjalan sec
 - **PAM (K-Medoids):** Memilih empat ekonomi nyata sebagai medoid representatif (`TZA`, `PAK`, `JAM`, `SVN`) lalu memasukkan setiap ekonomi ke medoid Euklides terdekat, sehingga batas klaster lebih tahan terhadap nilai ekstrem.
 - **GMM (`mclust`, spesifikasi `VEV` pilihan BIC):** Memodelkan empat distribusi normal multivariat berbentuk elipsoidal dengan Expectation-Maximisation dan menempatkan setiap ekonomi ke komponen dengan probabilitas posterior tertinggi.
 
-**Penyelarasan label deterministik (sama untuk keempat metode):** Karena nomor klaster mentah dari algoritma tak terawasi bersifat acak, fungsi `order_regime_labels()` di `sdg_energy_transition_analysis.R` menyelaraskan keempat label secara konsisten: **R1** adalah klaster dengan rata-rata akses listrik terendah; dari tiga klaster sisanya, **R4** adalah klaster dengan rata-rata CO2 per kapita tertinggi; dari dua sisanya, **R2** adalah yang memiliki rata-rata akses listrik lebih rendah; dan sisanya menjadi **R3** (akses tinggi, intensitas energi rendah, dan kapasitas listrik EBT modern lebih kuat).
+**Penyelarasan label deterministik (sama untuk keempat metode):** Karena nomor klaster mentah dari algoritma tak terawasi bersifat acak, fungsi `order_regime_labels()` di `analysis/sdg_energy_transition_analysis.R` menyelaraskan keempat label secara konsisten: **R1** adalah klaster dengan rata-rata akses listrik terendah; dari tiga klaster sisanya, **R4** adalah klaster dengan rata-rata CO2 per kapita tertinggi; dari dua sisanya, **R2** adalah yang memiliki rata-rata akses listrik lebih rendah; dan sisanya menjadi **R3** (akses tinggi, intensitas energi rendah, dan kapasitas listrik EBT modern lebih kuat).
 
 ### Mengapa K-Means k = 4 dipilih meski skor k = 2 lebih tinggi
 
-Secara matematis murni pada indeks validitas internal global, K-Means `k = 2` memang unggul (Silhouette 0,4451; Davies-Bouldin 0,9291; Calinski-Harabasz 163,44; Jaccard rata-rata 0,9758) dibandingkan `k = 4` (Silhouette 0,3485; Davies-Bouldin 1,1096; Calinski-Harabasz 120,77; Jaccard rata-rata 0,9533; [`table_04`](output/tables/table_04_model_comparison.csv)). K-Means `k = 4` dipilih sebagai model utama atas tiga alasan:
+Secara matematis murni pada indeks validitas internal global, K-Means `k = 2` memang unggul (Silhouette 0,4451; Davies-Bouldin 0,9291; Calinski-Harabasz 163,44; Jaccard rata-rata 0,9758) dibandingkan `k = 4` (Silhouette 0,3485; Davies-Bouldin 1,1096; Calinski-Harabasz 120,77; Jaccard rata-rata 0,9533; [`table_04`](../output/tables/table_04_model_comparison.csv)). K-Means `k = 4` dipilih sebagai model utama atas tiga alasan:
 
 1. **Mengapa `k = 2` unggul secara geometri:** Celah tunggal terbesar di data global adalah pemisahan biner kasar antara ekonomi defisit akses dasar (`B1`, 60 ekonomi) dan ekonomi yang sudah terelektrifikasi (`B2`, 129 ekonomi).
 2. **Mengapa `k = 2` mengaburkan isu kebijakan utama:** `B2` mencampurkan pemimpin listrik terbarukan seperti Norwegia dan Swedia (`R3`) ke klaster yang sama dengan negara intensif fosil seperti Qatar dan Rusia (`R4`), sementara `B1` menggabungkan krisis biomassa tradisional akut (`R1`, memasak bersih median 5%) dengan ekonomi transisi berkembang (`R2`, 44%).
@@ -69,12 +69,12 @@ Secara matematis murni pada indeks validitas internal global, K-Means `k = 2` me
 
 ### Hasil inti lainnya
 
-- **Pilihan metode dan sensitivitas GMM:** Pada `k = 4`, K-Means sepakat cukup kuat dengan hierarki Ward D2 (ARI 0,795), tetapi rendah dengan GMM elipsoidal `VEV` pilihan BIC (ARI 0,3671, Silhouette 0,1975; [`table_05`](output/tables/table_05_ari_agreement_between_methods.csv)). Pada GMM `VEV`, dua komponen menyusut pada varians `elec_access` terstandar yang sangat kecil (0,00308 dan 0,00300), sejalan dengan 59,3% negara yang terkumpul di batas atas 100% akses listrik ([`table_01`](output/tables/table_01_data_quality_audit_2023.csv)). Saat kovarians GMM diganti menjadi sferis `EII`, Silhouette naik menjadi 0,3599 dan ARI terhadap K-Means melonjak menjadi 0,8421 ([`table_11`](output/tables/table_11_gmm_covariance_sensitivity.csv)), menunjukkan bahwa selisih GMM mencerminkan sensitivitas terhadap spesifikasi kovarians pada keenam fitur.
-- **Imputasi dan validasi eksternal:** Imputasi data hilang dengan `missMDA` pada `n = 207` ekonomi menghasilkan partisi yang identik pada 189 ekonomi bersama (ARI 1,0000). Dua variabel luar yang tidak dimasukkan ke model juga berbeda sangat tajam antarrezim: PDB per kapita PPP (Kruskal-Wallis H = 116,03, p = 5,527e-25) dan persentase penduduk perkotaan (H = 67,79, p = 1,271e-14) ([`output/console_summary.txt`](output/console_summary.txt)).
-- **Posisi rezim 2019 ke 2023:** Saat diproyeksikan ke centroid 2023, 183 dari 189 ekonomi bertahan di rezim yang sama ([`table_08`](output/tables/table_08_migration_matrix_2019_2023.csv)). Sebanyak 6 ekonomi naik akses atau menurunkan intensitas karbon (2 dari R1 ke R2: Kamerun, Lesotho; 1 dari R2 ke R3: India; 3 dari R4 ke R3: Amerika Serikat, Ukraina, Lebanon), dan 0 ekonomi turun. Ini perbandingan deskriptif terhadap struktur 2023, bukan estimasi dampak kebijakan.
-- **Jalur perubahan 2019 ke 2023:** Pengelompokan perubahan empat tahun dengan FANNY fuzzy memilih `k = 3` (eksponen keanggotaan 1,3, Jaccard sub-sampel rata-rata 0,9454), tetapi pemisahannya lemah (Silhouette 0,1909; ARI 0,6316 terhadap PAM; ARI 0,7402 terhadap FANNY selisih mentah; [`table_12`](output/tables/table_12_change_pathways_k_comparison.csv), [`table_13`](output/tables/table_13_change_pathway_profiles.csv), [`table_14`](output/tables/table_14_change_pathway_memberships.csv)). Jalur `P1` (68 ekonomi) memperluas akses dasar (median listrik +5,95 pp, memasak bersih +5 pp, pangsa EBT -0,47 pp, CO2 +0,001 t). Jalur `P2` (64 ekonomi) cenderung statis (listrik 0, memasak bersih 0, kapasitas EBT +14,32 W/kap, CO2 +0,013 t). Jalur `P3` (57 ekonomi) mempercepat dekarbonisasi modern (pangsa EBT +2,95 pp, kapasitas EBT +241,22 W/kap, intensitas energi -0,38 MJ/USD, CO2 -0,828 t). Kesepakatannya dengan rezim 2023 rendah (ARI 0,1402), sehingga `P1` sampai `P3` merangkum arah perubahan, bukan kelompok yang terpisah tajam.
-- **Proyeksi 2027 horizon 4 tahun dan potensi perpindahan rezim (`2019 -> 2023 -> 2027*`):** Seri resmi SDG 7 UNSD/Bank Dunia tahun 2025-2026 belum tersedia (0 baris), dan 2024 kehilangan separuh negara pada `7.2.1`/`7.3.1` (`271 -> 129`), sedangkan 2019 lengkap 100% pada seluruh 189 ekonomi ([`data/sdg_energy_climate_panel_2019.csv`](data/sdg_energy_climate_panel_2019.csv)). Divalidasi pada interval 4 tahun yang cocok `2019 -> 2023` di 10 lipatan ([`table_15`](output/tables/table_15_forecast_2027_cv_metrics.csv)), Elastic Net menurunkan MAE out-of-fold dibanding persistensi pada memasak bersih (`1,865` vs `2,471` pp, IK 95% `-0,931` sampai `-0,263`), akses listrik (`1,565` vs `2,578` pp), intensitas energi (`0,379` vs `0,413` MJ/USD), dan kapasitas listrik EBT (`88,66` vs `125,10` W/kap), sedikit lebih rendah pada pangsa EBT (`2,514` vs `2,636` pp), serta imbang pada CO2 (`0,544` vs `0,548` t/kap). Saat diproyeksikan ke centroid 2023, kesesuaian prediksi indikator di luar fold dengan peta rezim tetap 2023 mencapai 97,88% (`185/189`, Kappa `0,968`) vs 96,8% (`183/189`) untuk persistensi ([`table_16`](output/tables/table_16_forecast_2027_regime_migration.csv)). Menerapkan model penuh `2019 -> 2023` pada fitur 2023 memproyeksikan **7 ekonomi** berpindah rezim pada 2027 (0 turun; komposisi proyeksi 2027 `R1 = 25, R2 = 41, R3 = 100, R4 = 23`): `R1 -> R2` (`COG` margin `0,157`, `RWA` `0,047`), `R2 -> R3` (`PHL` `0,047`, `WSM` `0,039`), dan `R4 -> R3` (`KOR` `0,172`, plus perbatasan tipis `CHN` `0,005` dan `CAN` `0,003`; [`table_17`](output/tables/table_17_forecast_2027_country_projections.csv)). Ini adalah proyeksi out-of-sample dengan asumsi pola 2019-2023 berlanjut, bukan ramalan pasti.
-- **Posisi Indonesia dan ASEAN:** Indonesia bertahan di `R3` pada 2019, 2023, dan proyeksi 2027*, dengan akses listrik 99,4% dan memasak bersih 89% pada 2023 (naik dari 81% pada 2019; proyeksi 90,9% pada 2027*), tetapi kapasitas listrik terbarukannya baru 47,39 W per kapita (proyeksi 77,45 W pada 2027*), dibandingkan median `R3` sebesar 552,2 W dan Vietnam sebesar 476,30 W ([`table_09`](output/tables/table_09_indonesia_asean_benchmark.csv)).
+- **Pilihan metode dan sensitivitas GMM:** Pada `k = 4`, K-Means sepakat cukup kuat dengan hierarki Ward D2 (ARI 0,795), tetapi rendah dengan GMM elipsoidal `VEV` pilihan BIC (ARI 0,3671, Silhouette 0,1975; [`table_05`](../output/tables/table_05_ari_agreement_between_methods.csv)). Pada GMM `VEV`, dua komponen menyusut pada varians `elec_access` terstandar yang sangat kecil (0,00308 dan 0,00300), sejalan dengan 59,3% negara yang terkumpul di batas atas 100% akses listrik ([`table_01`](../output/tables/table_01_data_quality_audit_2023.csv)). Saat kovarians GMM diganti menjadi sferis `EII`, Silhouette naik menjadi 0,3599 dan ARI terhadap K-Means melonjak menjadi 0,8421 ([`table_11`](../output/tables/table_11_gmm_covariance_sensitivity.csv)), menunjukkan bahwa selisih GMM mencerminkan sensitivitas terhadap spesifikasi kovarians pada keenam fitur.
+- **Imputasi dan validasi eksternal:** Imputasi data hilang dengan `missMDA` pada `n = 207` ekonomi menghasilkan partisi yang identik pada 189 ekonomi bersama (ARI 1,0000). Dua variabel luar yang tidak dimasukkan ke model juga berbeda sangat tajam antarrezim: PDB per kapita PPP (Kruskal-Wallis H = 116,03, p = 5,527e-25) dan persentase penduduk perkotaan (H = 67,79, p = 1,271e-14) ([`output/console_summary.txt`](../output/console_summary.txt)).
+- **Posisi rezim 2019 ke 2023:** Saat diproyeksikan ke centroid 2023, 183 dari 189 ekonomi bertahan di rezim yang sama ([`table_08`](../output/tables/table_08_migration_matrix_2019_2023.csv)). Sebanyak 6 ekonomi naik akses atau menurunkan intensitas karbon (2 dari R1 ke R2: Kamerun, Lesotho; 1 dari R2 ke R3: India; 3 dari R4 ke R3: Amerika Serikat, Ukraina, Lebanon), dan 0 ekonomi turun. Ini perbandingan deskriptif terhadap struktur 2023, bukan estimasi dampak kebijakan.
+- **Jalur perubahan 2019 ke 2023:** Pengelompokan perubahan empat tahun dengan FANNY fuzzy memilih `k = 3` (eksponen keanggotaan 1,3, Jaccard sub-sampel rata-rata 0,9454), tetapi pemisahannya lemah (Silhouette 0,1909; ARI 0,6316 terhadap PAM; ARI 0,7402 terhadap FANNY selisih mentah; [`table_12`](../output/tables/table_12_change_pathways_k_comparison.csv), [`table_13`](../output/tables/table_13_change_pathway_profiles.csv), [`table_14`](../output/tables/table_14_change_pathway_memberships.csv)). Jalur `P1` (68 ekonomi) memperluas akses dasar (median listrik +5,95 pp, memasak bersih +5 pp, pangsa EBT -0,47 pp, CO2 +0,001 t). Jalur `P2` (64 ekonomi) cenderung statis (listrik 0, memasak bersih 0, kapasitas EBT +14,32 W/kap, CO2 +0,013 t). Jalur `P3` (57 ekonomi) mempercepat dekarbonisasi modern (pangsa EBT +2,95 pp, kapasitas EBT +241,22 W/kap, intensitas energi -0,38 MJ/USD, CO2 -0,828 t). Kesepakatannya dengan rezim 2023 rendah (ARI 0,1402), sehingga `P1` sampai `P3` merangkum arah perubahan, bukan kelompok yang terpisah tajam.
+- **Proyeksi 2027 horizon 4 tahun dan potensi perpindahan rezim (`2019 -> 2023 -> 2027*`):** Seri resmi SDG 7 UNSD/Bank Dunia tahun 2025-2026 belum tersedia (0 baris), dan 2024 kehilangan separuh negara pada `7.2.1`/`7.3.1` (`271 -> 129`), sedangkan 2019 lengkap 100% pada seluruh 189 ekonomi ([`data/sdg_energy_climate_panel_2019.csv`](../data/sdg_energy_climate_panel_2019.csv)). Divalidasi pada interval 4 tahun yang cocok `2019 -> 2023` di 10 lipatan ([`table_15`](../output/tables/table_15_forecast_2027_cv_metrics.csv)), Elastic Net menurunkan MAE out-of-fold dibanding persistensi pada memasak bersih (`1,865` vs `2,471` pp, IK 95% `-0,931` sampai `-0,263`), akses listrik (`1,565` vs `2,578` pp), intensitas energi (`0,379` vs `0,413` MJ/USD), dan kapasitas listrik EBT (`88,66` vs `125,10` W/kap), sedikit lebih rendah pada pangsa EBT (`2,514` vs `2,636` pp), serta imbang pada CO2 (`0,544` vs `0,548` t/kap). Saat diproyeksikan ke centroid 2023, kesesuaian prediksi indikator di luar fold dengan peta rezim tetap 2023 mencapai 97,88% (`185/189`, Kappa `0,968`) vs 96,8% (`183/189`) untuk persistensi ([`table_16`](../output/tables/table_16_forecast_2027_regime_migration.csv)). Menerapkan model penuh `2019 -> 2023` pada fitur 2023 memproyeksikan **7 ekonomi** berpindah rezim pada 2027 (0 turun; komposisi proyeksi 2027 `R1 = 25, R2 = 41, R3 = 100, R4 = 23`): `R1 -> R2` (`COG` margin `0,157`, `RWA` `0,047`), `R2 -> R3` (`PHL` `0,047`, `WSM` `0,039`), dan `R4 -> R3` (`KOR` `0,172`, plus perbatasan tipis `CHN` `0,005` dan `CAN` `0,003`; [`table_17`](../output/tables/table_17_forecast_2027_country_projections.csv)). Ini adalah proyeksi out-of-sample dengan asumsi pola 2019-2023 berlanjut, bukan ramalan pasti.
+- **Posisi Indonesia dan ASEAN:** Indonesia bertahan di `R3` pada 2019, 2023, dan proyeksi 2027*, dengan akses listrik 99,4% dan memasak bersih 89% pada 2023 (naik dari 81% pada 2019; proyeksi 90,9% pada 2027*), tetapi kapasitas listrik terbarukannya baru 47,39 W per kapita (proyeksi 77,45 W pada 2027*), dibandingkan median `R3` sebesar 552,2 W dan Vietnam sebesar 476,30 W ([`table_09`](../output/tables/table_09_indonesia_asean_benchmark.csv)).
 
 **Apa yang berubah selama 2019–2023?** Skala dan centroid memakai seluruh ekonomi 2023. Angka 97,88% mengukur kesesuaian pada peta tetap ini. Kinerja seluruh prosedur klaster belum diuji di luar sampel. Elastic Net mengenali tiga dari enam perpindahan aktual. Dengan margin proyeksi Kanada 0,003 dan Tiongkok 0,005, sedikit perubahan input dapat membalik klasifikasi 2027.
 
@@ -128,7 +128,7 @@ Tips baca tambahan:
 
 ## Kenalan dengan BiOT, asisten data
 
-<img src="dashboard/img/biot-96.webp" alt="Maskot BiOT: panci masak hijau di atas api kayu bakar, dengan asap yang melengkung menjadi daun" width="72" align="left">
+<img src="../dashboard/img/biot-96.webp" alt="Maskot BiOT: panci masak hijau di atas api kayu bakar, dengan asap yang melengkung menjadi daun" width="72" align="left">
 
 **BiOT** adalah asisten data yang tertanam di proyek ini. Namanya gabungan dari **Bio**massa dan b**OT**, dan maskotnya merangkum paradoksnya dalam satu gambar: panci masak yang dipanaskan kayu bakar, dengan asap yang berubah menjadi daun. Api kayu dihitung sebagai energi "terbarukan" pada SDG 7.2.1, padahal justru biomassa tradisional inilah yang membuat akses memasak bersih tetap rendah. BiOT hadir untuk membantu pembaca memilah hal itu negara per negara.
 
@@ -150,7 +150,7 @@ Dua mode kerja (statusnya terlihat di bagian bawah panel):
 
 ### Sumber data dan indikator
 
-Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Definisi lengkap seluruh kolom pada panel mentah dan tabel hasil analisis tercatat di [Kamus Data (`data/DATA_DICTIONARY.id.md`)](data/DATA_DICTIONARY.id.md), melengkapi ringkasan CSV indikator utama di [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
+Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Definisi lengkap seluruh kolom pada panel mentah dan tabel hasil analisis tercatat di [Kamus Data (`docs/DATA_DICTIONARY.id.md`)](DATA_DICTIONARY.id.md), melengkapi ringkasan CSV indikator utama di [`data/sdg_data_dictionary.csv`](../data/sdg_data_dictionary.csv).
 
 | Fitur | Indikator | Transformasi |
 |---|---|---|
@@ -161,22 +161,22 @@ Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Definisi
 | `energy_intensity` | SDG 7.3.1, intensitas energi primer (MJ per USD PPP 2021) | log(1 + x), lalu z-score |
 | `co2_per_capita` | Emisi CO2 per kapita (ton) | log(1 + x), lalu z-score |
 
-- Panel 2023 tersimpan ([`data/sdg_energy_climate_panel_2023.csv`](data/sdg_energy_climate_panel_2023.csv)) dan panel baseline 2019 ([`data/sdg_energy_climate_panel_2019.csv`](data/sdg_energy_climate_panel_2019.csv)) menyediakan data 2019 dan 2023 lengkap 100% untuk 189 ekonomi berdaulat (8,02 miliar jiwa; [`output/console_summary.txt`](output/console_summary.txt)). Data hilang terbanyak pada unduhan mentah 215 ekonomi tahun 2023 berada pada `clean_cooking` (23 ekonomi, 10,7%; [`table_01`](output/tables/table_01_data_quality_audit_2023.csv)).
+- Panel 2023 tersimpan ([`data/sdg_energy_climate_panel_2023.csv`](../data/sdg_energy_climate_panel_2023.csv)) dan panel baseline 2019 ([`data/sdg_energy_climate_panel_2019.csv`](../data/sdg_energy_climate_panel_2019.csv)) menyediakan data 2019 dan 2023 lengkap 100% untuk 189 ekonomi berdaulat (8,02 miliar jiwa; [`output/console_summary.txt`](../output/console_summary.txt)). Data hilang terbanyak pada unduhan mentah 215 ekonomi tahun 2023 berada pada `clean_cooking` (23 ekonomi, 10,7%; [`table_01`](../output/tables/table_01_data_quality_audit_2023.csv)).
 - Emisi CO2 per kapita berasal dari World Bank (EDGAR, AR5) dan diisi dari seri UNSD (IEA) bila kosong; sumber tiap baris tercatat di kolom `co2_source`.
 - PDB per kapita PPP dan persentase penduduk perkotaan tidak dipakai dalam pelatihan model, melainkan hanya sebagai validator eksternal.
 
 ### Ringkasan alur analisis
 
-Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) (dengan versi naratif R Markdown untuk Tahap 1 s.d. 5C di [`sdg_energy_transition_analysis.Rmd`](sdg_energy_transition_analysis.Rmd)) dengan `set.seed(2026)`:
+Seluruh langkah berada di [`analysis/sdg_energy_transition_analysis.R`](../analysis/sdg_energy_transition_analysis.R) (dengan versi naratif R Markdown untuk Tahap 1 s.d. 5C di [`analysis/sdg_energy_transition_analysis.Rmd`](../analysis/sdg_energy_transition_analysis.Rmd)) dengan `set.seed(2026)`:
 
-1. **Prapengolahan:** Menerapkan `log(1 + x)` pada tiga indikator yang menceng kanan (menurunkan skewness absolut maksimum dari 5,87 menjadi 1,74; [`table_02`](output/tables/table_02_descriptive_stats_transformation.csv)), lalu menstandardisasi keenam fitur memakai rata-rata dan simpangan baku 2023.
-2. **Diagnostik:** Memeriksa pencilan multivariat dengan jarak Mahalanobis (`D^2 > 22,46`, kuantil chi-kuadrat 0,999; enam ekonomi melewati batas dan tetap dipertahankan di [`table_03`](output/tables/table_03_mahalanobis_outliers.csv)). Nilai KMO keseluruhan 0,767, Hopkins H 0,9995, dan PC1 menjelaskan 59,4% varians ([`output/console_summary.txt`](output/console_summary.txt)).
+1. **Prapengolahan:** Menerapkan `log(1 + x)` pada tiga indikator yang menceng kanan (menurunkan skewness absolut maksimum dari 5,87 menjadi 1,74; [`table_02`](../output/tables/table_02_descriptive_stats_transformation.csv)), lalu menstandardisasi keenam fitur memakai rata-rata dan simpangan baku 2023.
+2. **Diagnostik:** Memeriksa pencilan multivariat dengan jarak Mahalanobis (`D^2 > 22,46`, kuantil chi-kuadrat 0,999; enam ekonomi melewati batas dan tetap dipertahankan di [`table_03`](../output/tables/table_03_mahalanobis_outliers.csv)). Nilai KMO keseluruhan 0,767, Hopkins H 0,9995, dan PC1 menjelaskan 59,4% varians ([`output/console_summary.txt`](../output/console_summary.txt)).
 3. **Clustering (`k = 2` sampai `6`):** Membandingkan K-Means (`nstart = 100`), PAM/K-Medoids, hierarki Ward D2 (jarak Euklides), dan Gaussian Mixture Model (`mclust`, kovarians dipilih dengan BIC).
-4. **Evaluasi dan stabilitas:** Menghitung Silhouette, Davies-Bouldin, Calinski-Harabasz, Dunn, ARI antarmetode ([`table_05`](output/tables/table_05_ari_agreement_between_methods.csv)), serta Jaccard bootstrap `B = 500` (`fpc::clusterboot`; untuk GMM bootstrap ditulis manual dan jumlah replikasi berhasil dihitung langsung dari matriks hasil; [`table_04`](output/tables/table_04_model_comparison.csv)).
-5. **Uji sensitivitas dan validasi eksternal:** Membandingkan dengan imputasi `missMDA::imputePCA` pada `n = 207` ekonomi (minimal 4 indikator teramati), menguji GMM sferis `EII` vs `VEV` ([`table_11`](output/tables/table_11_gmm_covariance_sensitivity.csv)), serta menjalankan uji Kruskal-Wallis pada PDB per kapita PPP dan urbanisasi.
-6. **Proyeksi 2019:** Menskalakan data 2019 memakai parameter 2023 dan menempatkan tiap ekonomi ke centroid K-Means 2023 terdekat tanpa melatih ulang model pada data 2019 ([`table_08`](output/tables/table_08_migration_matrix_2019_2023.csv)).
-7. **Jalur perubahan 2019 ke 2023:** Menstandardisasi selisih 2019 ke 2023 (selisih poin persen untuk tiga pangsa, selisih `log(1 + x)` untuk kapasitas EBT, intensitas energi, dan CO2) lalu mengelompokkannya dengan FANNY fuzzy (`cluster::fanny`, `k = 2` sampai `6`). Eksponen keanggotaan dipilih dari nilai terbesar di `{2; 1,7; 1,5; 1,3; 1,2}` yang menghasilkan `k` klaster berbeda untuk setiap `k` (nilai bawaan 2 menghasilkan keanggotaan seragam). Aturan memilih `k` paling stabil pada 200 sub-sampel 80% dengan ukuran setiap klaster minimal 10 ekonomi, serta menandai struktur lemah bila Silhouette < 0,25 atau Jaccard rata-rata < 0,75. PAM pada fitur yang sama dan FANNY pada selisih mentah menjadi uji sensitivitas ([`table_12`](output/tables/table_12_change_pathways_k_comparison.csv)).
-8. **Proyeksi terawasi 4 tahunan ke 2027:** Melatih Elastic Net multivariabel (`glmnet`, alpha 0,1 sampai 1 dan lambda dipilih di 10 lipatan dalam, standardisasi hanya dari lipatan latih) bersama OLS *own-lag* dan persistensi pada horizon 4 tahun yang cocok `2019 -> 2023` di 10 lipatan luar yang sama ([`table_15`](output/tables/table_15_forecast_2027_cv_metrics.csv)). Mengevaluasi MAE/RMSE/R2 out-of-fold per indikator (dengan IK 95% bootstrap berpasangan 2.000 sampel ulang) serta akurasi rezim out-of-fold ([`table_16`](output/tables/table_16_forecast_2027_regime_migration.csv)), lalu melatih ulang pada seluruh 189 ekonomi dan menerapkannya pada fitur 2023 untuk memproyeksikan keenam indikator, rezim 2027*, dan margin centroid ([`table_17`](output/tables/table_17_forecast_2027_country_projections.csv)).
+4. **Evaluasi dan stabilitas:** Menghitung Silhouette, Davies-Bouldin, Calinski-Harabasz, Dunn, ARI antarmetode ([`table_05`](../output/tables/table_05_ari_agreement_between_methods.csv)), serta Jaccard bootstrap `B = 500` (`fpc::clusterboot`; untuk GMM bootstrap ditulis manual dan jumlah replikasi berhasil dihitung langsung dari matriks hasil; [`table_04`](../output/tables/table_04_model_comparison.csv)).
+5. **Uji sensitivitas dan validasi eksternal:** Membandingkan dengan imputasi `missMDA::imputePCA` pada `n = 207` ekonomi (minimal 4 indikator teramati), menguji GMM sferis `EII` vs `VEV` ([`table_11`](../output/tables/table_11_gmm_covariance_sensitivity.csv)), serta menjalankan uji Kruskal-Wallis pada PDB per kapita PPP dan urbanisasi.
+6. **Proyeksi 2019:** Menskalakan data 2019 memakai parameter 2023 dan menempatkan tiap ekonomi ke centroid K-Means 2023 terdekat tanpa melatih ulang model pada data 2019 ([`table_08`](../output/tables/table_08_migration_matrix_2019_2023.csv)).
+7. **Jalur perubahan 2019 ke 2023:** Menstandardisasi selisih 2019 ke 2023 (selisih poin persen untuk tiga pangsa, selisih `log(1 + x)` untuk kapasitas EBT, intensitas energi, dan CO2) lalu mengelompokkannya dengan FANNY fuzzy (`cluster::fanny`, `k = 2` sampai `6`). Eksponen keanggotaan dipilih dari nilai terbesar di `{2; 1,7; 1,5; 1,3; 1,2}` yang menghasilkan `k` klaster berbeda untuk setiap `k` (nilai bawaan 2 menghasilkan keanggotaan seragam). Aturan memilih `k` paling stabil pada 200 sub-sampel 80% dengan ukuran setiap klaster minimal 10 ekonomi, serta menandai struktur lemah bila Silhouette < 0,25 atau Jaccard rata-rata < 0,75. PAM pada fitur yang sama dan FANNY pada selisih mentah menjadi uji sensitivitas ([`table_12`](../output/tables/table_12_change_pathways_k_comparison.csv)).
+8. **Proyeksi terawasi 4 tahunan ke 2027:** Melatih Elastic Net multivariabel (`glmnet`, alpha 0,1 sampai 1 dan lambda dipilih di 10 lipatan dalam, standardisasi hanya dari lipatan latih) bersama OLS *own-lag* dan persistensi pada horizon 4 tahun yang cocok `2019 -> 2023` di 10 lipatan luar yang sama ([`table_15`](../output/tables/table_15_forecast_2027_cv_metrics.csv)). Mengevaluasi MAE/RMSE/R2 out-of-fold per indikator (dengan IK 95% bootstrap berpasangan 2.000 sampel ulang) serta akurasi rezim out-of-fold ([`table_16`](../output/tables/table_16_forecast_2027_regime_migration.csv)), lalu melatih ulang pada seluruh 189 ekonomi dan menerapkannya pada fitur 2023 untuk memproyeksikan keenam indikator, rezim 2027*, dan margin centroid ([`table_17`](../output/tables/table_17_forecast_2027_country_projections.csv)).
 
 ## Keterbatasan
 
@@ -193,16 +193,21 @@ Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transi
 
 ```text
 .
-├── sdg_energy_transition_analysis.R     alur analisis R lengkap dari panel 2019 dan 2023 tersimpan
-├── sdg_energy_transition_analysis.Rmd   dokumen R Markdown reproduksibel (Tahap 1 s.d. 5C)
-├── download_sdg_data.R                  opsional: unduh ulang data dari API UNSD dan World Bank
+├── analysis/
+│   ├── sdg_energy_transition_analysis.R     alur analisis R lengkap dari panel 2019 dan 2023 tersimpan
+│   ├── sdg_energy_transition_analysis.Rmd   dokumen R Markdown reproduksibel (Tahap 1 s.d. 5C)
+│   └── download_sdg_data.R                  opsional: unduh ulang data dari API UNSD dan World Bank
 ├── data/
 │   ├── sdg_energy_climate_panel_2023.csv        panel 2023 (215 ekonomi, 189 data lengkap)
 │   ├── sdg_energy_climate_panel_2019.csv        panel baseline 2019 lengkap (189 ekonomi)
 │   ├── iso3166_country_names.csv
-│   ├── sdg_data_dictionary.csv                  kamus indikator ringkas (15 variabel inti & eksternal)
+│   └── sdg_data_dictionary.csv                  kamus indikator ringkas (15 variabel inti & eksternal)
+├── docs/
+│   ├── README.id.md                             README bahasa Indonesia
 │   ├── DATA_DICTIONARY.md                       kamus data lengkap (English)
-│   └── DATA_DICTIONARY.id.md                    kamus data lengkap (Bahasa Indonesia)
+│   ├── DATA_DICTIONARY.id.md                    kamus data lengkap (Bahasa Indonesia)
+│   ├── CHANGELOG.md                             riwayat perubahan per commit (English)
+│   └── CHANGELOG.id.md                          riwayat perubahan per commit (Bahasa Indonesia)
 ├── output/
 │   ├── tables/    table_01 s.d. table_17 (CSV)
 │   ├── figures/   fig01 s.d. fig06 (PNG, 300 DPI)
@@ -210,18 +215,17 @@ Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transi
 ├── dashboard/
 │   ├── index.html
 │   ├── bot.js
+│   ├── forest-intro.js
 │   ├── data/      dashboard_data.json, dashboard_data.js
 │   └── img/       foto, ilustrasi, dan tekstur kabut
 ├── worker/
 │   ├── worker.js      proxy Cloudflare Worker opsional (Gemini utama, Groq cadangan)
 │   └── wrangler.toml
 ├── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
-├── CHANGELOG.md       riwayat perubahan per commit (English)
-├── CHANGELOG.id.md    riwayat perubahan per commit (Bahasa Indonesia)
 └── LICENSE            Lisensi MIT untuk kode
 ```
 
-Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
+Lihat [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) ([English](CHANGELOG.md)) untuk riwayat perubahan per commit.
 
 ## Cara mereproduksi dan menjalankan di lokal
 
@@ -242,7 +246,7 @@ install.packages(c(
 Lalu jalankan:
 
 ```bash
-Rscript sdg_energy_transition_analysis.R
+Rscript analysis/sdg_energy_transition_analysis.R
 ```
 
 Skrip membaca `data/sdg_energy_climate_panel_2019.csv` dan `data/sdg_energy_climate_panel_2023.csv` secara luring dan menulis ulang `output/tables/`, `output/figures/`, serta `dashboard/data/`.
@@ -250,7 +254,7 @@ Skrip membaca `data/sdg_energy_climate_panel_2019.csv` dan `data/sdg_energy_clim
 Untuk merender laporan HTML mandiri dari R Markdown untuk Tahap 1 s.d. 5C (memerlukan paket `rmarkdown` dan `knitr`):
 
 ```bash
-Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
+Rscript -e "rmarkdown::render('analysis/sdg_energy_transition_analysis.Rmd')"
 ```
 
 ### 2. Mengunduh ulang data terbaru (opsional)
@@ -258,7 +262,7 @@ Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
 Membutuhkan koneksi internet dan paket R `httr2`, `jsonlite`, `dplyr`, `tidyr`, `readr`, serta `countrycode`:
 
 ```bash
-Rscript download_sdg_data.R
+Rscript analysis/download_sdg_data.R
 ```
 
 Skrip memperbarui berkas di `data/`. Isi variabel lingkungan `SDG_RDS_CACHE` dengan lokasi folder bila ingin menyimpan cache respons API. Setelah selesai, jalankan ulang langkah 1.
@@ -283,4 +287,4 @@ Tanpa proxy, `dashboard/bot.js` berjalan otomatis dalam mode lokal. Untuk mengak
 
 ## Lisensi
 
-Kode di repositori ini dirilis dengan [Lisensi MIT](LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.
+Kode di repositori ini dirilis dengan [Lisensi MIT](../LICENSE). Data, gambar, dan pustaka dari sumber lain tetap mengikuti lisensi dan ketentuan masing-masing.

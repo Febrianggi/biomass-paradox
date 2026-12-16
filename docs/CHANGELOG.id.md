@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`f80390c` (2026-12-16): Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#f80390c-2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
 - [`ef7c66b` (2026-12-14): Menambahkan Lisensi MIT](#ef7c66b-2026-12-14-menambahkan-lisensi-mit)
 - [`08afbc8` (2026-12-13): Melipat filter peta di balik tombol panah](#08afbc8-2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
 - [`1153666` (2026-12-13): Menghapus variabel warna yang tidak terpakai dari halaman muka](#1153666-2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
@@ -61,7 +62,31 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-16: Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten
+## 2026-12-16: Merapikan lokasi berkas
+
+Mengelompokkan dokumentasi (`README.id.md`, catatan perubahan, dan kamus data dwibahasa) ke `docs/`, skrip analisis R/Rmd ke `analysis/`, serta `forest-intro.js` ke `dashboard/`, sekaligus memperbarui seluruh jalur relatif di skrip, HTML, dan dokumentasi.
+
+<details><summary>Berkas berubah (13)</summary>
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `download_sdg_data.R` -> `analysis/download_sdg_data.R` — Dipindahkan dari `download_sdg_data.R` ke `analysis/download_sdg_data.R`
+- `R` `sdg_energy_transition_analysis.R` -> `analysis/sdg_energy_transition_analysis.R` — Dipindahkan dari `sdg_energy_transition_analysis.R` ke `analysis/sdg_energy_transition_analysis.R`
+- `R` `sdg_energy_transition_analysis.Rmd` -> `analysis/sdg_energy_transition_analysis.Rmd` — Dipindahkan dari `sdg_energy_transition_analysis.Rmd` ke `analysis/sdg_energy_transition_analysis.Rmd`
+- `R` `forest-intro.js` -> `dashboard/forest-intro.js` — Dipindahkan dari `forest-intro.js` ke `dashboard/forest-intro.js`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Mengisi hash commit sebelumnya dan mencatat penataan lokasi berkas
+- `R` `data/DATA_DICTIONARY.id.md` -> `docs/DATA_DICTIONARY.id.md` — Dipindahkan dari `data/DATA_DICTIONARY.id.md` ke `docs/DATA_DICTIONARY.id.md`
+- `R` `data/DATA_DICTIONARY.md` -> `docs/DATA_DICTIONARY.md` — Dipindahkan dari `data/DATA_DICTIONARY.md` ke `docs/DATA_DICTIONARY.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `M` `index.html` — Memperbarui jalur aset/dokumen agar mengikuti lokasi baru
+
+</details>
+
+---
+
+## `f80390c` (2026-12-16): Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten
 
 Menambahkan dokumen R Markdown reproduksibel (`sdg_energy_transition_analysis.Rmd`) bersama kamus data lengkap bahasa Inggris dan Indonesia yang ditautkan dari kedua README, serta merapikan tata letak teks kartu dan lebar bar kontrol di dashboard dan halaman pembuka agar teks mengisi penuh ke kanan dan kotak kontrol ringkas menyesuaikan ukuran kontennya.
 

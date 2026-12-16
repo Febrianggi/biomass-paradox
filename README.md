@@ -1,12 +1,12 @@
 # The Biomass Paradox in the Global Energy-Climate Transition
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 A multivariate analysis and interactive dashboard covering 189 sovereign economies (8.02 billion people) across six SDG 7 and SDG 13 indicators for 2019 and 2023, paired with 4-year supervised projections to 2027. The project groups economies into clean-energy and emissions regimes, checks how stable those regimes are across four clustering methods, tracks 2019-2023 regime positions and change pathways, and validates multi-target Elastic Net models on `2019 -> 2023` to project 2027 indicators and potential regime shifts.
 
 - **Landing page:** https://febrianggi.github.io/biomass-paradox/
 - **Interactive dashboard (ID/EN):** https://febrianggi.github.io/biomass-paradox/dashboard/
-- **Data dictionary:** [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md) ([Bahasa Indonesia](data/DATA_DICTIONARY.id.md))
+- **Data dictionary:** [`docs/DATA_DICTIONARY.md`](docs/DATA_DICTIONARY.md) ([Bahasa Indonesia](docs/DATA_DICTIONARY.id.md))
 
 ## Why this analysis exists
 
@@ -57,7 +57,7 @@ None of the four algorithms uses manual country cut-offs. All four run unsupervi
 - **PAM (K-Medoids):** Selects four actual economies as representative medoids (`TZA`, `PAK`, `JAM`, `SVN`) and assigns every economy to its nearest Euclidean medoid, making boundaries less sensitive to extreme values.
 - **GMM (`mclust`, BIC-selected `VEV`):** Fits four ellipsoidal multivariate Gaussian distributions via Expectation-Maximisation and assigns each economy to the component with the highest posterior probability.
 
-**Deterministic label alignment (identical for all four methods):** Because raw cluster numbers from unsupervised algorithms are arbitrary, `order_regime_labels()` in `sdg_energy_transition_analysis.R` maps the four clusters consistently: **R1** is the cluster with the lowest mean electricity access; among the remaining three, **R4** is the cluster with the highest mean CO2 per capita; between the remaining two, **R2** has the lower mean electricity access; and the remaining cluster becomes **R3** (high access, low energy intensity, and higher modern renewable capacity).
+**Deterministic label alignment (identical for all four methods):** Because raw cluster numbers from unsupervised algorithms are arbitrary, `order_regime_labels()` in `analysis/sdg_energy_transition_analysis.R` maps the four clusters consistently: **R1** is the cluster with the lowest mean electricity access; among the remaining three, **R4** is the cluster with the highest mean CO2 per capita; between the remaining two, **R2** has the lower mean electricity access; and the remaining cluster becomes **R3** (high access, low energy intensity, and higher modern renewable capacity).
 
 ### Why K-Means k = 4 was chosen over k = 2
 
@@ -150,7 +150,7 @@ Two modes, shown at the bottom of the panel:
 
 ### Data sources and indicators
 
-Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Complete definitions of every column in the raw panels and analysis tables are documented in the [Data Dictionary (`data/DATA_DICTIONARY.md`)](data/DATA_DICTIONARY.md), alongside the compact indicator CSV in [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
+Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Complete definitions of every column in the raw panels and analysis tables are documented in the [Data Dictionary (`docs/DATA_DICTIONARY.md`)](docs/DATA_DICTIONARY.md), alongside the compact indicator CSV in [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
 
 | Feature | Indicator | Transformation |
 |---|---|---|
@@ -167,7 +167,7 @@ Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Complet
 
 ### Pipeline summary
 
-All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) (with a narrative R Markdown version for Stages 1 to 5C in [`sdg_energy_transition_analysis.Rmd`](sdg_energy_transition_analysis.Rmd)) with `set.seed(2026)`:
+All steps live in [`analysis/sdg_energy_transition_analysis.R`](analysis/sdg_energy_transition_analysis.R) (with a narrative R Markdown version for Stages 1 to 5C in [`analysis/sdg_energy_transition_analysis.Rmd`](analysis/sdg_energy_transition_analysis.Rmd)) with `set.seed(2026)`:
 
 1. **Preprocessing:** Apply `log(1 + x)` to the three right-skewed indicators (reducing maximum absolute skewness from 5.87 to 1.74; [`table_02`](output/tables/table_02_descriptive_stats_transformation.csv)), then standardise all six features using 2023 means and standard deviations.
 2. **Diagnostics:** Screen multivariate outliers via Mahalanobis distance (`D^2 > 22.46`, 0.999 chi-square quantile; six economies flagged and kept in [`table_03`](output/tables/table_03_mahalanobis_outliers.csv)). Overall KMO is 0.767, Hopkins H is 0.9995, and PC1 explains 59.4% of variance ([`output/console_summary.txt`](output/console_summary.txt)).
@@ -193,16 +193,21 @@ All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_ana
 
 ```text
 .
-├── sdg_energy_transition_analysis.R     full R pipeline from the saved 2019 and 2023 panels
-├── sdg_energy_transition_analysis.Rmd   reproducible R Markdown report (Stages 1 to 5C)
-├── download_sdg_data.R                  optional: re-download data from UNSD and World Bank APIs
+├── analysis/
+│   ├── sdg_energy_transition_analysis.R     full R pipeline from the saved 2019 and 2023 panels
+│   ├── sdg_energy_transition_analysis.Rmd   reproducible R Markdown report (Stages 1 to 5C)
+│   └── download_sdg_data.R                  optional: re-download data from UNSD and World Bank APIs
 ├── data/
 │   ├── sdg_energy_climate_panel_2023.csv        2023 panel (215 economies, 189 complete cases)
 │   ├── sdg_energy_climate_panel_2019.csv        complete 2019 baseline panel (189 economies)
 │   ├── iso3166_country_names.csv
-│   ├── sdg_data_dictionary.csv                  compact indicator dictionary (15 core & external variables)
+│   └── sdg_data_dictionary.csv                  compact indicator dictionary (15 core & external variables)
+├── docs/
+│   ├── README.id.md                             Indonesian README
 │   ├── DATA_DICTIONARY.md                       complete data dictionary (English)
-│   └── DATA_DICTIONARY.id.md                    complete data dictionary (Bahasa Indonesia)
+│   ├── DATA_DICTIONARY.id.md                    complete data dictionary (Bahasa Indonesia)
+│   ├── CHANGELOG.md                             commit-by-commit change history (English)
+│   └── CHANGELOG.id.md                          commit-by-commit change history (Bahasa Indonesia)
 ├── output/
 │   ├── tables/    table_01 to table_17 (CSV)
 │   ├── figures/   fig01 to fig06 (PNG, 300 DPI)
@@ -210,18 +215,17 @@ All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_ana
 ├── dashboard/
 │   ├── index.html
 │   ├── bot.js
+│   ├── forest-intro.js
 │   ├── data/      dashboard_data.json, dashboard_data.js
 │   └── img/       photos, illustrations, and mist texture
 ├── worker/
 │   ├── worker.js      optional Cloudflare Worker proxy (Gemini primary, Groq failover)
 │   └── wrangler.toml
 ├── index.html         bilingual landing page linking to dashboard/
-├── CHANGELOG.md       commit-by-commit change history (English)
-├── CHANGELOG.id.md    commit-by-commit change history (Bahasa Indonesia)
 └── LICENSE            MIT License for the code
 ```
 
-See [`CHANGELOG.md`](CHANGELOG.md) ([Bahasa Indonesia](CHANGELOG.id.md)) for the full commit history.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) ([Bahasa Indonesia](docs/CHANGELOG.id.md)) for the full commit history.
 
 ## How to reproduce and run locally
 
@@ -242,7 +246,7 @@ install.packages(c(
 Then run:
 
 ```bash
-Rscript sdg_energy_transition_analysis.R
+Rscript analysis/sdg_energy_transition_analysis.R
 ```
 
 This reads `data/sdg_energy_climate_panel_2019.csv` and `data/sdg_energy_climate_panel_2023.csv` offline and regenerates `output/tables/`, `output/figures/`, and `dashboard/data/`.
@@ -250,7 +254,7 @@ This reads `data/sdg_energy_climate_panel_2019.csv` and `data/sdg_energy_climate
 To knit the standalone HTML report for Stages 1 to 5C (`rmarkdown` and `knitr` required):
 
 ```bash
-Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
+Rscript -e "rmarkdown::render('analysis/sdg_energy_transition_analysis.Rmd')"
 ```
 
 ### 2. Re-download fresh data (optional)
@@ -258,7 +262,7 @@ Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
 Requires internet access and the R packages `httr2`, `jsonlite`, `dplyr`, `tidyr`, `readr`, and `countrycode`:
 
 ```bash
-Rscript download_sdg_data.R
+Rscript analysis/download_sdg_data.R
 ```
 
 This refreshes data files in `data/`. Set `SDG_RDS_CACHE` to a folder path if you want to cache raw API responses. Re-run step 1 afterwards to refresh outputs.

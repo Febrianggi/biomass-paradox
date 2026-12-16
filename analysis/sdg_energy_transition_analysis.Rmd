@@ -48,9 +48,10 @@ select <- dplyr::select
 filter <- dplyr::filter
 count  <- dplyr::count
 
-data_dir <- "data"
-tab_dir  <- file.path("output", "tables")
-fig_dir  <- file.path("output", "figures")
+base_dir <- if (file.exists("data/sdg_energy_climate_panel_2023.csv")) "." else ".."
+data_dir <- file.path(base_dir, "data")
+tab_dir  <- file.path(base_dir, "output", "tables")
+fig_dir  <- file.path(base_dir, "output", "figures")
 
 dir.create(tab_dir, recursive = TRUE, showWarnings = FALSE)
 dir.create(fig_dir, recursive = TRUE, showWarnings = FALSE)

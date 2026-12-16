@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`f80390c` (2026-12-16): Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#f80390c-2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
 - [`ef7c66b` (2026-12-14): Add MIT License](#ef7c66b-2026-12-14-add-mit-license)
 - [`08afbc8` (2026-12-13): Fold the map filters behind an arrow](#08afbc8-2026-12-13-fold-the-map-filters-behind-an-arrow)
 - [`1153666` (2026-12-13): Remove unused colour variables from the landing page](#1153666-2026-12-13-remove-unused-colour-variables-from-the-landing-page)
@@ -61,7 +62,31 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-16: Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars
+## 2026-12-16: Manage files location
+
+Grouped documentation (`README.id.md`, changelogs, and bilingual data dictionaries) into `docs/`, analysis R/Rmd scripts into `analysis/`, and `forest-intro.js` into `dashboard/`, updating all relative script and HTML paths.
+
+<details><summary>Changed files (13)</summary>
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `download_sdg_data.R` -> `analysis/download_sdg_data.R` — Moved from `download_sdg_data.R` to `analysis/download_sdg_data.R`
+- `R` `sdg_energy_transition_analysis.R` -> `analysis/sdg_energy_transition_analysis.R` — Moved from `sdg_energy_transition_analysis.R` to `analysis/sdg_energy_transition_analysis.R`
+- `R` `sdg_energy_transition_analysis.Rmd` -> `analysis/sdg_energy_transition_analysis.Rmd` — Moved from `sdg_energy_transition_analysis.Rmd` to `analysis/sdg_energy_transition_analysis.Rmd`
+- `R` `forest-intro.js` -> `dashboard/forest-intro.js` — Moved from `forest-intro.js` to `dashboard/forest-intro.js`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `M` `docs/CHANGELOG.id.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `M` `docs/CHANGELOG.md` — Backfilled previous commit hash and recorded file reorganization
+- `R` `data/DATA_DICTIONARY.id.md` -> `docs/DATA_DICTIONARY.id.md` — Moved from `data/DATA_DICTIONARY.id.md` to `docs/DATA_DICTIONARY.id.md`
+- `R` `data/DATA_DICTIONARY.md` -> `docs/DATA_DICTIONARY.md` — Moved from `data/DATA_DICTIONARY.md` to `docs/DATA_DICTIONARY.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `M` `index.html` — Updated asset and document paths to match the new locations
+
+</details>
+
+---
+
+## `f80390c` (2026-12-16): Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars
 
 Added a reproducible R Markdown analysis report (`sdg_energy_transition_analysis.Rmd`) alongside full English and Indonesian data dictionaries linked from both READMEs, and tightened dashboard and landing-page typography and control-bar sizing so copy fills cards edge-to-edge and compact control bars hug their controls.
 

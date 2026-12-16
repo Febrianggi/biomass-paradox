@@ -2,14 +2,14 @@
 
 **English** · [Bahasa Indonesia](DATA_DICTIONARY.id.md) · [Back to README](../README.md)
 
-Complete variable reference for the raw panels (`data/`), country-name lookup, and country-level analysis tables (`output/tables/`). A compact CSV summary of the 15 primary indicators is also stored in [`sdg_data_dictionary.csv`](sdg_data_dictionary.csv).
+Complete variable reference for the raw panels (`data/`), country-name lookup, and country-level analysis tables (`output/tables/`). A compact CSV summary of the 15 primary indicators is also stored in [`sdg_data_dictionary.csv`](../data/sdg_data_dictionary.csv).
 
 ---
 
 ## 1. Raw Panel Files
 
-- [`sdg_energy_climate_panel_2023.csv`](sdg_energy_climate_panel_2023.csv) — 215 World Bank sovereign economies × 34 columns (189 complete cases on the six core indicators, covering 8.02 billion people).
-- [`sdg_energy_climate_panel_2019.csv`](sdg_energy_climate_panel_2019.csv) — 215 World Bank sovereign economies × 33 columns (189 complete cases matching the 2023 cohort; `co2_gdp_ppp_iea` is present only in the saved 2023 panel and is unused in modeling).
+- [`sdg_energy_climate_panel_2023.csv`](../data/sdg_energy_climate_panel_2023.csv) — 215 World Bank sovereign economies × 34 columns (189 complete cases on the six core indicators, covering 8.02 billion people).
+- [`sdg_energy_climate_panel_2019.csv`](../data/sdg_energy_climate_panel_2019.csv) — 215 World Bank sovereign economies × 33 columns (189 complete cases matching the 2023 cohort; `co2_gdp_ppp_iea` is present only in the saved 2023 panel and is unused in modeling).
 
 ### 1.1 Six Core Clustering Features (`X1`–`X6`)
 
@@ -65,7 +65,7 @@ None of these variables are used to fit the clustering models.
 
 ## 2. Country Name Lookup (`iso3166_country_names.csv`)
 
-[`iso3166_country_names.csv`](iso3166_country_names.csv) (189 rows × 4 columns) aligns bilingual display names in the dashboard to ISO 3166-1:
+[`iso3166_country_names.csv`](../data/iso3166_country_names.csv) (189 rows × 4 columns) aligns bilingual display names in the dashboard to ISO 3166-1:
 
 | Variable | Type | Description |
 |---|---|---|
@@ -78,7 +78,7 @@ None of these variables are used to fit the clustering models.
 
 ## 3. Analysis Result Tables (`output/tables/`)
 
-All 18 CSV files in [`output/tables/`](../output/tables) are generated deterministically (`seed = 2026`) by [`sdg_energy_transition_analysis.R`](../sdg_energy_transition_analysis.R) and [`sdg_energy_transition_analysis.Rmd`](../sdg_energy_transition_analysis.Rmd).
+All 18 CSV files in [`output/tables/`](../output/tables) are generated deterministically (`seed = 2026`) by [`sdg_energy_transition_analysis.R`](../analysis/sdg_energy_transition_analysis.R) and [`sdg_energy_transition_analysis.Rmd`](../analysis/sdg_energy_transition_analysis.Rmd).
 
 ### 3.1 Country-Level Datasets (189 Rows Each)
 

@@ -6,7 +6,7 @@
 #   2. World Bank Open Data API v2    (https://data.worldbank.org)
 # Notes        : This script re-downloads raw data directly from official UN and
 #                World Bank APIs and saves them into `data/`. Verified CSV copies
-#                are already included so `sdg_energy_transition_analysis.R` can run
+#                are already included so `analysis/sdg_energy_transition_analysis.R` can run
 #                offline without API rate-limit issues.
 # ==============================================================================
 
@@ -27,7 +27,8 @@ get_script_dir <- function() {
   getwd()
 }
 
-base_dir <- get_script_dir()
+script_dir <- get_script_dir()
+base_dir <- if (basename(script_dir) == "analysis") dirname(script_dir) else script_dir
 data_dir <- file.path(base_dir, "data")
 dir.create(data_dir, recursive = TRUE, showWarnings = FALSE)
 

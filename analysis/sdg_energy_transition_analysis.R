@@ -33,12 +33,17 @@ get_base_dir <- function() {
   args <- commandArgs(trailingOnly = FALSE)
   file_arg <- grep("^--file=", args, value = TRUE)
   if (length(file_arg) > 0) {
-    return(dirname(normalizePath(sub("^--file=", "", file_arg[1]))))
+    script_dir <- dirname(normalizePath(sub("^--file=", "", file_arg[1])))
+    if (basename(script_dir) == "analysis") return(dirname(script_dir))
+    return(script_dir)
   }
   if (file.exists("data/sdg_energy_climate_panel_2023.csv")) {
     return(normalizePath(getwd()))
   }
-  stop("Jalankan skrip dari folder proyek yang memuat subfolder 'data/'.")
+  if (file.exists("../data/sdg_energy_climate_panel_2023.csv")) {
+    return(normalizePath(".."))
+  }
+  stop("Jalankan skrip dari folder proyek atau subfolder 'analysis/' yang memuat 'data/'.")
 }
 
 base_dir <- get_base_dir()

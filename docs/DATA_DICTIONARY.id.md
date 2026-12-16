@@ -1,15 +1,15 @@
 # Kamus Data (Data Dictionary)
 
-[English](DATA_DICTIONARY.md) · **Bahasa Indonesia** · [Kembali ke README](../README.id.md)
+[English](DATA_DICTIONARY.md) · **Bahasa Indonesia** · [Kembali ke README](README.id.md)
 
-Referensi lengkap seluruh variabel pada berkas panel mentah (`data/`), tabel padanan nama negara, dan tabel hasil analisis tingkat negara (`output/tables/`). Ringkasan CSV untuk 15 indikator utama juga tersedia di [`sdg_data_dictionary.csv`](sdg_data_dictionary.csv).
+Referensi lengkap seluruh variabel pada berkas panel mentah (`data/`), tabel padanan nama negara, dan tabel hasil analisis tingkat negara (`output/tables/`). Ringkasan CSV untuk 15 indikator utama juga tersedia di [`sdg_data_dictionary.csv`](../data/sdg_data_dictionary.csv).
 
 ---
 
 ## 1. Berkas Panel Mentah
 
-- [`sdg_energy_climate_panel_2023.csv`](sdg_energy_climate_panel_2023.csv) — 215 ekonomi berdaulat World Bank × 34 kolom (189 negara *complete-case* pada enam fitur inti, mencakup 8,02 miliar jiwa).
-- [`sdg_energy_climate_panel_2019.csv`](sdg_energy_climate_panel_2019.csv) — 215 ekonomi berdaulat World Bank × 33 kolom (189 negara *complete-case* yang identik dengan kohort 2023; kolom `co2_gdp_ppp_iea` hanya ada di panel 2023 tersimpan dan tidak dipakai dalam pemodelan).
+- [`sdg_energy_climate_panel_2023.csv`](../data/sdg_energy_climate_panel_2023.csv) — 215 ekonomi berdaulat World Bank × 34 kolom (189 negara *complete-case* pada enam fitur inti, mencakup 8,02 miliar jiwa).
+- [`sdg_energy_climate_panel_2019.csv`](../data/sdg_energy_climate_panel_2019.csv) — 215 ekonomi berdaulat World Bank × 33 kolom (189 negara *complete-case* yang identik dengan kohort 2023; kolom `co2_gdp_ppp_iea` hanya ada di panel 2023 tersimpan dan tidak dipakai dalam pemodelan).
 
 ### 1.1 Enam Fitur Inti Clustering (`X1`–`X6`)
 
@@ -65,7 +65,7 @@ Seluruh variabel di bawah ini **tidak** dimasukkan ke pelatihan model *clusterin
 
 ## 2. Padanan Nama Negara (`iso3166_country_names.csv`)
 
-[`iso3166_country_names.csv`](iso3166_country_names.csv) (189 baris × 4 kolom) menyelaraskan nama negara dwibahasa pada dashboard ke standar ISO 3166-1:
+[`iso3166_country_names.csv`](../data/iso3166_country_names.csv) (189 baris × 4 kolom) menyelaraskan nama negara dwibahasa pada dashboard ke standar ISO 3166-1:
 
 | Variabel | Tipe | Keterangan |
 |---|---|---|
@@ -78,7 +78,7 @@ Seluruh variabel di bawah ini **tidak** dimasukkan ke pelatihan model *clusterin
 
 ## 3. Tabel Hasil Analisis (`output/tables/`)
 
-Seluruh 18 berkas CSV di [`output/tables/`](../output/tables) dihasilkan secara deterministik (`seed = 2026`) oleh [`sdg_energy_transition_analysis.R`](../sdg_energy_transition_analysis.R) dan [`sdg_energy_transition_analysis.Rmd`](../sdg_energy_transition_analysis.Rmd).
+Seluruh 18 berkas CSV di [`output/tables/`](../output/tables) dihasilkan secara deterministik (`seed = 2026`) oleh [`sdg_energy_transition_analysis.R`](../analysis/sdg_energy_transition_analysis.R) dan [`sdg_energy_transition_analysis.Rmd`](../analysis/sdg_energy_transition_analysis.Rmd).
 
 ### 3.1 Dataset Tingkat Negara (Masing-Masing 189 Baris)
 
