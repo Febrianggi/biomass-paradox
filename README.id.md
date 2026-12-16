@@ -6,6 +6,7 @@ Analisis multivariat dan dashboard interaktif untuk 189 ekonomi berdaulat (8,02 
 
 - **Halaman pembuka:** https://febrianggi.github.io/biomass-paradox/
 - **Dashboard interaktif (ID/EN):** https://febrianggi.github.io/biomass-paradox/dashboard/
+- **Kamus data:** [`data/DATA_DICTIONARY.id.md`](data/DATA_DICTIONARY.id.md) ([English](data/DATA_DICTIONARY.md))
 
 ## Mengapa analisis ini dibuat
 
@@ -149,7 +150,7 @@ Dua mode kerja (statusnya terlihat di bagian bawah panel):
 
 ### Sumber data dan indikator
 
-Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Kode seri, lembaga kustodian, satuan, dan transformasi lengkap tiap variabel tercatat di [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
+Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Definisi lengkap seluruh kolom pada panel mentah dan tabel hasil analisis tercatat di [Kamus Data (`data/DATA_DICTIONARY.id.md`)](data/DATA_DICTIONARY.id.md), melengkapi ringkasan CSV indikator utama di [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
 
 | Fitur | Indikator | Transformasi |
 |---|---|---|
@@ -166,7 +167,7 @@ Sumber: UN SDG Indicators Database (API UNSD) dan World Bank Open Data. Kode ser
 
 ### Ringkasan alur analisis
 
-Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) dengan `set.seed(2026)`:
+Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) (dengan versi naratif R Markdown untuk Tahap 1 s.d. 5C di [`sdg_energy_transition_analysis.Rmd`](sdg_energy_transition_analysis.Rmd)) dengan `set.seed(2026)`:
 
 1. **Prapengolahan:** Menerapkan `log(1 + x)` pada tiga indikator yang menceng kanan (menurunkan skewness absolut maksimum dari 5,87 menjadi 1,74; [`table_02`](output/tables/table_02_descriptive_stats_transformation.csv)), lalu menstandardisasi keenam fitur memakai rata-rata dan simpangan baku 2023.
 2. **Diagnostik:** Memeriksa pencilan multivariat dengan jarak Mahalanobis (`D^2 > 22,46`, kuantil chi-kuadrat 0,999; enam ekonomi melewati batas dan tetap dipertahankan di [`table_03`](output/tables/table_03_mahalanobis_outliers.csv)). Nilai KMO keseluruhan 0,767, Hopkins H 0,9995, dan PC1 menjelaskan 59,4% varians ([`output/console_summary.txt`](output/console_summary.txt)).
@@ -192,13 +193,16 @@ Seluruh langkah berada di [`sdg_energy_transition_analysis.R`](sdg_energy_transi
 
 ```text
 .
-├── sdg_energy_transition_analysis.R   alur analisis R lengkap dari panel 2019 dan 2023 tersimpan
-├── download_sdg_data.R                opsional: unduh ulang data dari API UNSD dan World Bank
+├── sdg_energy_transition_analysis.R     alur analisis R lengkap dari panel 2019 dan 2023 tersimpan
+├── sdg_energy_transition_analysis.Rmd   dokumen R Markdown reproduksibel (Tahap 1 s.d. 5C)
+├── download_sdg_data.R                  opsional: unduh ulang data dari API UNSD dan World Bank
 ├── data/
 │   ├── sdg_energy_climate_panel_2023.csv        panel 2023 (215 ekonomi, 189 data lengkap)
 │   ├── sdg_energy_climate_panel_2019.csv        panel baseline 2019 lengkap (189 ekonomi)
 │   ├── iso3166_country_names.csv
-│   └── sdg_data_dictionary.csv
+│   ├── sdg_data_dictionary.csv                  kamus indikator ringkas (15 variabel inti & eksternal)
+│   ├── DATA_DICTIONARY.md                       kamus data lengkap (English)
+│   └── DATA_DICTIONARY.id.md                    kamus data lengkap (Bahasa Indonesia)
 ├── output/
 │   ├── tables/    table_01 s.d. table_17 (CSV)
 │   ├── figures/   fig01 s.d. fig06 (PNG, 300 DPI)
@@ -242,6 +246,12 @@ Rscript sdg_energy_transition_analysis.R
 ```
 
 Skrip membaca `data/sdg_energy_climate_panel_2019.csv` dan `data/sdg_energy_climate_panel_2023.csv` secara luring dan menulis ulang `output/tables/`, `output/figures/`, serta `dashboard/data/`.
+
+Untuk merender laporan HTML mandiri dari R Markdown untuk Tahap 1 s.d. 5C (memerlukan paket `rmarkdown` dan `knitr`):
+
+```bash
+Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
+```
 
 ### 2. Mengunduh ulang data terbaru (opsional)
 

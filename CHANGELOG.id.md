@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-14: Menambahkan Lisensi MIT](#2026-12-14-menambahkan-lisensi-mit)
+- [2026-12-16: Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
+- [`ef7c66b` (2026-12-14): Menambahkan Lisensi MIT](#ef7c66b-2026-12-14-menambahkan-lisensi-mit)
 - [`08afbc8` (2026-12-13): Melipat filter peta di balik tombol panah](#08afbc8-2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
 - [`1153666` (2026-12-13): Menghapus variabel warna yang tidak terpakai dari halaman muka](#1153666-2026-12-13-menghapus-variabel-warna-yang-tidak-terpakai-dari-halaman-muka)
 - [`ec2dfa8` (2026-12-13): Kartu tujuan SDG, rel tab yang selalu terbuka dengan ikon beranimasi, dan mode gelap sebagai bawaan](#ec2dfa8-2026-12-13-kartu-tujuan-sdg-rel-tab-yang-selalu-terbuka-dengan-ikon-beranimasi-dan-mode-gelap-sebagai-bawaan)
@@ -60,7 +61,33 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-14: Menambahkan Lisensi MIT
+## 2026-12-16: Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten
+
+Menambahkan dokumen R Markdown reproduksibel (`sdg_energy_transition_analysis.Rmd`) bersama kamus data lengkap bahasa Inggris dan Indonesia yang ditautkan dari kedua README, serta merapikan tata letak teks kartu dan lebar bar kontrol di dashboard dan halaman pembuka agar teks mengisi penuh ke kanan dan kotak kontrol ringkas menyesuaikan ukuran kontennya.
+
+### Ringkasan perubahan
+
+- **Laporan R Markdown reproduksibel (`sdg_energy_transition_analysis.Rmd`):** mereproduksi penuh Tahap 1 s.d. 5C dari `sdg_energy_transition_analysis.R` (`seed = 2026`, `B = 500`), membangun ulang seluruh 18 tabel CSV di `output/tables/` dan 6 grafik PNG di `output/figures/` dengan kecocokan angka sel-per-sel 100%.
+- **Kamus data dwibahasa (`data/DATA_DICTIONARY.md`, `data/DATA_DICTIONARY.id.md`):** mendokumentasikan seluruh kolom pada panel mentah 2019 dan 2023, `iso3166_country_names.csv`, serta seluruh 18 tabel hasil analisis, lengkap dengan tautan langsung dari `README.md` dan `README.id.md`.
+- **Teks rata kiri-kanan dan kotak kontrol seukuran konten (`dashboard/index.html`, `index.html`):** menghapus batas `max-width` sempit pada judul/teks hero dashboard, `.ov-lead`, `.card-head p`, `.ov-guide`, dan blok teks halaman pembuka, menerapkan `text-align: justify` pada teks naratif kartu, serta mengubah `.control-bar` (dan `.state-box`) menjadi `width: fit-content; max-width: 100%` agar bar kontrol ringkas tidak menyisakan ruang kosong lebar di kanan (sambil tetap mempertahankan grid penuh di ponsel).
+
+<details><summary>Berkas berubah (9)</summary>
+
+- `A` `data/DATA_DICTIONARY.id.md` — Kamus data lengkap bahasa Indonesia untuk panel mentah, padanan negara, dan seluruh 18 tabel hasil analisis
+- `A` `data/DATA_DICTIONARY.md` — Kamus data lengkap bahasa Inggris untuk panel mentah, padanan negara, dan seluruh 18 tabel hasil analisis
+- `A` `sdg_energy_transition_analysis.Rmd` — Dokumen R Markdown reproduksibel untuk Tahap 1 s.d. 5C (`seed = 2026`)
+- `M` `CHANGELOG.id.md` — Mengisi hash `ef7c66b` dan mencatat perubahan ini dalam bahasa Indonesia
+- `M` `CHANGELOG.md` — Mengisi hash `ef7c66b` dan mencatat perubahan ini dalam bahasa Inggris
+- `M` `README.id.md` — Menautkan `data/DATA_DICTIONARY.id.md`, mencantumkan `.Rmd` dan kamus data, serta menambahkan perintah `rmarkdown::render`
+- `M` `README.md` — Menautkan `data/DATA_DICTIONARY.md`, mencantumkan `.Rmd` dan kamus data, serta menambahkan perintah `rmarkdown::render`
+- `M` `dashboard/index.html` — Meratakan teks naratif kartu kiri-kanan selebar kartu dan menyesuaikan lebar `.control-bar` serta `.state-box` dengan kontennya
+- `M` `index.html` — Meratakan teks naratif kiri-kanan pada hero, judul bagian, panel, penutup CTA, dan footer halaman pembuka
+
+</details>
+
+---
+
+## `ef7c66b` (2026-12-14): Menambahkan Lisensi MIT
 
 Menambahkan Lisensi MIT untuk kode, sehingga orang lain boleh memakainya ulang asalkan pemberitahuan hak cipta tetap disertakan. Kedua README kini punya bagian Lisensi, yang juga menyebutkan bahwa data, gambar, dan pustaka dari sumber lain tetap mengikuti ketentuan masing-masing.
 

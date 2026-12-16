@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-14: Add MIT License](#2026-12-14-add-mit-license)
+- [2026-12-16: Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
+- [`ef7c66b` (2026-12-14): Add MIT License](#ef7c66b-2026-12-14-add-mit-license)
 - [`08afbc8` (2026-12-13): Fold the map filters behind an arrow](#08afbc8-2026-12-13-fold-the-map-filters-behind-an-arrow)
 - [`1153666` (2026-12-13): Remove unused colour variables from the landing page](#1153666-2026-12-13-remove-unused-colour-variables-from-the-landing-page)
 - [`ec2dfa8` (2026-12-13): SDG goal cards, an always-open tab rail with animated icons, and dark mode by default](#ec2dfa8-2026-12-13-sdg-goal-cards-an-always-open-tab-rail-with-animated-icons-and-dark-mode-by-default)
@@ -60,7 +61,33 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-14: Add MIT License
+## 2026-12-16: Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars
+
+Added a reproducible R Markdown analysis report (`sdg_energy_transition_analysis.Rmd`) alongside full English and Indonesian data dictionaries linked from both READMEs, and tightened dashboard and landing-page typography and control-bar sizing so copy fills cards edge-to-edge and compact control bars hug their controls.
+
+### What changed
+
+- **Reproducible R Markdown report (`sdg_energy_transition_analysis.Rmd`):** mirrors Stages 1 to 5C of `sdg_energy_transition_analysis.R` (`seed = 2026`, `B = 500`), regenerating all 18 CSV tables in `output/tables/` and 6 PNG figures in `output/figures/` with exact cell-by-cell numerical parity.
+- **Bilingual data dictionaries (`data/DATA_DICTIONARY.md`, `data/DATA_DICTIONARY.id.md`):** document every column across the 2019 and 2023 raw panels, `iso3166_country_names.csv`, and all 18 analysis output tables, with cross-links in `README.md` and `README.id.md`.
+- **Justified copy and fit-content control boxes (`dashboard/index.html`, `index.html`):** removed narrow `max-width` caps on dashboard hero, `.ov-lead`, `.card-head p`, `.ov-guide`, and landing-page text blocks, applied `text-align: justify` across narrative card copy, and switched `.control-bar` (and `.state-box`) to `width: fit-content; max-width: 100%` so compact filter bars no longer leave wide trailing space (while preserving full-width grid controls on mobile).
+
+<details><summary>Changed files (9)</summary>
+
+- `A` `data/DATA_DICTIONARY.id.md` — Complete Indonesian data dictionary for raw panels, country lookup, and all 18 output tables
+- `A` `data/DATA_DICTIONARY.md` — Complete English data dictionary for raw panels, country lookup, and all 18 output tables
+- `A` `sdg_energy_transition_analysis.Rmd` — Reproducible R Markdown report covering Stages 1 to 5C (`seed = 2026`)
+- `M` `CHANGELOG.id.md` — Backfilled `ef7c66b` and recorded this entry in Indonesian
+- `M` `CHANGELOG.md` — Backfilled `ef7c66b` and recorded this entry in English
+- `M` `README.id.md` — Linked `data/DATA_DICTIONARY.id.md`, listed the `.Rmd` and dictionaries, and added the `rmarkdown::render` command
+- `M` `README.md` — Linked `data/DATA_DICTIONARY.md`, listed the `.Rmd` and dictionaries, and added the `rmarkdown::render` command
+- `M` `dashboard/index.html` — Justified narrative card copy across full card width and sized `.control-bar` and `.state-box` to fit their contents
+- `M` `index.html` — Justified narrative copy across landing-page hero, section heads, panels, closing CTA, and footer
+
+</details>
+
+---
+
+## `ef7c66b` (2026-12-14): Add MIT License
 
 Added an MIT License for the code, so others may reuse it as long as the copyright notice stays with it. Both READMEs now have a License section, which also says that data, images, and libraries from other sources keep their own terms.
 

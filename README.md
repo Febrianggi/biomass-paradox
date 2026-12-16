@@ -6,6 +6,7 @@ A multivariate analysis and interactive dashboard covering 189 sovereign economi
 
 - **Landing page:** https://febrianggi.github.io/biomass-paradox/
 - **Interactive dashboard (ID/EN):** https://febrianggi.github.io/biomass-paradox/dashboard/
+- **Data dictionary:** [`data/DATA_DICTIONARY.md`](data/DATA_DICTIONARY.md) ([Bahasa Indonesia](data/DATA_DICTIONARY.id.md))
 
 ## Why this analysis exists
 
@@ -149,7 +150,7 @@ Two modes, shown at the bottom of the panel:
 
 ### Data sources and indicators
 
-Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Exact series codes, custodians, units, and transformations are documented in [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
+Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Complete definitions of every column in the raw panels and analysis tables are documented in the [Data Dictionary (`data/DATA_DICTIONARY.md`)](data/DATA_DICTIONARY.md), alongside the compact indicator CSV in [`data/sdg_data_dictionary.csv`](data/sdg_data_dictionary.csv).
 
 | Feature | Indicator | Transformation |
 |---|---|---|
@@ -166,7 +167,7 @@ Sources: UN SDG Indicators Database (UNSD API) and World Bank Open Data. Exact s
 
 ### Pipeline summary
 
-All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) with `set.seed(2026)`:
+All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_analysis.R) (with a narrative R Markdown version for Stages 1 to 5C in [`sdg_energy_transition_analysis.Rmd`](sdg_energy_transition_analysis.Rmd)) with `set.seed(2026)`:
 
 1. **Preprocessing:** Apply `log(1 + x)` to the three right-skewed indicators (reducing maximum absolute skewness from 5.87 to 1.74; [`table_02`](output/tables/table_02_descriptive_stats_transformation.csv)), then standardise all six features using 2023 means and standard deviations.
 2. **Diagnostics:** Screen multivariate outliers via Mahalanobis distance (`D^2 > 22.46`, 0.999 chi-square quantile; six economies flagged and kept in [`table_03`](output/tables/table_03_mahalanobis_outliers.csv)). Overall KMO is 0.767, Hopkins H is 0.9995, and PC1 explains 59.4% of variance ([`output/console_summary.txt`](output/console_summary.txt)).
@@ -192,13 +193,16 @@ All steps live in [`sdg_energy_transition_analysis.R`](sdg_energy_transition_ana
 
 ```text
 .
-├── sdg_energy_transition_analysis.R   full R pipeline from the saved 2019 and 2023 panels
-├── download_sdg_data.R                optional: re-download data from UNSD and World Bank APIs
+├── sdg_energy_transition_analysis.R     full R pipeline from the saved 2019 and 2023 panels
+├── sdg_energy_transition_analysis.Rmd   reproducible R Markdown report (Stages 1 to 5C)
+├── download_sdg_data.R                  optional: re-download data from UNSD and World Bank APIs
 ├── data/
 │   ├── sdg_energy_climate_panel_2023.csv        2023 panel (215 economies, 189 complete cases)
 │   ├── sdg_energy_climate_panel_2019.csv        complete 2019 baseline panel (189 economies)
 │   ├── iso3166_country_names.csv
-│   └── sdg_data_dictionary.csv
+│   ├── sdg_data_dictionary.csv                  compact indicator dictionary (15 core & external variables)
+│   ├── DATA_DICTIONARY.md                       complete data dictionary (English)
+│   └── DATA_DICTIONARY.id.md                    complete data dictionary (Bahasa Indonesia)
 ├── output/
 │   ├── tables/    table_01 to table_17 (CSV)
 │   ├── figures/   fig01 to fig06 (PNG, 300 DPI)
@@ -242,6 +246,12 @@ Rscript sdg_energy_transition_analysis.R
 ```
 
 This reads `data/sdg_energy_climate_panel_2019.csv` and `data/sdg_energy_climate_panel_2023.csv` offline and regenerates `output/tables/`, `output/figures/`, and `dashboard/data/`.
+
+To knit the standalone HTML report for Stages 1 to 5C (`rmarkdown` and `knitr` required):
+
+```bash
+Rscript -e "rmarkdown::render('sdg_energy_transition_analysis.Rmd')"
+```
 
 ### 2. Re-download fresh data (optional)
 

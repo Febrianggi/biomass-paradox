@@ -192,9 +192,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .eyebrow { color: var(--ink-2); margin-bottom: 24px; }
 .hero h1 { max-width: 760px; }
 .hero h1 .line { display: block; }
-.hero-sub { max-width: 600px; margin-top: 24px; color: var(--ink); }
+.hero-sub { max-width: 760px; margin-top: 24px; color: var(--ink); text-align: justify; text-justify: inter-word; }
 .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 32px; }
-.proof { color: var(--ink-2); max-width: 400px; }
+.proof { color: var(--ink-2); max-width: 760px; text-align: justify; text-justify: inter-word; }
 .hero-credit { position: absolute; left: 32px; bottom: 16px; color: var(--ink-2); }
 @media (max-width: 640px) {
   .hero { min-height: 0; }
@@ -206,8 +206,8 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 /* Sections */
 section { padding: 96px 0; }
 @media (max-width: 640px) { section { padding: 64px 0; } }
-.section-head { max-width: 680px; margin-bottom: 48px; }
-.section-head p { margin-top: 16px; color: var(--ink-2); }
+.section-head { max-width: none; margin-bottom: 48px; }
+.section-head p { margin-top: 16px; color: var(--ink-2); text-align: justify; text-justify: inter-word; }
 
 /* Two faces of biomass: one large photo surrounded by small panels */
 .exhibit { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
@@ -218,6 +218,7 @@ section { padding: 96px 0; }
 }
 .panel h3 { margin-bottom: 8px; }
 .panel p { color: var(--muted); }
+.panel p:not(.credit) { text-align: justify; text-justify: inter-word; }
 .panel p + p { margin-top: 12px; }
 .photo-panel { padding: 8px; display: flex; flex-direction: column; }
 .photo-panel img { width: 100%; height: auto; aspect-ratio: 1240 / 823; object-fit: cover; border-radius: 16px; background: var(--card-2); }
@@ -252,11 +253,12 @@ section { padding: 96px 0; }
 /* Closing call to action: one panel on the photo, holding the only link to the dashboard */
 .closing { padding-top: 0; }
 .closing .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 32px; width: min(1176px, calc(100% - 32px)); padding: 40px clamp(24px, 4vw, 48px); }
-.closing p { color: var(--muted); margin-top: 16px; max-width: 560px; }
+.closing .wrap > div { flex: 1 1 420px; min-width: 0; }
+.closing p { color: var(--muted); margin-top: 16px; max-width: none; }
 
 footer { padding: 0 0 48px; color: var(--ink-2); }
 footer .wrap { display: grid; gap: 12px; }
-footer p { max-width: 900px; }
+footer p { max-width: none; text-align: justify; text-justify: inter-word; }
 
 /* One-time scroll reveal; content stays visible without JS */
 .js .reveal { opacity: 0; transform: translateY(32px); transition: opacity 700ms var(--ease), transform 700ms var(--ease); }
