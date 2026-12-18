@@ -7,7 +7,6 @@
     with zero external requests.
   Used by both the landing page (/) and the dashboard (/dashboard/).
 */
-const DATA_URL = new URL("./data/dashboard_data.json", import.meta.url);
 // Paste your deployed Cloudflare Worker URL here (e.g. "https://biomass-paradox-bot.yourname.workers.dev").
 // Leave empty ("") to stay 100% local with the smart fuzzy engine.
 const WORKER_URL = "https://biomass-paradox-bot.febrianggicaesarimmanuel.workers.dev";
@@ -404,9 +403,7 @@ function buildIndexes() {
 async function loadData() {
   if (data) return;
   try {
-    const r = await fetch(DATA_URL);
-    if (!r.ok) throw new Error("HTTP " + r.status);
-    data = await r.json();
+    data = await window.loadDashboardData();
   } catch (_) {
     data = window.__SDG_DASHBOARD_DATA__ || null;
   }

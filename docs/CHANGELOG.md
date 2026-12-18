@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-18: Share dashboard data and reduce intro video size](#2026-12-18-share-dashboard-data-and-reduce-intro-video-size)
+- [`e9303bf` (2026-12-16): Manage files location](#e9303bf-2026-12-16-manage-files-location)
 - [`f80390c` (2026-12-16): Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#f80390c-2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
 - [`ef7c66b` (2026-12-14): Add MIT License](#ef7c66b-2026-12-14-add-mit-license)
 - [`08afbc8` (2026-12-13): Fold the map filters behind an arrow](#08afbc8-2026-12-13-fold-the-map-filters-behind-an-arrow)
@@ -62,7 +63,26 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-16: Manage files location
+## 2026-12-18: Share dashboard data and reduce intro video size
+
+The dashboard and BiOT share a single request. The script backup still works when JSON is unavailable.
+
+### What changed
+
+- **`dashboard/index.html`** Contain the KMO table on small screens and reserve room during loading.
+
+### Changed files (8)
+
+- `M` `dashboard/bot.js` — Reuse the page data when the assistant opens.
+- `M` `dashboard/index.html` — Contain the KMO table on small screens and reserve room during loading.
+- `A` `dashboard/load-data.js` — Share one request with a script fallback.
+- `M` `index.html` — Load the shared data helper on the landing page.
+- `M` `media/forest-intro-mobile.mp4` — Re-encode the intro at its original resolution and frame rate.
+- `M` `media/forest-intro.mp4` — Re-encode the intro at its original resolution and frame rate.
+- `M` `docs/CHANGELOG.md` — Record the changes and link the previous commit.
+- `M` `docs/CHANGELOG.id.md` — Record the changes and link the previous commit.
+
+## `e9303bf` (2026-12-16): Manage files location
 
 Grouped documentation (`README.id.md`, changelogs, and bilingual data dictionaries) into `docs/`, analysis R/Rmd scripts into `analysis/`, and `forest-intro.js` into `dashboard/`, updating all relative script and HTML paths.
 

@@ -426,6 +426,7 @@ input[aria-invalid="true"] { border-color: var(--r4t); }
   width: fit-content; max-width: 100%; margin: var(--s5) auto; padding: var(--s4) var(--s5); background: var(--surface);
   border: 1px solid transparent; border-radius: var(--radius-card); text-align: center; box-shadow: var(--raise);
 }
+main:has(> #app-state:not([hidden])) { min-height: 100vh; }
 .state-box.error { border-color: var(--r4t); }
 
 .card {
@@ -1390,7 +1391,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   </div>
 </footer>
 
-<script src="./data/dashboard_data.js"></script>
+<script src="./load-data.js"></script>
 <script src="./data/landmarks.js"></script>
 <script src="./data/landmark_photos.js"></script>
 <script>
@@ -2322,16 +2323,6 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   }
 
   /* Data loading: fetch JSON, fall back to the inline JS copy */
-  async function loadData() {
-    try {
-      const res = await fetch("./data/dashboard_data.json");
-      if (!res.ok) throw new Error(`HTTP ${res.status}`);
-      return await res.json();
-    } catch (err) {
-      if (window.__SDG_DASHBOARD_DATA__) return window.__SDG_DASHBOARD_DATA__;
-      throw err;
-    }
-  }
 
   /* KPI strip with hover, keyboard focus, touch tap, Escape, and viewport clamping */
   let pinnedTip = null;
@@ -3350,6 +3341,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
         <dt>Hopkins H</dt><dd>${fmt(m.hopkins, 4)}</dd>
         <dt>${state.lang === "id" ? "ARI missMDA (189 kasus bersama)" : "missMDA ARI (189 shared cases)"}</dt><dd>${fmt(m.ari_missmda_189, 4)}</dd>
       </dl>
+      <div style="overflow-x:auto" tabindex="0" role="region" aria-label="KMO">
       <table class="compact-table">
         <thead><tr><th>${t.feature}</th><th class="num">${t.rawSkew}</th><th class="num">${t.modelSkew}</th><th class="num">KMO</th></tr></thead>
         <tbody>
@@ -3361,6 +3353,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
           </tr>`).join("")}
         </tbody>
       </table>
+      </div>
       <p class="muted" style="font-size:12.5px;margin-top:12px">
         <strong>${t.outlierLbl}:</strong>
         ${DATA.outliers.map((o) => `${cName(o)} (<span class="mono">${o.iso3}</span>, D² = <span class="num">${fmt(o.mahalanobis_d2, 1)}</span>)`).join(", ")}.
@@ -4490,7 +4483,7 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
 
   /* Boot */
   applyStaticText();
-  loadData().then((payload) => {
+  window.loadDashboardData().then((payload) => {
     DATA = payload;
     BY_ISO = new Map(DATA.countries.map((c) => [c.iso3, c]));
     PATH_BY_ISO = new Map(DATA.pathways.countries.map((r) => [r.iso3, r]));
@@ -4512,6 +4505,6 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   });
 })();
 </script>
-<script type="module" src="./bot.js?v=7"></script>
+<script type="module" src="./bot.js?v=8"></script>
 </body>
 </html>

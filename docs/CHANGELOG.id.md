@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-18: Bagikan data dasbor dan perkecil video pembuka](#2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
+- [`e9303bf` (2026-12-16): Merapikan lokasi berkas](#e9303bf-2026-12-16-merapikan-lokasi-berkas)
 - [`f80390c` (2026-12-16): Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#f80390c-2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
 - [`ef7c66b` (2026-12-14): Menambahkan Lisensi MIT](#ef7c66b-2026-12-14-menambahkan-lisensi-mit)
 - [`08afbc8` (2026-12-13): Melipat filter peta di balik tombol panah](#08afbc8-2026-12-13-melipat-filter-peta-di-balik-tombol-panah)
@@ -62,7 +63,26 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-18: Bagikan data dasbor dan perkecil video pembuka
+
+Dasbor dan BiOT berbagi satu permintaan. Cadangan skrip tetap berfungsi ketika JSON tidak tersedia.
+
+### Ringkasan perubahan
+
+- **`dashboard/index.html`** Batasi gulir tabel KMO di layar kecil dan sediakan ruang saat data dimuat.
+
+### Berkas berubah (8)
+
+- `M` `dashboard/bot.js` — Gunakan data halaman saat asisten dibuka.
+- `M` `dashboard/index.html` — Batasi gulir tabel KMO di layar kecil dan sediakan ruang saat data dimuat.
+- `A` `dashboard/load-data.js` — Bagikan satu permintaan dengan cadangan skrip.
+- `M` `index.html` — Muat fungsi data bersama di halaman pembuka.
+- `M` `media/forest-intro-mobile.mp4` — Kompres video dengan resolusi dan laju bingkai asli.
+- `M` `media/forest-intro.mp4` — Kompres video dengan resolusi dan laju bingkai asli.
+- `M` `docs/CHANGELOG.md` — Catat perubahan dan tautkan commit sebelumnya.
+- `M` `docs/CHANGELOG.id.md` — Catat perubahan dan tautkan commit sebelumnya.
+
+## `e9303bf` (2026-12-16): Merapikan lokasi berkas
 
 Mengelompokkan dokumentasi (`README.id.md`, catatan perubahan, dan kamus data dwibahasa) ke `docs/`, skrip analisis R/Rmd ke `analysis/`, serta `forest-intro.js` ke `dashboard/`, sekaligus memperbarui seluruh jalur relatif di skrip, HTML, dan dokumentasi.
 
