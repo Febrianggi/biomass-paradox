@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-18: Share dashboard data and reduce intro video size](#2026-12-18-share-dashboard-data-and-reduce-intro-video-size)
+- [2026-12-29: Draw the open tab first and tighten the assistant proxy](#2026-12-29-draw-the-open-tab-first-and-tighten-the-assistant-proxy)
+- [`f7ec58e` (2026-12-18): Share dashboard data and reduce intro video size](#f7ec58e-2026-12-18-share-dashboard-data-and-reduce-intro-video-size)
 - [`e9303bf` (2026-12-16): Manage files location](#e9303bf-2026-12-16-manage-files-location)
 - [`f80390c` (2026-12-16): Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#f80390c-2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
 - [`ef7c66b` (2026-12-14): Add MIT License](#ef7c66b-2026-12-14-add-mit-license)
@@ -63,7 +64,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-18: Share dashboard data and reduce intro video size
+## 2026-12-29: Draw the open tab first and tighten the assistant proxy
+
+Switching the language redrew all seven tabs before the page answered, the opening film also started on slow connections, and the assistant proxy accepted requests that did not come from a website.
+
+### What changed
+
+- **Language switch (`dashboard/index.html`):** the open tab is drawn at once. The other tabs follow while the browser is idle, and choosing a tab draws only that one first, so searching in the page still finds their text.
+- **Opening film (`index.html`):** it no longer starts by itself on 2G and 3G connections. The replay button still plays it.
+- **Assistant proxy (`worker/worker.js`):** a question without an `Origin` header is refused. The worker has to be deployed again before this applies.
+
+### Changed files (5)
+
+- `M` `dashboard/index.html` — draw the open tab first
+- `M` `index.html` — skip the film on slow connections
+- `M` `worker/worker.js` — require an allowed origin
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `f7ec58e` (2026-12-18): Share dashboard data and reduce intro video size
 
 The dashboard and BiOT share a single request. The script backup still works when JSON is unavailable.
 

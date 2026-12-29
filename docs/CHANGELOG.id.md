@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-18: Bagikan data dasbor dan perkecil video pembuka](#2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
+- [2026-12-29: Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
+- [`f7ec58e` (2026-12-18): Bagikan data dasbor dan perkecil video pembuka](#f7ec58e-2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
 - [`e9303bf` (2026-12-16): Merapikan lokasi berkas](#e9303bf-2026-12-16-merapikan-lokasi-berkas)
 - [`f80390c` (2026-12-16): Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#f80390c-2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
 - [`ef7c66b` (2026-12-14): Menambahkan Lisensi MIT](#ef7c66b-2026-12-14-menambahkan-lisensi-mit)
@@ -63,7 +64,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-18: Bagikan data dasbor dan perkecil video pembuka
+## 2026-12-29: Gambar tab yang terbuka lebih dulu dan perketat proxy asisten
+
+Mengganti bahasa menggambar ulang ketujuh tab sebelum halaman merespons, film pembuka juga berjalan di koneksi lambat, dan proxy asisten menerima permintaan yang tidak datang dari situs web.
+
+### Ringkasan perubahan
+
+- **Pergantian bahasa (`dashboard/index.html`):** tab yang terbuka langsung digambar. Tab lain menyusul saat peramban senggang, dan memilih satu tab hanya menggambar tab itu lebih dulu, sehingga pencarian di halaman tetap menemukan teksnya.
+- **Film pembuka (`index.html`):** tidak lagi berjalan sendiri di koneksi 2G dan 3G. Tombol putar ulang tetap berfungsi.
+- **Proxy asisten (`worker/worker.js`):** pertanyaan tanpa header `Origin` ditolak. Worker perlu di-deploy ulang supaya ini berlaku.
+
+### Berkas berubah (5)
+
+- `M` `dashboard/index.html` — menggambar tab yang terbuka lebih dulu
+- `M` `index.html` — melewati film di koneksi lambat
+- `M` `worker/worker.js` — mewajibkan origin yang diizinkan
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
+
+---
+
+## `f7ec58e` (2026-12-18): Bagikan data dasbor dan perkecil video pembuka
 
 Dasbor dan BiOT berbagi satu permintaan. Cadangan skrip tetap berfungsi ketika JSON tidak tersedia.
 

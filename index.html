@@ -14,7 +14,8 @@ document.documentElement.classList.add("js");
 let filmSeen = false;
 try { filmSeen = sessionStorage.getItem("bp-film-seen") === "1"; sessionStorage.setItem("bp-film-seen", "1"); } catch (_) {}
 if (!filmSeen && window.HTMLDialogElement && 'showModal' in HTMLDialogElement.prototype && !location.hash &&
-    !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+    !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData &&
+    !/2g|3g/.test(navigator.connection?.effectiveType || '')) { // slow connections can still start it with the replay button
   document.documentElement.dataset.film = 'opening';
   // Release the cover even if subsequent page scripts cannot initialize.
   window.filmBootTimer = setTimeout(() => delete document.documentElement.dataset.film, 6500);

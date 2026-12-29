@@ -2223,7 +2223,37 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
   const tabs = [...tablist.querySelectorAll('[role="tab"]')];
   const panels = [...document.querySelectorAll('[role="tabpanel"]')];
 
+  // The open panel is drawn first. The others follow while the browser is idle, or at once when a tab
+  // is chosen, so in-page search still finds their text.
+  let queuedPanels = [], scheduled = false;
+  const whenIdle = window.requestIdleCallback ? (fn) => requestIdleCallback(fn, { timeout: 500 }) : (fn) => setTimeout(fn, 50);
+  function schedulePanel() {
+    if (scheduled || !queuedPanels.length) return;
+    scheduled = true;
+    whenIdle(() => {
+      scheduled = false;
+      const job = queuedPanels.shift();
+      if (job) job[1]();
+      schedulePanel();
+    });
+  }
+  function drawTarget(id) {
+    const linked = ["panel-atlas", "panel-eda", "panel-asean"].includes(id);
+    const now = [], later = [];
+    for (const job of queuedPanels) {
+      (job[0] === id || (linked && job[0] === "selection") ? now : later).push(job);
+    }
+    queuedPanels = later;
+    for (const [, draw] of now) draw();
+  }
+  function drawPanels(jobs) {
+    queuedPanels = jobs;
+    drawTarget(document.querySelector('[role="tabpanel"]:not([hidden])').id);
+    schedulePanel();
+  }
+
   function activateTab(selectedTab, moveFocus = false) {
+    drawTarget(selectedTab.getAttribute("aria-controls"));
     const modelSeries = $("model-curve-wrap").querySelector(".model-series");
     modelSeries?.classList.toggle("chart-reveal", selectedTab.id === "tab-models");
     for (const tab of tabs) {
@@ -4365,18 +4395,22 @@ footer.site-foot { padding: var(--s5) 0; color: var(--ink2); font-size: 13px; }
     t.tRegionOpts.forEach((txt, i) => { $("table-region").options[i].textContent = txt; });
     document.querySelectorAll(".th-lbl").forEach((el) => { el.textContent = t.thLabels[el.dataset.k]; });
 
-    renderKpis();
-    renderOverview();
-    renderConclusion();
-    renderRegimeExplainer();
-    renderRegimePills();
-    renderEdaDiagnostics();
-    renderModels();
-    renderAseanAndTransition();
-    renderPathways();
-    renderTableNumbers();
-    renderMethodology();
-    selectCountry(state.selectedIso, { keepEdaRegime: true, skipEdaAnim: true });
+    drawPanels([
+      ["panel-overview", renderOverview],
+      ["panel-atlas", renderKpis],
+      ["panel-atlas", renderRegimeExplainer],
+      ["panel-atlas", renderRegimePills],
+      ["panel-eda", renderEdaDiagnostics],
+      ["panel-models", renderModels],
+      ["panel-asean", renderAseanAndTransition],
+      ["panel-asean", renderPathways],
+      ["panel-data", renderTableNumbers],
+      ["panel-data", renderMethodology],
+      ["panel-conclusion", renderConclusion],
+      // Redraws the selected country in the map, exploration and projection panels.
+      ["selection",
+        () => selectCountry(state.selectedIso, { keepEdaRegime: true, skipEdaAnim: true })]
+    ]);
   }
 
   /* CSV export */
