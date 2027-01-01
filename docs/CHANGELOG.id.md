@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-29: Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
+- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [`94d4d92` (2026-12-29): Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#94d4d92-2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
 - [`f7ec58e` (2026-12-18): Bagikan data dasbor dan perkecil video pembuka](#f7ec58e-2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
 - [`e9303bf` (2026-12-16): Merapikan lokasi berkas](#e9303bf-2026-12-16-merapikan-lokasi-berkas)
 - [`f80390c` (2026-12-16): Menambahkan laporan R Markdown, kamus data dwibahasa, teks rata kiri-kanan, dan bar kontrol seukuran konten](#f80390c-2026-12-16-menambahkan-laporan-r-markdown-kamus-data-dwibahasa-teks-rata-kiri-kanan-dan-bar-kontrol-seukuran-konten)
@@ -64,7 +65,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2026-12-29: Gambar tab yang terbuka lebih dulu dan perketat proxy asisten
+## 2027-01-01: Periksa situs sebelum diterbitkan
+
+GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/pages.yml`):** penerbitan menunggu pemeriksaan. Pull request diperiksa dan tidak diterbitkan.
+
+### Berkas berubah (6)
+
+- `A` `.github/workflows/pages.yml` — menjalankan pemeriksaan, lalu menerbitkan situs
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `94d4d92` (2026-12-29): Gambar tab yang terbuka lebih dulu dan perketat proxy asisten
 
 Mengganti bahasa menggambar ulang ketujuh tab sebelum halaman merespons, film pembuka juga berjalan di koneksi lambat, dan proxy asisten menerima permintaan yang tidak datang dari situs web.
 

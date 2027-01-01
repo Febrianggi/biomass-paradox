@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-29: Draw the open tab first and tighten the assistant proxy](#2026-12-29-draw-the-open-tab-first-and-tighten-the-assistant-proxy)
+- [2027-01-01: Check the site before it is published](#2027-01-01-check-the-site-before-it-is-published)
+- [`94d4d92` (2026-12-29): Draw the open tab first and tighten the assistant proxy](#94d4d92-2026-12-29-draw-the-open-tab-first-and-tighten-the-assistant-proxy)
 - [`f7ec58e` (2026-12-18): Share dashboard data and reduce intro video size](#f7ec58e-2026-12-18-share-dashboard-data-and-reduce-intro-video-size)
 - [`e9303bf` (2026-12-16): Manage files location](#e9303bf-2026-12-16-manage-files-location)
 - [`f80390c` (2026-12-16): Add R Markdown report, bilingual data dictionaries, justified card copy, and fit-content control bars](#f80390c-2026-12-16-add-r-markdown-report-bilingual-data-dictionaries-justified-card-copy-and-fit-content-control-bars)
@@ -64,7 +65,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2026-12-29: Draw the open tab first and tighten the assistant proxy
+## 2027-01-01: Check the site before it is published
+
+GitHub now opens the site before publishing it. When something is broken, the publish step does not run and the live site stays as it was.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/pages.yml`):** publishing waits for the checks. Pull requests are checked and not published.
+
+### Changed files (6)
+
+- `A` `.github/workflows/pages.yml` — run the checks, then publish
+- `M` `README.md` — list the site check
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — list the site check
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+---
+
+## `94d4d92` (2026-12-29): Draw the open tab first and tighten the assistant proxy
 
 Switching the language redrew all seven tabs before the page answered, the opening film also started on slow connections, and the assistant proxy accepted requests that did not come from a website.
 

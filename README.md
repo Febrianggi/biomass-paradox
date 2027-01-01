@@ -221,6 +221,7 @@ All steps live in [`analysis/sdg_energy_transition_analysis.R`](analysis/sdg_ene
 ├── worker/
 │   ├── worker.js      optional Cloudflare Worker proxy (Gemini primary, Groq failover)
 │   └── wrangler.toml
+├── tests/check_site.py opens every page and tab in Chrome; runs before each deploy
 ├── index.html         bilingual landing page linking to dashboard/
 └── LICENSE            MIT License for the code
 ```

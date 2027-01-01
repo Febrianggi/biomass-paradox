@@ -221,6 +221,7 @@ Seluruh langkah berada di [`analysis/sdg_energy_transition_analysis.R`](../analy
 ├── worker/
 │   ├── worker.js      proxy Cloudflare Worker opsional (Gemini utama, Groq cadangan)
 │   └── wrangler.toml
+├── tests/check_site.py membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy
 ├── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
 └── LICENSE            Lisensi MIT untuk kode
 ```
