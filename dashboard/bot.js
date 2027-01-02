@@ -1,7 +1,7 @@
 /*
   BiOT: hybrid data assistant for the Biomass Paradox Atlas.
   - When WORKER_URL is configured, sends the question plus a compact full-189-country context
-    from dashboard_data.json to the Cloudflare Worker proxy (Gemini primary, Groq failover).
+    from dashboard_data.json to the Cloudflare Worker proxy (Gemini).
   - When WORKER_URL is empty, offline, or the proxy is unavailable/rate-limited, falls back
     automatically to a local fuzzy rule engine (slang aliases, typo tolerance, methodology intents)
     with zero external requests.
@@ -22,7 +22,7 @@ const UI = {
     error: "Data gagal dimuat. Muat ulang halaman, lalu coba lagi.",
     suggestions: ["Indo gimana?", "Bandingkan Malay dan Vietnam", "Negara ASEAN", "Memasak bersih terendah", "Kenapa pakai K-Means bukan GMM?"],
     footLocal: "Mode lokal: Tidak ada AI yang terlibat.",
-    footAi: (prov) => `Dijawab AI (${prov === "groq" ? "Groq" : "Gemini"}) berdasarkan isi dashboard.`,
+    footAi: "Dijawab AI (Gemini) berdasarkan isi dashboard.",
     footFallback: "Mode lokal: Tidak ada AI yang terlibat.",
     help: "Saya belum menangkap pertanyaannya. Coba sebut negara atau kodenya (misalnya \"Indo gimana?\", \"MY\", \"Spanyol\", \"ESP\"), bandingkan dua negara, ASEAN, R1 sampai R4, \"memasak bersih terendah\", atau tanya metode (K-Means, GMM, jalur P1/P2/P3, proyeksi 2027).",
     nf: (v, d = 1) => Number(v).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d }),
@@ -63,7 +63,7 @@ const UI = {
     error: "The data failed to load. Reload the page and try again.",
     suggestions: ["How is Indonesia doing?", "Compare Malaysia and Viet Nam", "ASEAN countries", "Lowest clean cooking", "Why K-Means instead of GMM?"],
     footLocal: "Local mode: No AI involved.",
-    footAi: (prov) => `Answered by AI (${prov === "groq" ? "Groq" : "Gemini"}) based on dashboard content.`,
+    footAi: "Answered by AI (Gemini) based on dashboard content.",
     footFallback: "Local mode: No AI involved.",
     help: "I did not catch the question. Try a country name or code (for example \"Indo\", \"MY\", \"Spain\", \"ESP\"), two countries to compare, ASEAN, R1 to R4, \"lowest clean cooking\", or ask about methods (K-Means, GMM, pathways P1/P2/P3, 2027 projection).",
     nf: (v, d = 1) => Number(v).toLocaleString("en-US", { minimumFractionDigits: d, maximumFractionDigits: d }),
@@ -300,15 +300,15 @@ const $ = (s) => panel.querySelector(s);
 const stateBox = $(".bp-state"), log = $(".bp-log"), chips = $(".bp-chips"), input = $("#bp-q"), sendBtn = $("[data-send]"), foot = $(".bp-foot");
 let data = null, status = "idle", busy = false;
 let summaryContext = "", cachedContext = "", fuzzyVocab = [], pwByIso = new Map(), rowByIso = new Map();
-let lastMode = "local", lastProvider = "gemini";
+let lastMode = "local";
 const history = [], replyCache = new Map();
 const cName = (c) => (lang() === "id" && c && c.country_id) ? c.country_id : (c ? c.country_en : "");
 
 function updateFoot() {
   const u = t();
-  if (lastMode === "ai") foot.textContent = u.footAi(lastProvider);
+  if (lastMode === "ai") foot.textContent = u.footAi;
   else if (lastMode === "fallback") foot.textContent = u.footFallback;
-  else foot.textContent = apiEndpoint() ? u.footAi(lastProvider) : u.footLocal;
+  else foot.textContent = apiEndpoint() ? u.footAi : u.footLocal;
 }
 
 function renderState() {
@@ -647,7 +647,7 @@ async function askRemote(endpoint, q) {
   if (!res.ok) throw new Error("HTTP " + res.status);
   const out = await res.json();
   if (!out || typeof out.reply !== "string" || !out.reply.trim()) throw new Error("empty_reply");
-  const result = { reply: out.reply.trim(), provider: out.provider === "groq" ? "groq" : "gemini" };
+  const result = { reply: out.reply.trim() };
   replyCache.set(cacheKey, result);
   return result;
 }
@@ -677,7 +677,6 @@ async function ask(q) {
     const res = await askRemote(endpoint, q);
     reply = res.reply;
     lastMode = "ai";
-    lastProvider = res.provider;
   } catch (_) {
     reply = answerLocal(q);
     lastMode = "fallback";

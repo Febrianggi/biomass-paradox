@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-02: Hide the grey scrollbar](#2027-01-02-hide-the-grey-scrollbar)
+- [2027-01-02: The assistant uses Gemini only](#2027-01-02-the-assistant-uses-gemini-only)
+- [`61fe863` (2027-01-02): Hide the grey scrollbar](#61fe863-2027-01-02-hide-the-grey-scrollbar)
 - [`9555fe3` (2027-01-01): Check the site before it is published](#9555fe3-2027-01-01-check-the-site-before-it-is-published)
 - [`94d4d92` (2026-12-29): Draw the open tab first and tighten the assistant proxy](#94d4d92-2026-12-29-draw-the-open-tab-first-and-tighten-the-assistant-proxy)
 - [`f7ec58e` (2026-12-18): Share dashboard data and reduce intro video size](#f7ec58e-2026-12-18-share-dashboard-data-and-reduce-intro-video-size)
@@ -66,7 +67,28 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2027-01-02: Hide the grey scrollbar
+## 2027-01-02: The assistant uses Gemini only
+
+The backup AI service is removed because it is not used. BiOT now uses Google Gemini only, and still answers from the data of the site when Gemini cannot be reached.
+
+### What changed
+
+- **Worker (`worker/worker.js`, `worker/wrangler.toml`):** the code and settings of the backup service are gone. The oldest Gemini fallback is replaced by `gemini-3.8-flash`. The Worker has to be deployed again before this applies.
+- **Display (`dashboard/bot.js`):** the note below an answer names Gemini only.
+
+### Changed files (9)
+
+- `M` `README.md` — names Gemini only
+- `M` `dashboard/bot.js` — names Gemini as the source of an answer
+- `M` `dashboard/index.html` — loads the new assistant file
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — names Gemini only
+- `M` `index.html` — loads the new assistant file
+- `M` `worker/worker.js` — asks Gemini only
+- `M` `worker/wrangler.toml` — settings of the removed service are gone
+
+## `61fe863` (2027-01-02): Hide the grey scrollbar
 
 The grey scrollbar at the right edge of the page is gone. Pages still scroll with the mouse wheel, touch and the keyboard.
 

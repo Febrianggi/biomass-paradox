@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-02: Sembunyikan scrollbar abu-abu](#2027-01-02-sembunyikan-scrollbar-abu-abu)
+- [2027-01-02: Asisten hanya memakai Gemini](#2027-01-02-asisten-hanya-memakai-gemini)
+- [`61fe863` (2027-01-02): Sembunyikan scrollbar abu-abu](#61fe863-2027-01-02-sembunyikan-scrollbar-abu-abu)
 - [`9555fe3` (2027-01-01): Periksa situs sebelum diterbitkan](#9555fe3-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`94d4d92` (2026-12-29): Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#94d4d92-2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
 - [`f7ec58e` (2026-12-18): Bagikan data dasbor dan perkecil video pembuka](#f7ec58e-2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
@@ -66,7 +67,28 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2027-01-02: Sembunyikan scrollbar abu-abu
+## 2027-01-02: Asisten hanya memakai Gemini
+
+Layanan AI cadangan dihapus karena tidak dipakai. BiOT sekarang hanya memakai Google Gemini, dan tetap menjawab dari data situs kalau Gemini tidak tersambung.
+
+### Ringkasan perubahan
+
+- **Worker (`worker/worker.js`, `worker/wrangler.toml`):** kode dan pengaturan layanan cadangan dihapus. Model Gemini cadangan yang lama diganti `gemini-3.8-flash`. Worker perlu di-deploy ulang supaya ini berlaku.
+- **Tampilan (`dashboard/bot.js`):** keterangan di bawah jawaban hanya menyebut Gemini.
+
+### Berkas berubah (9)
+
+- `M` `README.md` — hanya menyebut Gemini
+- `M` `dashboard/bot.js` — menyebut Gemini sebagai sumber jawaban
+- `M` `dashboard/index.html` — memuat berkas asisten yang baru
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — hanya menyebut Gemini
+- `M` `index.html` — memuat berkas asisten yang baru
+- `M` `worker/worker.js` — hanya bertanya ke Gemini
+- `M` `worker/wrangler.toml` — pengaturan layanan yang dihapus sudah tidak ada
+
+## `61fe863` (2027-01-02): Sembunyikan scrollbar abu-abu
 
 Scrollbar abu-abu di tepi kanan halaman sudah tidak tampil. Halaman tetap bisa digulir dengan roda mouse, sentuhan, dan keyboard.
 

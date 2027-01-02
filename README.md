@@ -143,7 +143,7 @@ What you can ask:
 - **Methods and analysis results:** Ask `Why K-Means instead of GMM?`, `2019 to 2023 migration`, `pathways P1 P2 P3`, `2027 projection`, or `Mahalanobis outliers`.
 
 Two modes, shown at the bottom of the panel:
-- **AI mode (`Answered by AI (Gemini / Groq) based on dashboard content.`):** Sends the question with a compact context built from `dashboard/data/dashboard_data.json` to the Cloudflare Worker proxy (`worker/worker.js`, Gemini primary with Groq failover) for free-form natural-language replies. Repeated identical questions in the same session are served from cache.
+- **AI mode (`Answered by AI (Gemini) based on dashboard content.`):** Sends the question with a compact context built from `dashboard/data/dashboard_data.json` to the Cloudflare Worker proxy (`worker/worker.js`, Gemini) for free-form natural-language replies. Repeated identical questions in the same session are served from cache.
 - **Local mode (`Local mode: No AI involved.`):** If the AI proxy is unreachable, rate-limited, or turned off (`WORKER_URL = ""`), the assistant falls back automatically to the built-in local engine in `dashboard/bot.js`. It resolves Alpha-3, Alpha-2, aliases, and typos directly against `dashboard_data.json` with zero external requests.
 
 ## Data and method
@@ -219,7 +219,7 @@ All steps live in [`analysis/sdg_energy_transition_analysis.R`](analysis/sdg_ene
 │   ├── data/      dashboard_data.json, dashboard_data.js
 │   └── img/       photos, illustrations, and mist texture
 ├── worker/
-│   ├── worker.js      optional Cloudflare Worker proxy (Gemini primary, Groq failover)
+│   ├── worker.js      optional Cloudflare Worker proxy to Gemini
 │   └── wrangler.toml
 ├── tests/check_site.py opens every page and tab in Chrome; runs before each deploy
 ├── index.html         bilingual landing page linking to dashboard/
@@ -283,7 +283,7 @@ Open http://localhost:8000 for the landing page and http://localhost:8000/dashbo
 Without a proxy, `dashboard/bot.js` runs in local mode automatically. To enable AI-backed free-form answers:
 
 1. Deploy `worker/worker.js` using Cloudflare Workers (`worker/wrangler.toml`).
-2. Add `GEMINI_API_KEY` and/or `GROQ_API_KEY` as Cloudflare Worker Secrets (never commit API keys to Git).
+2. Add `GEMINI_API_KEY` as a Cloudflare Worker Secret (never commit API keys to Git).
 3. Point `WORKER_URL` at the top of `dashboard/bot.js` to your Worker URL. If the Worker is offline or hits a rate limit, the assistant switches back to local mode automatically.
 
 ## License

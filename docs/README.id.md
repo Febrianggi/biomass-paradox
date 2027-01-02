@@ -143,7 +143,7 @@ Pertanyaan yang didukung:
 - **Metode dan hasil analisis:** Tanyakan `Kenapa pakai K-Means bukan GMM?`, `perpindahan 2019 ke 2023`, `jalur P1 P2 P3`, `proyeksi 2027`, atau `pencilan Mahalanobis`.
 
 Dua mode kerja (statusnya terlihat di bagian bawah panel):
-- **Mode AI (`Dijawab AI (Gemini / Groq) berdasarkan isi dashboard.`):** Mengirim pertanyaan beserta konteks ringkas dari `dashboard/data/dashboard_data.json` ke proxy Cloudflare Worker (`worker/worker.js`, Gemini utama dengan cadangan Groq) untuk jawaban bahasa bebas. Pertanyaan yang sama dalam satu sesi diambil dari cache.
+- **Mode AI (`Dijawab AI (Gemini) berdasarkan isi dashboard.`):** Mengirim pertanyaan beserta konteks ringkas dari `dashboard/data/dashboard_data.json` ke proxy Cloudflare Worker (`worker/worker.js`, Gemini) untuk jawaban bahasa bebas. Pertanyaan yang sama dalam satu sesi diambil dari cache.
 - **Mode lokal (`Mode lokal: Tidak ada AI yang terlibat.`):** Jika server AI sedang tidak terjangkau, mencapai batas kuota, atau dinonaktifkan (`WORKER_URL = ""`), asisten otomatis berpindah ke mesin lokal di dalam `dashboard/bot.js`. Mode ini mencocokkan Alpha-3, Alpha-2, alias, dan salah ketik langsung terhadap `dashboard_data.json` tanpa permintaan jaringan ke luar.
 
 ## Data dan metode
@@ -219,7 +219,7 @@ Seluruh langkah berada di [`analysis/sdg_energy_transition_analysis.R`](../analy
 │   ├── data/      dashboard_data.json, dashboard_data.js
 │   └── img/       foto, ilustrasi, dan tekstur kabut
 ├── worker/
-│   ├── worker.js      proxy Cloudflare Worker opsional (Gemini utama, Groq cadangan)
+│   ├── worker.js      proxy Cloudflare Worker opsional ke Gemini
 │   └── wrangler.toml
 ├── tests/check_site.py membuka tiap halaman dan tab di Chrome; berjalan sebelum tiap deploy
 ├── index.html         halaman pembuka dwibahasa yang menautkan ke dashboard/
@@ -283,7 +283,7 @@ Buka http://localhost:8000 untuk halaman pembuka dan http://localhost:8000/dashb
 Tanpa proxy, `dashboard/bot.js` berjalan otomatis dalam mode lokal. Untuk mengaktifkan jawaban bahasa bebas berbasis AI:
 
 1. Deploy `worker/worker.js` ke Cloudflare Workers (`worker/wrangler.toml`).
-2. Tambahkan `GEMINI_API_KEY` dan/atau `GROQ_API_KEY` sebagai Cloudflare Worker Secret (jangan pernah memasukkan kunci API ke Git).
+2. Tambahkan `GEMINI_API_KEY` sebagai Cloudflare Worker Secret (jangan pernah memasukkan kunci API ke Git).
 3. Arahkan `WORKER_URL` di bagian atas `dashboard/bot.js` ke URL Worker Anda. Jika Worker tidak terjangkau atau mencapai batas kuota, asisten otomatis beralih kembali ke mode lokal.
 
 ## Lisensi
