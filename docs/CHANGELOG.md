@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2027-01-02: The assistant uses Gemini only](#2027-01-02-the-assistant-uses-gemini-only)
+- [2027-01-02: Ignore the Wrangler cache](#2027-01-02-ignore-the-wrangler-cache)
+- [`d28d0fc` (2027-01-02): The assistant uses Gemini only](#d28d0fc-2027-01-02-the-assistant-uses-gemini-only)
 - [`61fe863` (2027-01-02): Hide the grey scrollbar](#61fe863-2027-01-02-hide-the-grey-scrollbar)
 - [`9555fe3` (2027-01-01): Check the site before it is published](#9555fe3-2027-01-01-check-the-site-before-it-is-published)
 - [`94d4d92` (2026-12-29): Draw the open tab first and tighten the assistant proxy](#94d4d92-2026-12-29-draw-the-open-tab-first-and-tighten-the-assistant-proxy)
@@ -67,7 +68,17 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 - [`c9ec5f4` · 2026-11-24 — Fix root landing redirect page](#c9ec5f4-2026-11-24-fix-root-landing-redirect-page)
 - [`42e0dd3` · 2026-11-24 — Upload clean energy transition analysis and interactive dashboard](#42e0dd3-2026-11-24-upload-clean-energy-transition-analysis-and-interactive-dashboard)
 
-## 2027-01-02: The assistant uses Gemini only
+## 2027-01-02: Ignore the Wrangler cache
+
+Git now ignores `.wrangler/`. `wrangler deploy` creates it in `worker/` and it holds Cloudflare account details, so it must never be committed. It has never been in the history of this repository.
+
+### Changed files (3)
+
+- `A` `.gitignore` — ignores `.wrangler/`
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+## `d28d0fc` (2027-01-02): The assistant uses Gemini only
 
 The backup AI service is removed because it is not used. BiOT now uses Google Gemini only, and still answers from the data of the site when Gemini cannot be reached.
 

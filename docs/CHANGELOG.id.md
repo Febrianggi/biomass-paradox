@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-02: Asisten hanya memakai Gemini](#2027-01-02-asisten-hanya-memakai-gemini)
+- [2027-01-02: Abaikan cache Wrangler](#2027-01-02-abaikan-cache-wrangler)
+- [`d28d0fc` (2027-01-02): Asisten hanya memakai Gemini](#d28d0fc-2027-01-02-asisten-hanya-memakai-gemini)
 - [`61fe863` (2027-01-02): Sembunyikan scrollbar abu-abu](#61fe863-2027-01-02-sembunyikan-scrollbar-abu-abu)
 - [`9555fe3` (2027-01-01): Periksa situs sebelum diterbitkan](#9555fe3-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`94d4d92` (2026-12-29): Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#94d4d92-2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
@@ -67,7 +68,17 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2027-01-02: Asisten hanya memakai Gemini
+## 2027-01-02: Abaikan cache Wrangler
+
+`.wrangler/` kini diabaikan Git. Folder itu dibuat `wrangler deploy` di `worker/` dan berisi data akun Cloudflare, jadi tidak boleh ikut ter-commit. Folder ini belum pernah ada di riwayat repositori.
+
+### Berkas berubah (3)
+
+- `A` `.gitignore` — mengabaikan `.wrangler/`
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
+
+## `d28d0fc` (2027-01-02): Asisten hanya memakai Gemini
 
 Layanan AI cadangan dihapus karena tidak dipakai. BiOT sekarang hanya memakai Google Gemini, dan tetap menjawab dari data situs kalau Gemini tidak tersambung.
 

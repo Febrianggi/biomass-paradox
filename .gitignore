@@ -1,0 +1,2 @@
+# Cloudflare Wrangler cache (holds account details; never commit it)
+.wrangler/
