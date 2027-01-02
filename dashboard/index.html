@@ -125,6 +125,13 @@ try {
   --map-na: var(--map-na-l); --map-hover: #5B21B6; --map-stroke: var(--map-stroke-l);
 }
 
+/* No grey side bar: pages still scroll by wheel, touch and keys. Only areas that scroll sideways keep a thin bar. */
+@supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; } }
+html { scrollbar-width: none; }
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 0; height: 6px; }
+  ::-webkit-scrollbar-thumb { border-radius: 3px; background: rgb(128 128 128 / .5); }
+}
 *, *::before, *::after { box-sizing: border-box; }
 /* Custom cursor (SVG data URI, falls back to the system cursor). Touch screens never show it. */
 :root { --cur: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%23fff%22 stroke=%22%230B1711%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 25c0-6.5 4.6-11 12-11.5-.4 7.4-5 12-11.5 12%22 fill=%22%232E7D4F%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 25l6-6%22 stroke=%22%23fff%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, auto; --cur-pointer: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2228%22 height=%2228%22 viewBox=%220 0 28 28%22%3E%3Cpath d=%22M3 2l16 9.5-7 1.4L8.6 19.5z%22 fill=%22%230B1711%22 stroke=%22%23fff%22 stroke-width=%221.6%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 25c0-6.5 4.6-11 12-11.5-.4 7.4-5 12-11.5 12%22 fill=%22%23A8D15A%22 stroke=%22%23fff%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 25l6-6%22 stroke=%22%23fff%22 stroke-width=%221.2%22 stroke-linecap=%22round%22/%3E%3C/svg%3E") 3 2, pointer; }

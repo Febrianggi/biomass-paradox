@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2027-01-01: Periksa situs sebelum diterbitkan](#2027-01-01-periksa-situs-sebelum-diterbitkan)
+- [2027-01-02: Sembunyikan scrollbar abu-abu](#2027-01-02-sembunyikan-scrollbar-abu-abu)
+- [`9555fe3` (2027-01-01): Periksa situs sebelum diterbitkan](#9555fe3-2027-01-01-periksa-situs-sebelum-diterbitkan)
 - [`94d4d92` (2026-12-29): Gambar tab yang terbuka lebih dulu dan perketat proxy asisten](#94d4d92-2026-12-29-gambar-tab-yang-terbuka-lebih-dulu-dan-perketat-proxy-asisten)
 - [`f7ec58e` (2026-12-18): Bagikan data dasbor dan perkecil video pembuka](#f7ec58e-2026-12-18-bagikan-data-dasbor-dan-perkecil-video-pembuka)
 - [`e9303bf` (2026-12-16): Merapikan lokasi berkas](#e9303bf-2026-12-16-merapikan-lokasi-berkas)
@@ -65,7 +66,23 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`c9ec5f4` · 2026-11-24 — Memperbaiki halaman pengalihan awal di root](#c9ec5f4-2026-11-24-memperbaiki-halaman-pengalihan-awal-di-root)
 - [`42e0dd3` · 2026-11-24 — Unggahan awal analisis transisi energi bersih dan dashboard interaktif](#42e0dd3-2026-11-24-unggahan-awal-analisis-transisi-energi-bersih-dan-dashboard-interaktif)
 
-## 2027-01-01: Periksa situs sebelum diterbitkan
+## 2027-01-02: Sembunyikan scrollbar abu-abu
+
+Scrollbar abu-abu di tepi kanan halaman sudah tidak tampil. Halaman tetap bisa digulir dengan roda mouse, sentuhan, dan keyboard.
+
+### Ringkasan perubahan
+
+- **Halaman dan panel (`dashboard/index.html`):** scrollbar halaman dan semua panel yang bergulir naik turun disembunyikan.
+- **Tabel lebar (`dashboard/index.html`):** bagian yang bergulir ke samping tetap punya garis tipis tanpa panah, supaya pengguna mouse tahu masih ada isi lain.
+
+### Berkas berubah (4)
+
+- `M` `dashboard/index.html` — menyembunyikan scrollbar
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `index.html` — menyembunyikan scrollbar
+
+## `9555fe3` (2027-01-01): Periksa situs sebelum diterbitkan
 
 GitHub kini membuka situs sebelum menerbitkannya. Bila ada yang rusak, langkah penerbitan tidak berjalan dan situs yang tayang tetap seperti semula.
 
